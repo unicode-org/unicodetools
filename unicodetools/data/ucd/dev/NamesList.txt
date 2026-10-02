@@ -1,12 +1,13 @@
 ; charset=UTF-8
 @@@	The Unicode Standard 19.0.0
 @@@+	NamesList-19.0.0.txt
-@+	Generation Date: 2026-09-25, 10:46:42 GMT
+@+	Generation Date: 2026-10-02, 10:44:36 GMT
 	Unicode 19.0.0 names list.
 	Roll up of post 18.0 release bug fixes and suggestions.
 	Repertoire synched with UnicodeData-18.0.0d10.txt.
 	Add aliases for 2339, 235D.
 	Update annotation for 024B.
+	Add annotation and xrefs for 0ECC and xref for 0E4C.
 	This file is semi-automatically derived from UnicodeData.txt and
 	a set of manually created annotations using a script to select
 	or suppress information from the data file. The rules used
@@ -7018,6 +7019,7 @@
 @		Signs
 0E4C	THAI CHARACTER THANTHAKHAT
 	* cancellation mark
+	x (lao cancellation mark - 0ECC)
 	x (khmer sign toandakhiat - 17CD)
 0E4D	THAI CHARACTER NIKHAHIT
 	= nikkhahit
@@ -7165,6 +7167,9 @@
 0ECB	LAO TONE MAI CATAWA
 @		Signs
 0ECC	LAO CANCELLATION MARK
+	* indicates an unpronounced base consonant
+	x (thai character thanthakhat - 0E4C)
+	x (khmer sign toandakhiat - 17CD)
 0ECD	LAO NIGGAHITA
 	* final nasal or long o vowel
 0ECE	LAO YAMAKKAN
