@@ -1,13 +1,16 @@
 ; charset=UTF-8
 @@@	The Unicode Standard 19.0.0
 @@@+	NamesList-19.0.0.txt
-@+	Generation Date: 2026-10-02, 10:44:36 GMT
+@+	Generation Date: 2026-10-09, 10:43:08 GMT
 	Unicode 19.0.0 names list.
 	Roll up of post 18.0 release bug fixes and suggestions.
 	Repertoire synched with UnicodeData-18.0.0d10.txt.
 	Add aliases for 2339, 235D.
 	Update annotation for 024B.
 	Add annotation and xrefs for 0ECC and xref for 0E4C.
+	Add subhead at 0CF3, update annotation for 0CF3.
+	Remove annotation for 0C82.
+	Remove erroneous xref at 031C.
 	This file is semi-automatically derived from UnicodeData.txt and
 	a set of manually created annotations using a script to select
 	or suppress information from the data file. The rules used
@@ -2776,7 +2779,6 @@
 	* Vietnamese
 031C	COMBINING LEFT HALF RING BELOW
 	* IPA: open variety of vowel
-	x (modifier letter down tack - 02D5)
 031D	COMBINING UP TACK BELOW
 	* IPA: vowel raising or closing
 	x (modifier letter up tack - 02D4)
@@ -6389,7 +6391,6 @@
 0C80	KANNADA SIGN SPACING CANDRABINDU
 0C81	KANNADA SIGN CANDRABINDU
 0C82	KANNADA SIGN ANUSVARA
-	* used in Konkani, Havyaka Kannada (Havigannada) and Awadhi texts to indicate regular anusvara
 0C83	KANNADA SIGN VISARGA
 0C84	KANNADA SIGN SIDDHAM
 	= siddhirastu
@@ -6516,8 +6517,9 @@
 	x (vedic sign jihvamuliya - 1CF5)
 0CF2	KANNADA SIGN UPADHMANIYA
 	x (vedic sign upadhmaniya - 1CF6)
+@		Various signs
 0CF3	KANNADA SIGN COMBINING ANUSVARA ABOVE RIGHT
-	* used in Konkani, Havyaka Kannada (Havigannada) and Awadhi texts to indicate anunāsikā
+	* used in Konkani, Havyaka Kannada and Awadhi texts to indicate anunāsika
 @@	0D00	Malayalam	0D7F
 @		Various signs
 0D00	MALAYALAM SIGN COMBINING ANUSVARA ABOVE
