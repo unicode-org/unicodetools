@@ -1,7 +1,7 @@
 ; charset=UTF-8
 @@@	The Unicode Standard 19.0.0
 @@@+	NamesList-19.0.0.txt
-@+	Generation Date: 2026-10-09, 10:43:08 GMT
+@+	Generation Date: 2026-10-13, 13:46:14 GMT
 	Unicode 19.0.0 names list.
 	Roll up of post 18.0 release bug fixes and suggestions.
 	Repertoire synched with UnicodeData-18.0.0d10.txt.
@@ -11,6 +11,7 @@
 	Add subhead at 0CF3, update annotation for 0CF3.
 	Remove annotation for 0C82.
 	Remove erroneous xref at 031C.
+	Update annotations for Visual_Order_Left characters.
 	This file is semi-automatically derived from UnicodeData.txt and
 	a set of manually created annotations using a script to select
 	or suppress information from the data file. The rules used
@@ -6993,7 +6994,7 @@
 @		Currency symbol
 0E3F	THAI CURRENCY SYMBOL BAHT
 @		Vowels
-@+		These vowels precede a consonant in visual order.
+@+		These vowels are stored before the associated consonant and are displayed to its left.
 0E40	THAI CHARACTER SARA E
 0E41	THAI CHARACTER SARA AE
 0E42	THAI CHARACTER SARA O
@@ -7151,7 +7152,7 @@
 0EBD	LAO SEMIVOWEL SIGN NYO
 	= nyo fyang
 @		Vowels
-@+		These vowels precede a consonant in visual order.
+@+		These vowels are stored before the associated consonant and are displayed to its left.
 0EC0	LAO VOWEL SIGN E
 0EC1	LAO VOWEL SIGN EI
 0EC2	LAO VOWEL SIGN O
@@ -10457,15 +10458,15 @@
 19B3	NEW TAI LUE VOWEL SIGN U
 19B4	NEW TAI LUE VOWEL SIGN UU
 19B5	NEW TAI LUE VOWEL SIGN E
-	* precedes consonant in visual order
+	* stored before the associated consonant and displayed to its left
 19B6	NEW TAI LUE VOWEL SIGN AE
-	* precedes consonant in visual order
+	* stored before the associated consonant and displayed to its left
 19B7	NEW TAI LUE VOWEL SIGN O
-	* precedes consonant in visual order
+	* stored before the associated consonant and displayed to its left
 19B8	NEW TAI LUE VOWEL SIGN OA
 19B9	NEW TAI LUE VOWEL SIGN UE
 19BA	NEW TAI LUE VOWEL SIGN AY
-	* precedes consonant in visual order
+	* stored before the associated consonant and displayed to its left
 19BB	NEW TAI LUE VOWEL SIGN AAY
 19BC	NEW TAI LUE VOWEL SIGN UY
 19BD	NEW TAI LUE VOWEL SIGN OY
@@ -26503,18 +26504,18 @@ AAB2	TAI VIET VOWEL I
 AAB3	TAI VIET VOWEL UE
 AAB4	TAI VIET VOWEL U
 AAB5	TAI VIET VOWEL E
-	* precedes consonant in visual order
+	* stored before the associated consonant and displayed to its left
 AAB6	TAI VIET VOWEL O
-	* precedes consonant in visual order
+	* stored before the associated consonant and displayed to its left
 AAB7	TAI VIET MAI KHIT
 AAB8	TAI VIET VOWEL IA
 AAB9	TAI VIET VOWEL UEA
-	* precedes consonant in visual order
+	* stored before the associated consonant and displayed to its left
 AABA	TAI VIET VOWEL UA
 AABB	TAI VIET VOWEL AUE
-	* precedes consonant in visual order
+	* stored before the associated consonant and displayed to its left
 AABC	TAI VIET VOWEL AY
-	* precedes consonant in visual order
+	* stored before the associated consonant and displayed to its left
 AABD	TAI VIET VOWEL AN
 AABE	TAI VIET VOWEL AM
 @		Tones
