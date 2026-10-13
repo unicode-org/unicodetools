@@ -1,7 +1,7 @@
 ; charset=UTF-8
 @@@	The Unicode Standard 19.0.0
 @@@+	NamesList-19.0.0.txt
-@+	Generation Date: 2026-10-13, 13:46:14 GMT
+@+	Generation Date: 2026-10-13, 14:17:34 GMT
 	Unicode 19.0.0 names list.
 	Roll up of post 18.0 release bug fixes and suggestions.
 	Repertoire synched with UnicodeData-18.0.0d10.txt.
@@ -12,12 +12,15 @@
 	Remove annotation for 0C82.
 	Remove erroneous xref at 031C.
 	Update annotations for Visual_Order_Left characters.
-	This file is semi-automatically derived from UnicodeData.txt and
+	This file is generated from UnicodeData.txt,
+	StandardizedVariants.txt, Unikemet.txt, and from
 	a set of manually created annotations using a script to select
-	or suppress information from the data file. The rules used
+	or suppress information from the data files. The rules used
 	for this process are aimed at readability for the human reader,
-	at the expense of some details; therefore, this file should not
+	at the expense of some details; therefore, this file should NOT
 	be parsed for machine-readable information.
+	For information regarding the syntax conventions used in
+	NamesList.txt, see NamesList.html.
 @+		© 2026 Unicode®, Inc.
 	For terms of use and license, see https://www.unicode.org/terms_of_use.html
 @@	0000	C0 Controls and Basic Latin (Basic Latin)	007F
