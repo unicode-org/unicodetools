@@ -1,10 +1,11 @@
 ; charset=UTF-8
 @@@	The Unicode Standard 19.0.0
 @@@+	NamesList-19.0.0.txt
-@+	Generation Date: 2026-11-04, 07:58:20 GMT
+@+	Generation Date: 2026-11-04, 09:46:46 GMT
 	Unicode 19.0.0 names list.
 	Picking up annotations for new repertoire from Amd1.2.
 	Repertoire synched with UnicodeData-19.0.0d1.txt.
+	Remove some redundant annotations in Vithkuqi block.
 	This file is generated from UnicodeData.txt,
 	StandardizedVariants.txt, Unikemet.txt, and from
 	a set of manually created annotations using a script to select
@@ -31661,10 +31662,8 @@ FFFF	<not a character>
 1057A	VITHKUQI CAPITAL LETTER GA
 1057C	VITHKUQI CAPITAL LETTER HA
 1057D	VITHKUQI CAPITAL LETTER HHA
-	* used in 19th-century orthography
 1057E	VITHKUQI CAPITAL LETTER I
 1057F	VITHKUQI CAPITAL LETTER IJE
-	* used in 19th-century orthography
 10580	VITHKUQI CAPITAL LETTER JE
 10581	VITHKUQI CAPITAL LETTER KA
 10582	VITHKUQI CAPITAL LETTER LA
@@ -31699,10 +31698,8 @@ FFFF	<not a character>
 105A1	VITHKUQI SMALL LETTER GA
 105A3	VITHKUQI SMALL LETTER HA
 105A4	VITHKUQI SMALL LETTER HHA
-	* used in 19th-century orthography
 105A5	VITHKUQI SMALL LETTER I
 105A6	VITHKUQI SMALL LETTER IJE
-	* used in 19th-century orthography
 105A7	VITHKUQI SMALL LETTER JE
 105A8	VITHKUQI SMALL LETTER KA
 105A9	VITHKUQI SMALL LETTER LA
