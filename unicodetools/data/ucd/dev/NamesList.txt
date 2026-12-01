@@ -1,11 +1,14 @@
 ; charset=UTF-8
 @@@	The Unicode Standard 19.0.0
 @@@+	NamesList-19.0.0.txt
-@+	Generation Date: 2026-11-04, 09:46:46 GMT
+@+	Generation Date: 2026-12-01, 11:05:01 GMT
 	Unicode 19.0.0 names list.
 	Picking up annotations for new repertoire from Amd1.2.
 	Repertoire synched with UnicodeData-19.0.0d1.txt.
 	Remove some redundant annotations in Vithkuqi block.
+	Add annotation to 1CED5.
+	Add xref to FE46.
+	Add Uzbek annotation to 011F and 015F
 	This file is generated from UnicodeData.txt,
 	StandardizedVariants.txt, Unikemet.txt, and from
 	a set of manually created annotations using a script to select
@@ -1078,7 +1081,7 @@
 011E	LATIN CAPITAL LETTER G WITH BREVE
 	: 0047 0306
 011F	LATIN SMALL LETTER G WITH BREVE
-	* Turkish, Azerbaijani
+	* Turkish, Azerbaijani, Uzbek
 	x (latin small letter g with caron - 01E7)
 	: 0067 0306
 0120	LATIN CAPITAL LETTER G WITH DOT ABOVE
@@ -1283,7 +1286,7 @@
 015E	LATIN CAPITAL LETTER S WITH CEDILLA
 	: 0053 0327
 015F	LATIN SMALL LETTER S WITH CEDILLA
-	* Turkish, Azerbaijani, ...
+	* Turkish, Azerbaijani, Uzbek, ...
 	* the character 0219 should be used instead for Romanian
 	x (latin small letter s with comma below - 0219)
 	: 0073 0327
@@ -29597,6 +29600,7 @@ FE45	SESAME DOT
 	x (small ideographic comma - FE51)
 FE46	WHITE SESAME DOT
 	* sesame dots are used beside vertical text for emphasis
+	x (white ideographic comma - 16FE5)
 @		Glyphs for vertical variants
 FE47	PRESENTATION FORM FOR VERTICAL LEFT SQUARE BRACKET
 	x (top square bracket - 23B4)
@@ -57557,6 +57561,7 @@ FFFF	<not a character>
 1CED4	ALCHEMICAL SYMBOL FOR SALT OF TARTAR
 	x (alchemical symbol for tartar - 1F73F)
 1CED5	ALCHEMICAL SYMBOL FOR RETORT-2
+	* with crossbar
 	x (alchemical symbol for retort - 1F76D)
 @		Radix signs for historical mathematics
 1CEDD	SQUARE ROOT OF SQUARE ROOT
