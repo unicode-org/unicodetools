@@ -1,5 +1,5 @@
 # DerivedAge-19.0.0.txt
-# Date: 2026-11-19, 20:14:41 GMT
+# Date: 2026-12-01, 16:44:45 GMT
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -2183,6 +2183,7 @@ AB6C..AB6D    ; 18.0 #   [2] LATIN CAPITAL LETTER SCRIPT R..LATIN CAPITAL LETTER
 # Newly assigned in Unicode 19.0.0 (September, 2027)
 
 0C70          ; 19.0 #       TELUGU SIGN SPACING CANDRABINDU
+0CF0          ; 19.0 #       KANNADA SIGN ARDHANUSVARA
 0CF4          ; 19.0 #       KANNADA SIGN COMBINING ANUSVARA ABOVE
 1C8B          ; 19.0 #       CYRILLIC SMALL LETTER YERU WITH CONNECTING BAR
 20C5          ; 19.0 #       BELARUSIAN RUBLE SIGN
@@ -2213,6 +2214,6 @@ AB6E          ; 19.0 #       LATIN CAPITAL LETTER U WITH LEFT HOOK
 2FA20..2FA96  ; 19.0 # [119] CJK UNIFIED IDEOGRAPH-2FA20..CJK UNIFIED IDEOGRAPH-2FA96
 2FAA0..2FC16  ; 19.0 # [375] CJK UNIFIED IDEOGRAPH-2FAA0..CJK UNIFIED IDEOGRAPH-2FC16
 
-# Total code points: 2050
+# Total code points: 2051
 
 # EOF

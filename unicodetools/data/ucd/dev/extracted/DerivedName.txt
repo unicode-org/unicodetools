@@ -1,5 +1,5 @@
 # DerivedName-19.0.0.txt
-# Date: 2026-11-19, 20:14:49 GMT
+# Date: 2026-12-01, 16:44:52 GMT
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -2960,6 +2960,7 @@
 0CED          ; KANNADA DIGIT SEVEN
 0CEE          ; KANNADA DIGIT EIGHT
 0CEF          ; KANNADA DIGIT NINE
+0CF0          ; KANNADA SIGN ARDHANUSVARA
 0CF1          ; KANNADA SIGN JIHVAMULIYA
 0CF2          ; KANNADA SIGN UPADHMANIYA
 0CF3          ; KANNADA SIGN COMBINING ANUSVARA ABOVE RIGHT
@@ -48138,6 +48139,6 @@ E01ED         ; VARIATION SELECTOR-254
 E01EE         ; VARIATION SELECTOR-255
 E01EF         ; VARIATION SELECTOR-256
 
-# Total code points: 174858
+# Total code points: 174859
 
 # EOF
