@@ -1,3 +1,4 @@
+0CF0; Other_Alphabetic
 # PropList-19.0.0.txt
 # Date: 2026-11-19, 20:15:16 GMT
 # © 2026 Unicode®, Inc.
