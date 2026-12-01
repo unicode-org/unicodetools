@@ -13,9 +13,9 @@ Ignoring Confusable_MA Identifier_Status Identifier_Type Idn_Status Idn_Mapping 
 
 Propertywise [\N{0CF0:KANNADA SIGN ARDHANUSVARA}]
 CorrespondTo [\N{0C01:TELUGU SIGN CANDRABINDU}]
-UpTo Block             (Kannada vs Telugu),
-     Script            (Kannada vs Telugu),
-     Script_Extensions (Kannada vs Telugu)
+UpTo: Block             (Kannada vs Telugu),
+      Script            (Kannada vs Telugu),
+      Script_Extensions (Kannada vs Telugu)
 
 end Ignoring;
 
