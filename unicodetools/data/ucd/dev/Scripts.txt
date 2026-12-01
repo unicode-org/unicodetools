@@ -1,3 +1,4 @@
+0CF0; Kannada
 # Scripts-19.0.0.txt
 # Date: 2026-11-19, 20:15:35 GMT
 # © 2026 Unicode®, Inc.
