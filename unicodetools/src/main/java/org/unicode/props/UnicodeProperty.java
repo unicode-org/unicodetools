@@ -661,6 +661,9 @@ public abstract class UnicodeProperty extends UnicodeLabel {
         return getUnicodeMap(false);
     }
 
+    /**
+     * @return Whether this is a code point property with the same value for all code points.
+     */
     public boolean isTrivial() {
         final var map = getUnicodeMap();
         return (map.stringKeys() == null || map.stringKeys().isEmpty())
