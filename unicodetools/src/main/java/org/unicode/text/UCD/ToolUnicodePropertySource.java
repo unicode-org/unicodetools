@@ -702,6 +702,11 @@ public class ToolUnicodePropertySource extends UnicodeProperty.Factory {
                         public String _getValue(int cp) {
                             return nf.normalize(cp);
                         }
+
+                        @Override
+                        public boolean isTrivial() {
+                            return false;
+                        }
                     }.setMain(
                             "to" + nf.getName(),
                             "to" + nf.getName(),
