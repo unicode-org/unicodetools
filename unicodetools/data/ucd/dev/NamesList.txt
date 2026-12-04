@@ -1,14 +1,15 @@
 ; charset=UTF-8
 @@@	The Unicode Standard 19.0.0
 @@@+	NamesList-19.0.0.txt
-@+	Generation Date: 2026-12-01, 11:05:01 GMT
+@+	Generation Date: 2026-12-04, 10:54:17 GMT
 	Unicode 19.0.0 names list.
 	Picking up annotations for new repertoire from Amd1.2.
 	Repertoire synched with UnicodeData-19.0.0d1.txt.
 	Remove some redundant annotations in Vithkuqi block.
 	Add annotation to 1CED5.
 	Add xref to FE46.
-	Add Uzbek annotation to 011F and 015F
+	Add Uzbek annotation to 011F and 015F.
+	Add annotations for 1BC9 and 1BCA.
 	This file is generated from UnicodeData.txt,
 	StandardizedVariants.txt, Unikemet.txt, and from
 	a set of manually created annotations using a script to select
@@ -11212,7 +11213,9 @@
 1BC7	BATAK LETTER PA
 1BC8	BATAK LETTER SIMALUNGUN PA
 1BC9	BATAK LETTER NA
+	* also used in Mandailing
 1BCA	BATAK LETTER MANDAILING NA
+	* only used for the archaic form
 1BCB	BATAK LETTER WA
 	* Toba letter wa can be represented by either 1BCB or 1BCD
 1BCC	BATAK LETTER SIMALUNGUN WA
