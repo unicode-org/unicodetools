@@ -148,6 +148,7 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
         final boolean isRegularExpressionMatch =
                 propertyPredicate.startsWith("/") && propertyPredicate.endsWith("/");
         if (isPropertyComparison) {
+            notifyPropertyComparison();
             if (isAge) {
                 throw new IllegalArgumentException(
                         "Invalid binary-query-expression with property-comparison for Age");
@@ -203,6 +204,7 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                 return compareProperties(queriedProperty, comparisonProperty);
             }
         } else if (isRegularExpressionMatch) {
+            notifyRegularExpressionMatch();
             if (isAge) {
                 throw new IllegalArgumentException(
                         "Invalid binary-query-expression with regular-expression-match for Age");
@@ -333,6 +335,7 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
         if (posColon < 0) {
             return null;
         }
+        notifyVersionQualifier();
         final String versionQualifier = qualified.substring(0, posColon + 1);
         qualified.delete(0, posColon + 1);
         if (versionQualifier.equals("U-1:")) {
@@ -557,6 +560,9 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
     }
 
     protected void notifyUsedProperty(UnicodeProperty property) {}
+    protected void notifyVersionQualifier() {}
+    protected void notifyPropertyComparison() {}
+    protected void notifyRegularExpressionMatch() {}
 
     protected VersionInfo implicitVersion;
     protected VersionInfo previousVersion;

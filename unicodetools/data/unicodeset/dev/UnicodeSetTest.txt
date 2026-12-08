@@ -1,5 +1,5 @@
 # Each test case is a semicolon-separated line with the following fields:
-# scope ; general ; properties ; elements ; non-elements ; size ; expression
+# scope ; special ; properties ; elements ; non-elements ; size ; expression
 # The expression field is the expression under test; except in Ill_Formed test
 # cases, it represents a set according to the UnicodeSet specification.
 # This is the set under test.
@@ -23,7 +23,7 @@
 # * Ill_Formed
 #   An implementation with no extension shall reject these expressions.
 #
-# The general field is empty unless the test case makes use of syntactic
+# The special field is empty unless the test case makes use of syntactic
 # categories not recommended for support in general-purpose APIs (those with a
 # gray background in the grammar).
 # When it is nonempty, it lists the syntactic categories used among the
@@ -154,7 +154,7 @@ Minimally_Consistent ; property-comparison; Simple_Case_Folding Case_Folding ; <
 Minimally_Consistent ; property-comparison; Numeric_Value kPrimaryNumeric ; <4E00> <0061> ; <0031> <5146> <79ED> ;; \p{Numeric_Value=@kPrimaryNumeric@}
 Minimally_Consistent ; property-comparison; Script Script_Extensions ; <0061> ; <0964> ;; \p{Script_Extensions=@Script@}
 # \p{U15.0:Line_Break≠@U15.1:Line_Break@} already covered above.
-Minimally_Consistent ; property-comparison; kPrimaryNumeric ; <5146> ;;; \p{U16.0:kPrimaryNumeric≠@U17.0:kPrimaryNumeric@}
+Minimally_Consistent ; version-qualifier property-comparison; kPrimaryNumeric ; <5146> ;;; \p{U16.0:kPrimaryNumeric≠@U17.0:kPrimaryNumeric@}
 # Examples from Section 2.5.3.3.
 Minimally_Consistent ; property-comparison ; Simple_Case_Folding ; <0061> <00DF> <4E00> ; <0041> ;; \p{scf=@code point@}
 Minimally_Consistent ; property-comparison ; kIRG_GSource ; <4E00> ; <0061> ;; [:^kIRG_GSource=@none@:]
@@ -234,11 +234,7 @@ Ill_Formed ;;;  ;        ;        ; [$ a]
 Ill_Formed ;;;  ;        ;        ; [$und]
 Ill_Formed ;;;  ;        ;        ; [$a$]
 Ill_Formed ;;;  ;        ;        ; [a$]
-# TODO(egg): Ill-formed according to DUTS #61, well-formed according to ICU (currently documented as
-# an extension) and explicitly called out as well-formed in UTS #35.
-# Consider changing DUTS #61 and this line to
-# Consistent             ;;; <007D> ;  ; 1 ; [}]
-Ill_Formed             ;;;;  ;  ;   [}]
+Consistent ;;; <007D> ;  ; 1      ; [}]
 Ill_Formed ;;;  ;        ;        ; [{]
 # [{}] covered above.
 Ill_Formed ;;;  ; ;; [{}}]
