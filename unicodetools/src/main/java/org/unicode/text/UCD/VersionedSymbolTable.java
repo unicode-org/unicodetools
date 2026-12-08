@@ -560,8 +560,11 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
     }
 
     protected void notifyUsedProperty(UnicodeProperty property) {}
+
     protected void notifyVersionQualifier() {}
+
     protected void notifyPropertyComparison() {}
+
     protected void notifyRegularExpressionMatch() {}
 
     protected VersionInfo implicitVersion;

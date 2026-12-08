@@ -69,8 +69,16 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
             final String[] fields =
                     Arrays.stream(contents.split(";")).map(String::strip).toArray(String[]::new);
             final var scope = fields[0];
-            final Set<SpecialPurposeFeature> specialPurposeFeatures = fields[1].isEmpty()
-                            ? Set.of() : Arrays.stream(fields[1].split(" ")).map(f -> SpecialPurposeFeature.valueOf(f.toUpperCase(Locale.ROOT).replace("-", "_"))).collect(Collectors.toSet());
+            final Set<SpecialPurposeFeature> specialPurposeFeatures =
+                    fields[1].isEmpty()
+                            ? Set.of()
+                            : Arrays.stream(fields[1].split(" "))
+                                    .map(
+                                            f ->
+                                                    SpecialPurposeFeature.valueOf(
+                                                            f.toUpperCase(Locale.ROOT)
+                                                                    .replace("-", "_")))
+                                    .collect(Collectors.toSet());
             final Set<String> properties =
                     fields[2].isEmpty()
                             ? Set.of()
@@ -136,16 +144,20 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
                     unexpected.removeAll(specialPurposeFeatures);
                     errln(
                             "*** Evaluation depended on unexpected special-purpose features "
-                                    + unexpected.stream().map(SpecialPurposeFeature::toString).collect(Collectors.joining(", "))
+                                    + unexpected.stream()
+                                            .map(SpecialPurposeFeature::toString)
+                                            .collect(Collectors.joining(", "))
                                     + " for\n    "
                                     + line);
-                    }
+                }
                 if (!symbolTable.specialPurposeFeatures.containsAll(specialPurposeFeatures)) {
                     final var expected = new TreeSet<>(specialPurposeFeatures);
                     expected.removeAll(symbolTable.specialPurposeFeatures);
                     errln(
                             "*** Evaluation did not depend on expected special-purpose features "
-                                    + expected.stream().map(SpecialPurposeFeature::toString).collect(Collectors.joining(", "))
+                                    + expected.stream()
+                                            .map(SpecialPurposeFeature::toString)
+                                            .collect(Collectors.joining(", "))
                                     + " for\n    "
                                     + line);
                 }
