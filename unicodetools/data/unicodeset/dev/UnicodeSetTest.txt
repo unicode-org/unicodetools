@@ -1,8 +1,22 @@
+# UnicodeSetTest.txt
+# Date: 2026-12-08, 00:00:00 GMT
+# © 2026 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use and license, see https://www.unicode.org/terms_of_use.html
+# For documentation, see http://www.unicode.org/reports/tr61/
+#
+# This file contains test cases for the notation defined in Version 1 of
+# Unicode Technical Standard #61, Unicode Set Notation.
+#
 # Each test case is a semicolon-separated line with the following fields:
 # scope ; special-purpose ; properties ; elements ; non-elements ; size ; expression
 # The expression field is the expression under test; except in Ill_Formed test
 # cases, it represents a set according to the UnicodeSet specification.
 # This is the set under test.
+#
+# These test cases are applicable to an implementation that uses any version of
+# Unicode between 16.0 and 18.0 for property queries without a
+# version-qualifier.
 #
 # The scope field has one of the following values:
 # * Syntactically_Complete

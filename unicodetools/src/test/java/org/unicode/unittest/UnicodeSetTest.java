@@ -15,6 +15,9 @@ import org.unicode.text.utility.Settings;
 import org.unicode.text.utility.Utility;
 
 public class UnicodeSetTest extends TestFmwkMinusMinus {
+    // One test uses kEH_Desc, introduced in 16.0.
+    private static VersionInfo MINIMUM_IMPLICIT_VERSION = VersionInfo.UNICODE_16_0;
+
     private static enum Scope {
         Syntactically_Complete,
         Minimally_Consistent,
@@ -59,13 +62,13 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
     }
 
     private static class TestCase {
-        private final Scope scope;
-        private final Set<SpecialPurposeFeature> specialPurposeFeatures;
-        private final Set<String> properties;
-        private final Set<String> elements;
-        private final Set<String> nonElements;
-        private final Integer size;
-        private final String expression;
+        public final Scope scope;
+        public final Set<SpecialPurposeFeature> specialPurposeFeatures;
+        public final Set<String> properties;
+        public final Set<String> elements;
+        public final Set<String> nonElements;
+        public final Integer size;
+        public final String expression;
 
         private final String context;
 
@@ -115,7 +118,11 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
             this.context = context;
         }
 
-        public void verify(TestFmwkMinusMinus test) {
+        public void verify(TestFmwkMinusMinus test, VersionInfo implicitVersion) {
+            final String context =
+                    this.context
+                            + " with implicit version "
+                            + implicitVersion.getVersionString(2, 3);
             if (scope == Scope.Ill_Formed) {
                 test.assertEquals(
                         "Ill-formed test must not expect elements:\n" + context,
@@ -128,7 +135,7 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
                 test.assertEquals("Ill-formed test must not expect size:\n" + context, null, size);
             }
             UnicodeSet setUnderTest = null;
-            final var symbolTable = new UnicodeSetTestSymbolTable(Settings.LATEST_VERSION_INFO);
+            final var symbolTable = new UnicodeSetTestSymbolTable(implicitVersion);
             try {
                 setUnderTest = new UnicodeSet(expression, null, symbolTable);
                 if (scope == Scope.Ill_Formed) {
@@ -243,7 +250,16 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
             if (contents.isEmpty()) {
                 continue;
             }
-            new TestCase(contents, lineNumber + ": " + line).verify(this);
+            final var testCase = new TestCase(contents, lineNumber + ": " + line);
+            testCase.verify(this, Settings.LATEST_VERSION_INFO);
+            if (!testCase.properties.isEmpty()) {
+                for (final var version : Utility.UNICODE_VERSIONS) {
+                    if (version.compareTo(MINIMUM_IMPLICIT_VERSION) < 0) {
+                        continue;
+                    }
+                    testCase.verify(this, version);
+                }
+            }
         }
     }
 }
