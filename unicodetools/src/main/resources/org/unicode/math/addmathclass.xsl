@@ -9,13 +9,14 @@
 
 <xsl:stylesheet version="3.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-  <xsl:variable name="ucd" select="doc('ucd.nounihan.grouped.xml')"/>
+	<xsl:param name="ucdxmlgroupedfile" select="'ucd.nounihan.grouped.xml'"/>
+	<xsl:variable name="ucd" select="doc($ucdxmlgroupedfile)"/>
   <xsl:variable name="ex" select="/"/>
   <xsl:output doctype-system="MathClassEx.dtd" indent="no"/>
   <xsl:key name="c" match="char" use="@cp"/>
     
   <xsl:template match="/">
-    <mathchars unicode="17.0" tr25="16">
+    <mathchars data="18.0.0" tr25="18" unicode="18.0.0">
       <xsl:message select="'###', count($ucd//*:char[@Math='Y']|$ucd//*:group[@Math='Y']/*:char[not(@Math='N')])"/>
       <xsl:for-each select="$ucd//*:char[@Math='Y']|
 			    $ucd//*:group[@Math='Y']/*:char[not(@Math='N')]|
@@ -30,16 +31,19 @@
 	  <xsl:copy-of select="key('c',@cp,$ex)/@note"/>
 	  <xsl:copy-of select="key('c',@cp,$ex)/@deprecated"/>
 	</char>
+	<xsl:comment select="(@gc, ../@gc)[1],@na"/>
 	<xsl:if test="@first-cp">
 	  <xsl:text>&#10;   </xsl:text>
 	  <char>
 	    <xsl:copy-of select="key('c',@first-cp,$ex)/following-sibling::*[1]/@*"/>
 	  </char>
+	  <xsl:comment select="(@gc, ../@gc)[1],@na"/>
 	  <xsl:if test="key('c',@first-cp,$ex)/following-sibling::*[2]/@unassigned">
 	    <xsl:text>&#10;   </xsl:text>
 	    <char>
 	      <xsl:copy-of select="key('c',@first-cp,$ex)/following-sibling::*[2]/@*"/>
 	    </char>
+	    <xsl:comment select="(@gc, ../@gc)[1],@na"/>
 	  </xsl:if>
 	</xsl:if>
       </xsl:for-each>
