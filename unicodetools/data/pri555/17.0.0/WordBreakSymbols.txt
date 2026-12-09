@@ -1,5 +1,5 @@
 # WordBreakSymbols-17.0.0.txt
-# Date: 2026-09-30, 01:50:08 GMT
+# Date: 2026-12-09, 03:04:36 GMT
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -30,5 +30,5 @@ ALetter_ExtPict ; [\p{Word_Break=ALetter}&\p{Extended_Pictographic=True}] ;
 RI ; [\p{Word_Break=Regional_Indicator}] ; 
 XX_Hiragana|XX_Han|XX_ComplexContext ; [[\p{Word_Break=Other}&[:Hiragana:]] [\p{Word_Break=Other}&[:Han:]] [\p{Word_Break=Other}&[:LineBreak = Complex_Context:]]] ; XXmExtPictmHiraganamHanmComplexContext
 Extend_Han|Extend_ComplexContext ; [[\p{Word_Break=Extend}&[:Han:]] [\p{Word_Break=Extend}&[:LineBreak = Complex_Context:]]] ; ExtendmHanmComplexContext|Format
-ALetter_HangulSyllable|ALetter_Han ; [[\p{Word_Break=ALetter}&[\uac00-\ud7a3]] [\p{Word_Break=ALetter}&[:Han:]]] ; ALettermExtPictmHangulSyllablemHan
+ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; [[\p{Word_Break=ALetter}&[\uac00-\ud7a3]] [\p{Word_Break=ALetter}&[:Han:]] [[{ALetter_Dictionary}]]] ; ALettermExtPictmHangulSyllablemHan
 Katakana ; [\p{Word_Break=Katakana}] ; Katakana

@@ -47,7 +47,7 @@ public class GenerateBreakStateTables {
         }
     }
 
-    private static final Map<Integer, String> LINE_TAILORING_HOOKS =
+    private static final Map<Integer, String> SHADOW_SYMBOLS =
             Map.ofEntries(
                     Map.entry(0x100003, "NON_EAST_ASIAN_UNCLASSIFIED"),
                     Map.entry(0x100000, "EAST_ASIAN_UNCLASSIFIED"),
@@ -58,7 +58,8 @@ public class GenerateBreakStateTables {
                     Map.entry(0x100006, "NON_EAST_ASIAN_PRX"),
                     Map.entry(0x100007, "EAST_ASIAN_PRX"),
                     Map.entry(0x100008, "LOOSE_HYPHEN"),
-                    Map.entry(0x100010, "LOOSE_DASH") /*,
+                    Map.entry(0x100010, "LOOSE_DASH"),
+                    Map.entry(0x100011, "ALetter_Dictionary") /*,
                     Map.entry(0x100009, "EAST_ASIAN_PHRASE_ID"),
                     Map.entry(0x10000A, "EAST_ASIAN_PHRASE_AL"),
                     Map.entry(0x10000B, "EAST_ASIAN_PHRASE_CM"),
@@ -181,18 +182,20 @@ public class GenerateBreakStateTables {
         final int privateUseClass = rbbi.fRData.fTrie.get(0xF0000);
         for (int cp = 0; cp <= 0x10FFFF; ++cp) {
             int partIndex = rbbi.fRData.fTrie.get(cp);
-            if (LINE_TAILORING_HOOKS.containsKey(cp) && partIndex != privateUseClass) {
-                if (!rbbiPartition.containsKey(partIndex)) {
-                    final String hookName = LINE_TAILORING_HOOKS.get(cp);
-                    rbbiPartition.put(partIndex, new UnicodeSet().add(hookName));
-                    namedPartition.add(
-                            new NamedRefinedSet()
-                                    .intersect(
-                                            new NamedSet(
-                                                    hookName,
-                                                    "[{" + hookName + "}]",
-                                                    new UnicodeSet("[{" + hookName + "}]"))));
+            if (SHADOW_SYMBOLS.containsKey(cp) && partIndex != privateUseClass) {
+                final String symbolName = SHADOW_SYMBOLS.get(cp);
+                if (rbbiPartition.containsKey(partIndex)) {
+                    rbbiPartition.get(partIndex).add(symbolName);
+                } else {
+                    rbbiPartition.put(partIndex, new UnicodeSet().add(symbolName));
                 }
+                namedPartition.add(
+                        new NamedRefinedSet()
+                                .intersect(
+                                        new NamedSet(
+                                                symbolName,
+                                                "[{" + symbolName + "}]",
+                                                new UnicodeSet("[{" + symbolName + "}]"))));
                 partIndex = privateUseClass;
             }
             if (!rbbiPartition.containsKey(partIndex)) {
