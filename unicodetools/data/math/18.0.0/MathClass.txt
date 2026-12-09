@@ -1,6 +1,8 @@
 # File: MathClass.txt
-# Revision: 17
-# Date: 2026-09-19
+# Unicode Technical Report #25 revision: 18
+# Data file version: 18.0.0
+# Equivalent Unicode version: 18.0.0
+# Date: 2026-12-09
 #
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
@@ -52,7 +54,7 @@
 # This is indicated in 24 special purpose comments.
 #
 # The character repertoire of this revision is the repertoire of Unicode
-# Version 18.0. For more information see Revision 17 or later of UTR #25.
+# Version 18.0.0. For more information see Revision 18 or later of UTR #25.
 # ------------------------------------------------
 
 #code point;class
@@ -2400,7 +2402,7 @@ FFEC;X
 1D6A3;A
 1D6A4;A
 1D6A5;A
-1D6A6;N
+1D6A6;A
 1D6A8;A
 1D6A9;A
 1D6AA;A
@@ -2771,7 +2773,7 @@ FFEC;X
 1DB19;R
 1DB1A;R
 1DB1B;R
-1DB1C;N
+1DB1C;R
 1EE00;A
 1EE01;A
 1EE02;A

@@ -1,6 +1,8 @@
 # File: MathClassEx.txt
-# Revision: 17
-# Date: 2026-09-19
+# Unicode Technical Report #25 revision: 18
+# Data file version: 18.0.0
+# Equivalent Unicode version: 18.0.0
+# Date: 2026-12-09
 #
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
@@ -81,7 +83,7 @@
 # This is indicated in 24 special purpose comments.
 #
 # The character repertoire of this revision is the repertoire of Unicode
-# Version 18.0. For more information see Revision 17 or later of UTR #25.
+# Version 18.0.0. For more information see Revision 18 or later of UTR #25.
 # ------------------------------------------------
 
 #code point;class;entity;set;note/description # comment/Unicode name
@@ -2429,7 +2431,7 @@ FFEC;X;;;("wide" compatibility variants of arrows) # Sm (￬) HALFWIDTH DOWNWARD
 1D6A3;A;;; # Ll (𝚣) MATHEMATICAL MONOSPACE SMALL Z
 1D6A4;A;;; # Ll (𝚤) MATHEMATICAL ITALIC SMALL DOTLESS I
 1D6A5;A;;; # Ll (𝚥) MATHEMATICAL ITALIC SMALL DOTLESS J
-1D6A6;N;;; # Ll (𝚦) MATHEMATICAL ITALIC SMALL LIGATURE LONG S WITH DESCENDER S
+1D6A6;A;;; # Ll (𝚦) MATHEMATICAL ITALIC SMALL LIGATURE LONG S WITH DESCENDER S
 1D6A8;A;;; # Lu (𝚨) MATHEMATICAL BOLD CAPITAL ALPHA
 1D6A9;A;;; # Lu (𝚩) MATHEMATICAL BOLD CAPITAL BETA
 1D6AA;A;;; # Lu (𝚪) MATHEMATICAL BOLD CAPITAL GAMMA
@@ -2800,7 +2802,7 @@ FFEC;X;;;("wide" compatibility variants of arrows) # Sm (￬) HALFWIDTH DOWNWARD
 1DB19;R;;; # Sm (𝬙) LEIBNIZIAN SIMILARITY
 1DB1A;R;;; # Sm (𝬚) LEIBNIZIAN SIMILARITY-2
 1DB1B;R;;; # Sm (𝬛) LEIBNIZIAN DISSIMILARITY
-1DB1C;N;;; # Sm (𝬜) FACIT SYMBOL
+1DB1C;R;;; # Sm (𝬜) FACIT SYMBOL
 1EE00;A;;; # Lo (𞸀) ARABIC MATHEMATICAL ALEF
 1EE01;A;;; # Lo (𞸁) ARABIC MATHEMATICAL BEH
 1EE02;A;;; # Lo (𞸂) ARABIC MATHEMATICAL JEEM
