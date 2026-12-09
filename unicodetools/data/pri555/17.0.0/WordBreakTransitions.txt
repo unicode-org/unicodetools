@@ -1,5 +1,5 @@
 # WordBreakTransitions-17.0.0.txt
-# Date: 2026-12-09, 03:58:28 GMT
+# Date: 2026-12-09, 04:10:07 GMT
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -19,29 +19,29 @@ START ; MidNum ; XXmExtPictmHiraganamHanmComplexContext
 START ; MidNumLet ; XXmExtPictmHiraganamHanmComplexContext
 START ; Numeric ; Numeric
 START ; MidLetter ; XXmExtPictmHiraganamHanmComplexContext
-START ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
+START ; ALettermExtPictmHan ; ALettermExtPictmHan
 START ; ExtendNumLet ; ExtendNumLet
 START ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
 START ; ExtendmHanmComplexContext|Format ; XXmExtPictmHiraganamHanmComplexContext
 START ; Hebrew_Letter ; Hebrew_Letter
 START ; ZWJ ; ZWJ
-START ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+START ; ALetter_ExtPict ; ALettermExtPictmHan
 START ; RI ; RI
 START ; XX_Hiragana|XX_Han|XX_ComplexContext ; XXmExtPictmHiraganamHanmComplexContext
 START ; Extend_Han|Extend_ComplexContext ; XXmExtPictmHiraganamHanmComplexContext
-START ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
+START ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
 START ; Katakana ; Katakana
 Numeric Single_Quote ; Numeric ; Numeric
 Numeric Single_Quote ; ExtendmHanmComplexContext|Format ; Numeric Single_Quote
 Numeric Single_Quote ; ZWJ ; Numeric Single_Quote
 Numeric Single_Quote ; Extend_Han|Extend_ComplexContext ; Numeric Single_Quote
-ALettermExtPictmHangulSyllablemHan Single_Quote ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan Single_Quote ; ExtendmHanmComplexContext|Format ; ALettermExtPictmHangulSyllablemHan Single_Quote
-ALettermExtPictmHangulSyllablemHan Single_Quote ; Hebrew_Letter ; Hebrew_Letter
-ALettermExtPictmHangulSyllablemHan Single_Quote ; ZWJ ; ALettermExtPictmHangulSyllablemHan Single_Quote
-ALettermExtPictmHangulSyllablemHan Single_Quote ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan Single_Quote ; Extend_Han|Extend_ComplexContext ; ALettermExtPictmHangulSyllablemHan Single_Quote
-ALettermExtPictmHangulSyllablemHan Single_Quote ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
+ALettermExtPictmHan Single_Quote ; ALettermExtPictmHan ; ALettermExtPictmHan
+ALettermExtPictmHan Single_Quote ; ExtendmHanmComplexContext|Format ; ALettermExtPictmHan Single_Quote
+ALettermExtPictmHan Single_Quote ; Hebrew_Letter ; Hebrew_Letter
+ALettermExtPictmHan Single_Quote ; ZWJ ; ALettermExtPictmHan Single_Quote
+ALettermExtPictmHan Single_Quote ; ALetter_ExtPict ; ALettermExtPictmHan
+ALettermExtPictmHan Single_Quote ; Extend_Han|Extend_ComplexContext ; ALettermExtPictmHan Single_Quote
+ALettermExtPictmHan Single_Quote ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
 Hebrew_Letter Double_Quote ; ExtendmHanmComplexContext|Format ; Hebrew_Letter Double_Quote
 Hebrew_Letter Double_Quote ; Hebrew_Letter ; Hebrew_Letter
 Hebrew_Letter Double_Quote ; ZWJ ; Hebrew_Letter Double_Quote
@@ -55,169 +55,169 @@ WSegSpace ; ExtendmHanmComplexContext|Format ; XXmExtPictmHiraganamHanmComplexCo
 WSegSpace ; ZWJ ; ZWJ
 WSegSpace ; Extend_Han|Extend_ComplexContext ; XXmExtPictmHiraganamHanmComplexContext
 ExtendNumLet ; Numeric ; Numeric
-ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
-ExtendNumLet ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
+ExtendNumLet ; ALettermExtPictmHan ; ALettermExtPictmHan
+ExtendNumLet ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
 ExtendNumLet ; ExtendmHanmComplexContext|Format ; ExtendNumLet
 ExtendNumLet ; Hebrew_Letter ; Hebrew_Letter
 ExtendNumLet ; ZWJ ; ExtendNumLet ZWJ
-ExtendNumLet ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+ExtendNumLet ; ALetter_ExtPict ; ALettermExtPictmHan
 ExtendNumLet ; Extend_Han|Extend_ComplexContext ; ExtendNumLet
-ExtendNumLet ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
+ExtendNumLet ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
 ExtendNumLet ; Katakana ; Katakana
 ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
 ZWJ ; ExtendmHanmComplexContext|Format ; XXmExtPictmHiraganamHanmComplexContext
 ZWJ ; ZWJ ; ZWJ
-ZWJ ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+ZWJ ; ALetter_ExtPict ; ALettermExtPictmHan
 ZWJ ; Extend_Han|Extend_ComplexContext ; XXmExtPictmHiraganamHanmComplexContext
 RI ; ExtendmHanmComplexContext|Format ; RI
 RI ; ZWJ ; RI ZWJ
 RI ; RI ; XXmExtPictmHiraganamHanmComplexContext
 RI ; Extend_Han|Extend_ComplexContext ; RI
 ExtendNumLet ZWJ ; Numeric ; Numeric
-ExtendNumLet ZWJ ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
-ExtendNumLet ZWJ ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
+ExtendNumLet ZWJ ; ALettermExtPictmHan ; ALettermExtPictmHan
+ExtendNumLet ZWJ ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
 ExtendNumLet ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
 ExtendNumLet ZWJ ; ExtendmHanmComplexContext|Format ; ExtendNumLet
 ExtendNumLet ZWJ ; Hebrew_Letter ; Hebrew_Letter
 ExtendNumLet ZWJ ; ZWJ ; ExtendNumLet ZWJ
-ExtendNumLet ZWJ ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+ExtendNumLet ZWJ ; ALetter_ExtPict ; ALettermExtPictmHan
 ExtendNumLet ZWJ ; Extend_Han|Extend_ComplexContext ; ExtendNumLet
-ExtendNumLet ZWJ ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
+ExtendNumLet ZWJ ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
 ExtendNumLet ZWJ ; Katakana ; Katakana
 RI ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
 RI ZWJ ; ExtendmHanmComplexContext|Format ; RI
 RI ZWJ ; ZWJ ; RI ZWJ
-RI ZWJ ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+RI ZWJ ; ALetter_ExtPict ; ALettermExtPictmHan
 RI ZWJ ; RI ; XXmExtPictmHiraganamHanmComplexContext
 RI ZWJ ; Extend_Han|Extend_ComplexContext ; RI
-Hebrew_Letter Single_Quote ExtendmHanmComplexContext ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
+Hebrew_Letter Single_Quote ExtendmHanmComplexContext ; ALettermExtPictmHan ; ALettermExtPictmHan
 Hebrew_Letter Single_Quote ExtendmHanmComplexContext ; ExtendmHanmComplexContext|Format ; Hebrew_Letter Single_Quote ExtendmHanmComplexContext
 Hebrew_Letter Single_Quote ExtendmHanmComplexContext ; Hebrew_Letter ; Hebrew_Letter
 Hebrew_Letter Single_Quote ExtendmHanmComplexContext ; ZWJ ; Hebrew_Letter Single_Quote ZWJ
-Hebrew_Letter Single_Quote ExtendmHanmComplexContext ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+Hebrew_Letter Single_Quote ExtendmHanmComplexContext ; ALetter_ExtPict ; ALettermExtPictmHan
 Hebrew_Letter Single_Quote ExtendmHanmComplexContext ; Extend_Han|Extend_ComplexContext ; Hebrew_Letter Single_Quote ExtendmHanmComplexContext
-Hebrew_Letter Single_Quote ExtendmHanmComplexContext ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
-Hebrew_Letter Single_Quote ZWJ ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
+Hebrew_Letter Single_Quote ExtendmHanmComplexContext ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
+Hebrew_Letter Single_Quote ZWJ ; ALettermExtPictmHan ; ALettermExtPictmHan
 Hebrew_Letter Single_Quote ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
 Hebrew_Letter Single_Quote ZWJ ; ExtendmHanmComplexContext|Format ; Hebrew_Letter Single_Quote ExtendmHanmComplexContext
 Hebrew_Letter Single_Quote ZWJ ; Hebrew_Letter ; Hebrew_Letter
 Hebrew_Letter Single_Quote ZWJ ; ZWJ ; Hebrew_Letter Single_Quote ZWJ
-Hebrew_Letter Single_Quote ZWJ ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+Hebrew_Letter Single_Quote ZWJ ; ALetter_ExtPict ; ALettermExtPictmHan
 Hebrew_Letter Single_Quote ZWJ ; Extend_Han|Extend_ComplexContext ; Hebrew_Letter Single_Quote ExtendmHanmComplexContext
-Hebrew_Letter Single_Quote ZWJ ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
+Hebrew_Letter Single_Quote ZWJ ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
 Numeric ; Single_Quote ; Numeric Single_Quote
 Numeric ; MidNum ; Numeric Single_Quote
 Numeric ; MidNumLet ; Numeric Single_Quote
 Numeric ; Numeric ; Numeric
-Numeric ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
+Numeric ; ALettermExtPictmHan ; ALettermExtPictmHan
 Numeric ; ExtendNumLet ; Numeric ExtendNumLet
 Numeric ; ExtendmHanmComplexContext|Format ; Numeric
 Numeric ; Hebrew_Letter ; Hebrew_Letter
 Numeric ; ZWJ ; Numeric ZWJ
-Numeric ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+Numeric ; ALetter_ExtPict ; ALettermExtPictmHan
 Numeric ; Extend_Han|Extend_ComplexContext ; Numeric
-Numeric ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
+Numeric ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
 Numeric ExtendNumLet ; Numeric ; Numeric
-Numeric ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
-Numeric ExtendNumLet ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
+Numeric ExtendNumLet ; ALettermExtPictmHan ; ALettermExtPictmHan
+Numeric ExtendNumLet ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
 Numeric ExtendNumLet ; ExtendmHanmComplexContext|Format ; ExtendNumLet
 Numeric ExtendNumLet ; Hebrew_Letter ; Hebrew_Letter
 Numeric ExtendNumLet ; ZWJ ; ExtendNumLet ZWJ
-Numeric ExtendNumLet ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+Numeric ExtendNumLet ; ALetter_ExtPict ; ALettermExtPictmHan
 Numeric ExtendNumLet ; Extend_Han|Extend_ComplexContext ; ExtendNumLet
-Numeric ExtendNumLet ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
+Numeric ExtendNumLet ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
 Numeric ExtendNumLet ; Katakana ; Katakana
 Numeric ZWJ ; Single_Quote ; Numeric Single_Quote
 Numeric ZWJ ; MidNum ; Numeric Single_Quote
 Numeric ZWJ ; MidNumLet ; Numeric Single_Quote
 Numeric ZWJ ; Numeric ; Numeric
-Numeric ZWJ ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
+Numeric ZWJ ; ALettermExtPictmHan ; ALettermExtPictmHan
 Numeric ZWJ ; ExtendNumLet ; Numeric ExtendNumLet
 Numeric ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
 Numeric ZWJ ; ExtendmHanmComplexContext|Format ; Numeric
 Numeric ZWJ ; Hebrew_Letter ; Hebrew_Letter
 Numeric ZWJ ; ZWJ ; Numeric ZWJ
-Numeric ZWJ ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+Numeric ZWJ ; ALetter_ExtPict ; ALettermExtPictmHan
 Numeric ZWJ ; Extend_Han|Extend_ComplexContext ; Numeric
-Numeric ZWJ ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ; Single_Quote ; ALettermExtPictmHangulSyllablemHan Single_Quote
-ALettermExtPictmHangulSyllablemHan ; MidNumLet ; ALettermExtPictmHangulSyllablemHan Single_Quote
-ALettermExtPictmHangulSyllablemHan ; Numeric ; Numeric
-ALettermExtPictmHangulSyllablemHan ; MidLetter ; ALettermExtPictmHangulSyllablemHan Single_Quote
-ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
-ALettermExtPictmHangulSyllablemHan ; ExtendmHanmComplexContext|Format ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ; Hebrew_Letter ; Hebrew_Letter
-ALettermExtPictmHangulSyllablemHan ; ZWJ ; ALettermExtPictmHangulSyllablemHan ZWJ
-ALettermExtPictmHangulSyllablemHan ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ; Extend_Han|Extend_ComplexContext ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
+Numeric ZWJ ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
+ALettermExtPictmHan ; Single_Quote ; ALettermExtPictmHan Single_Quote
+ALettermExtPictmHan ; MidNumLet ; ALettermExtPictmHan Single_Quote
+ALettermExtPictmHan ; Numeric ; Numeric
+ALettermExtPictmHan ; MidLetter ; ALettermExtPictmHan Single_Quote
+ALettermExtPictmHan ; ALettermExtPictmHan ; ALettermExtPictmHan
+ALettermExtPictmHan ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
+ALettermExtPictmHan ; ExtendmHanmComplexContext|Format ; ALettermExtPictmHan
+ALettermExtPictmHan ; Hebrew_Letter ; Hebrew_Letter
+ALettermExtPictmHan ; ZWJ ; ALettermExtPictmHan ZWJ
+ALettermExtPictmHan ; ALetter_ExtPict ; ALettermExtPictmHan
+ALettermExtPictmHan ; Extend_Han|Extend_ComplexContext ; ALettermExtPictmHan
+ALettermExtPictmHan ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
 Hebrew_Letter ; Double_Quote ; Hebrew_Letter Double_Quote
 Hebrew_Letter ; Single_Quote ; Hebrew_Letter Single_Quote
-Hebrew_Letter ; MidNumLet ; ALettermExtPictmHangulSyllablemHan Single_Quote
+Hebrew_Letter ; MidNumLet ; ALettermExtPictmHan Single_Quote
 Hebrew_Letter ; Numeric ; Numeric
-Hebrew_Letter ; MidLetter ; ALettermExtPictmHangulSyllablemHan Single_Quote
-Hebrew_Letter ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
-Hebrew_Letter ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
+Hebrew_Letter ; MidLetter ; ALettermExtPictmHan Single_Quote
+Hebrew_Letter ; ALettermExtPictmHan ; ALettermExtPictmHan
+Hebrew_Letter ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
 Hebrew_Letter ; ExtendmHanmComplexContext|Format ; Hebrew_Letter
 Hebrew_Letter ; Hebrew_Letter ; Hebrew_Letter
 Hebrew_Letter ; ZWJ ; Hebrew_Letter ZWJ
-Hebrew_Letter ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+Hebrew_Letter ; ALetter_ExtPict ; ALettermExtPictmHan
 Hebrew_Letter ; Extend_Han|Extend_ComplexContext ; Hebrew_Letter
-Hebrew_Letter ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
-Katakana ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
+Hebrew_Letter ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
+Katakana ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
 Katakana ; ExtendmHanmComplexContext|Format ; Katakana
 Katakana ; ZWJ ; Katakana ZWJ
 Katakana ; Extend_Han|Extend_ComplexContext ; Katakana
 Katakana ; Katakana ; Katakana
-ALettermExtPictmHangulSyllablemHan ExtendNumLet ; Numeric ; Numeric
-ALettermExtPictmHangulSyllablemHan ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ExtendNumLet ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
-ALettermExtPictmHangulSyllablemHan ExtendNumLet ; ExtendmHanmComplexContext|Format ; ExtendNumLet
-ALettermExtPictmHangulSyllablemHan ExtendNumLet ; Hebrew_Letter ; Hebrew_Letter
-ALettermExtPictmHangulSyllablemHan ExtendNumLet ; ZWJ ; ExtendNumLet ZWJ
-ALettermExtPictmHangulSyllablemHan ExtendNumLet ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ExtendNumLet ; Extend_Han|Extend_ComplexContext ; ExtendNumLet
-ALettermExtPictmHangulSyllablemHan ExtendNumLet ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ExtendNumLet ; Katakana ; Katakana
-ALettermExtPictmHangulSyllablemHan ZWJ ; Single_Quote ; ALettermExtPictmHangulSyllablemHan Single_Quote
-ALettermExtPictmHangulSyllablemHan ZWJ ; MidNumLet ; ALettermExtPictmHangulSyllablemHan Single_Quote
-ALettermExtPictmHangulSyllablemHan ZWJ ; Numeric ; Numeric
-ALettermExtPictmHangulSyllablemHan ZWJ ; MidLetter ; ALettermExtPictmHangulSyllablemHan Single_Quote
-ALettermExtPictmHangulSyllablemHan ZWJ ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ZWJ ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
-ALettermExtPictmHangulSyllablemHan ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
-ALettermExtPictmHangulSyllablemHan ZWJ ; ExtendmHanmComplexContext|Format ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ZWJ ; Hebrew_Letter ; Hebrew_Letter
-ALettermExtPictmHangulSyllablemHan ZWJ ; ZWJ ; ALettermExtPictmHangulSyllablemHan ZWJ
-ALettermExtPictmHangulSyllablemHan ZWJ ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ZWJ ; Extend_Han|Extend_ComplexContext ; ALettermExtPictmHangulSyllablemHan
-ALettermExtPictmHangulSyllablemHan ZWJ ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
-Hebrew_Letter Single_Quote ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
+ALettermExtPictmHan ExtendNumLet ; Numeric ; Numeric
+ALettermExtPictmHan ExtendNumLet ; ALettermExtPictmHan ; ALettermExtPictmHan
+ALettermExtPictmHan ExtendNumLet ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
+ALettermExtPictmHan ExtendNumLet ; ExtendmHanmComplexContext|Format ; ExtendNumLet
+ALettermExtPictmHan ExtendNumLet ; Hebrew_Letter ; Hebrew_Letter
+ALettermExtPictmHan ExtendNumLet ; ZWJ ; ExtendNumLet ZWJ
+ALettermExtPictmHan ExtendNumLet ; ALetter_ExtPict ; ALettermExtPictmHan
+ALettermExtPictmHan ExtendNumLet ; Extend_Han|Extend_ComplexContext ; ExtendNumLet
+ALettermExtPictmHan ExtendNumLet ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
+ALettermExtPictmHan ExtendNumLet ; Katakana ; Katakana
+ALettermExtPictmHan ZWJ ; Single_Quote ; ALettermExtPictmHan Single_Quote
+ALettermExtPictmHan ZWJ ; MidNumLet ; ALettermExtPictmHan Single_Quote
+ALettermExtPictmHan ZWJ ; Numeric ; Numeric
+ALettermExtPictmHan ZWJ ; MidLetter ; ALettermExtPictmHan Single_Quote
+ALettermExtPictmHan ZWJ ; ALettermExtPictmHan ; ALettermExtPictmHan
+ALettermExtPictmHan ZWJ ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
+ALettermExtPictmHan ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
+ALettermExtPictmHan ZWJ ; ExtendmHanmComplexContext|Format ; ALettermExtPictmHan
+ALettermExtPictmHan ZWJ ; Hebrew_Letter ; Hebrew_Letter
+ALettermExtPictmHan ZWJ ; ZWJ ; ALettermExtPictmHan ZWJ
+ALettermExtPictmHan ZWJ ; ALetter_ExtPict ; ALettermExtPictmHan
+ALettermExtPictmHan ZWJ ; Extend_Han|Extend_ComplexContext ; ALettermExtPictmHan
+ALettermExtPictmHan ZWJ ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
+Hebrew_Letter Single_Quote ; ALettermExtPictmHan ; ALettermExtPictmHan
 Hebrew_Letter Single_Quote ; ExtendmHanmComplexContext|Format ; Hebrew_Letter Single_Quote ExtendmHanmComplexContext
 Hebrew_Letter Single_Quote ; Hebrew_Letter ; Hebrew_Letter
 Hebrew_Letter Single_Quote ; ZWJ ; Hebrew_Letter Single_Quote ZWJ
-Hebrew_Letter Single_Quote ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+Hebrew_Letter Single_Quote ; ALetter_ExtPict ; ALettermExtPictmHan
 Hebrew_Letter Single_Quote ; Extend_Han|Extend_ComplexContext ; Hebrew_Letter Single_Quote ExtendmHanmComplexContext
-Hebrew_Letter Single_Quote ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
+Hebrew_Letter Single_Quote ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
 Hebrew_Letter ZWJ ; Double_Quote ; Hebrew_Letter Double_Quote
 Hebrew_Letter ZWJ ; Single_Quote ; Hebrew_Letter Single_Quote
-Hebrew_Letter ZWJ ; MidNumLet ; ALettermExtPictmHangulSyllablemHan Single_Quote
+Hebrew_Letter ZWJ ; MidNumLet ; ALettermExtPictmHan Single_Quote
 Hebrew_Letter ZWJ ; Numeric ; Numeric
-Hebrew_Letter ZWJ ; MidLetter ; ALettermExtPictmHangulSyllablemHan Single_Quote
-Hebrew_Letter ZWJ ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
-Hebrew_Letter ZWJ ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
+Hebrew_Letter ZWJ ; MidLetter ; ALettermExtPictmHan Single_Quote
+Hebrew_Letter ZWJ ; ALettermExtPictmHan ; ALettermExtPictmHan
+Hebrew_Letter ZWJ ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
 Hebrew_Letter ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
 Hebrew_Letter ZWJ ; ExtendmHanmComplexContext|Format ; Hebrew_Letter
 Hebrew_Letter ZWJ ; Hebrew_Letter ; Hebrew_Letter
 Hebrew_Letter ZWJ ; ZWJ ; Hebrew_Letter ZWJ
-Hebrew_Letter ZWJ ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+Hebrew_Letter ZWJ ; ALetter_ExtPict ; ALettermExtPictmHan
 Hebrew_Letter ZWJ ; Extend_Han|Extend_ComplexContext ; Hebrew_Letter
-Hebrew_Letter ZWJ ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
-Katakana ZWJ ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
+Hebrew_Letter ZWJ ; ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHan
+Katakana ZWJ ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
 Katakana ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
 Katakana ZWJ ; ExtendmHanmComplexContext|Format ; Katakana
 Katakana ZWJ ; ZWJ ; Katakana ZWJ
-Katakana ZWJ ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
+Katakana ZWJ ; ALetter_ExtPict ; ALettermExtPictmHan
 Katakana ZWJ ; Extend_Han|Extend_ComplexContext ; Katakana
 Katakana ZWJ ; Katakana ; Katakana

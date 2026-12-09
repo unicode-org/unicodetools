@@ -61,18 +61,14 @@ $Hiragana           = [:Hiragana:];
 #   characters requiring dictionary break.
 
 $Control        = [\p{Grapheme_Cluster_Break = Control}];
-$HangulSyllable = [\uac00-\ud7a3];
 $ComplexContext = [:LineBreak = Complex_Context:];
 $KanaKanji      = [$Han $Hiragana $Katakana];
-# TODO(egg): Why is Hangul in there?  (And only the syllables, not the jamo.)
-# Added by https://github.com/unicode-org/icu/commit/c64c0299d73cd9de14022e2e47171e0eccb5ce23.
-$dictionaryCJK  = [$KanaKanji $HangulSyllable];
-$dictionary     = [$ComplexContext $dictionaryCJK $ALetter_Dictionary];
+$dictionary     = [$ComplexContext $KanaKanji $ALetter_Dictionary];
 
 # TODO: check if handling of katakana in dictionary makes rules incorrect/void
 
 # leave CJK scripts out of ALetterPlus
-$ALetterPlus  = $ALetter; # [$ALetter-$dictionaryCJK [$ComplexContext-$Extend-$Control]];
+$ALetterPlus  = $ALetter; # [$ALetter-$KanaKanji [$ComplexContext-$Extend-$Control]];
 
 
 ## -------------------------------------------------
