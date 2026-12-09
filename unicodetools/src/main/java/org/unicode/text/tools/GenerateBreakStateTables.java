@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Queue;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
@@ -144,7 +145,7 @@ public class GenerateBreakStateTables {
             final VersionInfo version,
             final Map<Integer, String> tagNames)
             throws IOException {
-        final var rules =
+        String rules =
                 StreamSupport.stream(
                                 FileUtilities.in(
                                                 Segmenter.class,
@@ -157,6 +158,24 @@ public class GenerateBreakStateTables {
                                         .spliterator(),
                                 false)
                         .collect(Collectors.joining("\n"));
+        // If some rule statuses are merged in our public state machine (this is the case of ICU
+        // ideographic and alphabetic words), we should merge them before generating the state
+        // machine, so that we do not maintain needless distinctions.
+        final Map<String, TreeSet<Integer>> nameToTags =
+                tagNames.entrySet().stream()
+                        .collect(
+                                Collectors.groupingBy(
+                                        Map.Entry::getValue,
+                                        Collectors.mapping(
+                                                Map.Entry::getKey,
+                                                Collectors.toCollection(TreeSet::new))));
+        for (final var tags : nameToTags.values()) {
+            if (tags.size() > 1) {
+                for (final var tag : tags) {
+                    rules = rules.replace("{" + tag + "}", "{" + tags.first() + "}");
+                }
+            }
+        }
         GenerateFromRules(name, rules, icuName, version, tagNames, /* checkNoOp= */ false);
     }
 

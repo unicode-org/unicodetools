@@ -1,5 +1,5 @@
 # WordBreakTransitions-17.0.0.txt
-# Date: 2026-12-09, 03:04:36 GMT
+# Date: 2026-12-09, 03:58:28 GMT
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -165,6 +165,11 @@ Hebrew_Letter ; ZWJ ; Hebrew_Letter ZWJ
 Hebrew_Letter ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
 Hebrew_Letter ; Extend_Han|Extend_ComplexContext ; Hebrew_Letter
 Hebrew_Letter ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
+Katakana ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
+Katakana ; ExtendmHanmComplexContext|Format ; Katakana
+Katakana ; ZWJ ; Katakana ZWJ
+Katakana ; Extend_Han|Extend_ComplexContext ; Katakana
+Katakana ; Katakana ; Katakana
 ALettermExtPictmHangulSyllablemHan ExtendNumLet ; Numeric ; Numeric
 ALettermExtPictmHangulSyllablemHan ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
 ALettermExtPictmHangulSyllablemHan ExtendNumLet ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
@@ -209,22 +214,7 @@ Hebrew_Letter ZWJ ; ZWJ ; Hebrew_Letter ZWJ
 Hebrew_Letter ZWJ ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
 Hebrew_Letter ZWJ ; Extend_Han|Extend_ComplexContext ; Hebrew_Letter
 Hebrew_Letter ZWJ ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
-Katakana ; ExtendNumLet ; Katakana ExtendNumLet
-Katakana ; ExtendmHanmComplexContext|Format ; Katakana
-Katakana ; ZWJ ; Katakana ZWJ
-Katakana ; Extend_Han|Extend_ComplexContext ; Katakana
-Katakana ; Katakana ; Katakana
-Katakana ExtendNumLet ; Numeric ; Numeric
-Katakana ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ; ALettermExtPictmHangulSyllablemHan
-Katakana ExtendNumLet ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
-Katakana ExtendNumLet ; ExtendmHanmComplexContext|Format ; ExtendNumLet
-Katakana ExtendNumLet ; Hebrew_Letter ; Hebrew_Letter
-Katakana ExtendNumLet ; ZWJ ; ExtendNumLet ZWJ
-Katakana ExtendNumLet ; ALetter_ExtPict ; ALettermExtPictmHangulSyllablemHan
-Katakana ExtendNumLet ; Extend_Han|Extend_ComplexContext ; ExtendNumLet
-Katakana ExtendNumLet ; ALetter_HangulSyllable|ALetter_Han|ALetter_Dictionary ; ALettermExtPictmHangulSyllablemHan
-Katakana ExtendNumLet ; Katakana ; Katakana
-Katakana ZWJ ; ExtendNumLet ; Katakana ExtendNumLet
+Katakana ZWJ ; ExtendNumLet ; ALettermExtPictmHangulSyllablemHan ExtendNumLet
 Katakana ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
 Katakana ZWJ ; ExtendmHanmComplexContext|Format ; Katakana
 Katakana ZWJ ; ZWJ ; Katakana ZWJ
