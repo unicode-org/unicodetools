@@ -25,9 +25,12 @@ import org.unicode.props.PropertyType;
 import org.unicode.props.UcdProperty;
 import org.unicode.props.UcdPropertyValues;
 import org.unicode.props.UcdPropertyValues.Age_Values;
+import org.unicode.props.UcdPropertyValues.Block_Values;
 import org.unicode.props.UcdPropertyValues.Grapheme_Cluster_Break_Values;
 import org.unicode.props.UcdPropertyValues.Script_Values;
 import org.unicode.props.UnicodeProperty;
+import org.unicode.text.utility.Settings;
+import org.unicode.text.utility.UTF16Plus;
 import org.unicode.text.utility.Utility;
 
 public class TestCodeInvariants {
@@ -52,6 +55,147 @@ public class TestCodeInvariants {
             IUP.loadEnum(
                     UcdProperty.Grapheme_Cluster_Break,
                     UcdPropertyValues.Grapheme_Cluster_Break_Values.class);
+
+    /**
+     * This test checks the numbers in the big note under
+     * https://www.unicode.org/reports/tr31/#R2-2. When the test fails, the expectations should be
+     * updated to make it pass, and the table in UAX #31 should be updated. The name of the test
+     * refers to an early name for XML 1.1 in 2001, see
+     * https://www.w3.org/TR/2001/WD-xml11-20011213/, https://www.w3.org/TR/xml-blueberry-req/, and
+     * the properties@ thread dated 2026-08-31 titled Blueberry. The identifier definition from XML
+     * 1.1 was incorporated into XML 1.0 (Fifth Edition) in 2008.
+     */
+    @Test
+    void compareBlueberry() {
+        // The following two lines are verbatim from https://www.w3.org/TR/xml/#sec-common-syn,
+        // except for some line wrapping.
+        final String nameStartCharEBNF =
+                """
+                  ":" | [A-Z] | "_" | [a-z] | [#xC0-#xD6] | [#xD8-#xF6] | [#xF8-#x2FF] | [#x370-#x37D]
+                | [#x37F-#x1FFF] | [#x200C-#x200D] | [#x2070-#x218F] | [#x2C00-#x2FEF] | [#x3001-#xD7FF]
+                | [#xF900-#xFDCF] | [#xFDF0-#xFFFD] | [#x10000-#xEFFFF]
+                """;
+        final String nameCharEBNF =
+                """
+                NameStartChar | "-" | "." | [0-9] | #xB7 | [#x0300-#x036F] | [#x203F-#x2040]
+                """;
+
+        final var xmlNameChar =
+                new UnicodeSet(
+                                "["
+                                        + nameCharEBNF
+                                                .replaceAll("NameStartChar", nameStartCharEBNF)
+                                                .replaceAll("\"(.)\"", "{$1}")
+                                                .replaceAll("\\|", "")
+                                                .replaceAll("#x([0-9A-F]+)", "\\\\x{$1}")
+                                        + "]")
+                        .freeze();
+        final var defaultIdentifiers =
+                new UnicodeSet("[:XID_Continue:]", null, VersionedSymbolTable.forDevelopment())
+                        .freeze();
+        // See https://www.unicode.org/reports/tr31/#R2-1.
+        final var immutableIdentifiers =
+                new UnicodeSet(
+                                "[^[:Pattern_White_Space:][:Pattern_Syntax:][:Private_Use:][:Surrogate:][:Control:][:Noncharacter_Code_Point:]]",
+                                null,
+                                VersionedSymbolTable.forDevelopment())
+                        .freeze();
+
+        // By the stability policy, this number cannot change.
+        assertEquals(0, defaultIdentifiers.cloneAsThawed().removeAll(immutableIdentifiers).size());
+        assertEquals(4, defaultIdentifiers.cloneAsThawed().removeAll(xmlNameChar).size());
+        assertEquals(
+                809_619, immutableIdentifiers.cloneAsThawed().removeAll(defaultIdentifiers).size());
+        // By the stability policy, this number cannot change.
+        assertEquals(259, immutableIdentifiers.cloneAsThawed().removeAll(xmlNameChar).size());
+        assertEquals(809_556, xmlNameChar.cloneAsThawed().removeAll(defaultIdentifiers).size());
+        // By the stability policy, this number cannot change.
+        assertEquals(192, xmlNameChar.cloneAsThawed().removeAll(immutableIdentifiers).size());
+    }
+
+    @Test
+    void testBlockRanges() {
+        // https://github.com/unicode-org/unicodetools/issues/987
+        UnicodeProperty blocks = IUP.getProperty(UcdProperty.Block);
+        for (Block_Values block : Block_Values.values()) {
+            if (block == Block_Values.No_Block) {
+                continue;
+            }
+            UnicodeSet range = blocks.getSet(block);
+            assertEquals(1, range.getRangeCount(), "Block must be one contiguous range: " + block);
+            assertEquals(0x0, range.getRangeStart(0) % 16, "Block start must end in 0: " + block);
+            assertEquals(0xF, range.getRangeEnd(0) % 16, "Block end must end in F: " + block);
+        }
+    }
+
+    @Test
+    void testCasePairStability() {
+        // https://www.unicode.org/policies/stability_policy.html#Case_Pair
+        // Also test the simple counterpart per UTC-174-A11; see
+        // https://www.unicode.org/L2/L2023/23005.htm#174-A11 and
+        // https://github.com/unicode-org/unicodetools/issues/386.
+        IndexUnicodeProperties previous = IndexUnicodeProperties.make(Settings.lastVersion);
+        UnicodeSet oldAssigned =
+                previous.getProperty(UcdProperty.General_Category)
+                        .getSet("Cn")
+                        .complement()
+                        .freeze();
+        checkCasePairStability(
+                previous,
+                oldAssigned,
+                UcdProperty.Lowercase_Mapping,
+                UcdProperty.Uppercase_Mapping);
+        checkCasePairStability(
+                previous,
+                oldAssigned,
+                UcdProperty.Simple_Lowercase_Mapping,
+                UcdProperty.Simple_Uppercase_Mapping);
+    }
+
+    private static void checkCasePairStability(
+            IndexUnicodeProperties previous,
+            UnicodeSet oldAssigned,
+            UcdProperty lowercaseProperty,
+            UcdProperty uppercaseProperty) {
+        UnicodeProperty oldLowercase = previous.getProperty(lowercaseProperty);
+        UnicodeProperty oldUppercase = previous.getProperty(uppercaseProperty);
+        UnicodeProperty lowercase = IUP.getProperty(lowercaseProperty);
+        UnicodeProperty uppercase = IUP.getProperty(uppercaseProperty);
+        for (int source : oldAssigned.codePoints()) {
+            // Comparing the other member of the case pair (or null) catches lost, gained, and
+            // changed pairs.
+            assertEquals(
+                    casePairTarget(source, oldLowercase, oldUppercase, oldAssigned),
+                    casePairTarget(source, lowercase, uppercase, oldAssigned),
+                    () ->
+                            lowercaseProperty
+                                    + " / "
+                                    + uppercaseProperty
+                                    + " case pair changed for U+"
+                                    + Utility.hex(source));
+        }
+    }
+
+    private static String casePairTarget(
+            int source,
+            UnicodeProperty lowercase,
+            UnicodeProperty uppercase,
+            UnicodeSet oldAssigned) {
+        String target = lowercase.getValue(source);
+        // Both members of the case pair must be distinct, single characters assigned in the old
+        // version.
+        // Pairs involving newly encoded characters are allowed.
+        if (target == null || !UTF16Plus.isSingleCodePoint(target)) {
+            return null;
+        }
+        int targetCodePoint = target.codePointAt(0);
+        if (source == targetCodePoint
+                || !oldAssigned.contains(targetCodePoint)
+                || !Character.toString(source).equals(uppercase.getValue(targetCodePoint))) {
+            return null;
+        }
+        return target;
+    }
 
     @Test
     public void testScriptExtensions() {

@@ -70,6 +70,7 @@ public class UcdPropertyValues {
         V16_0("16.0"),
         V17_0("17.0"),
         V18_0("18.0"),
+        V19_0("19.0"),
         Unassigned("NA");
         private final PropertyNames<Age_Values> names;
 
@@ -232,6 +233,8 @@ public class UcdPropertyValues {
         CJK_Compatibility_Forms("CJK_Compat_Forms"),
         CJK_Compatibility_Ideographs("CJK_Compat_Ideographs"),
         CJK_Compatibility_Ideographs_Supplement("CJK_Compat_Ideographs_Sup"),
+        CJK_Unified_Ideographs_Components_A("CJK_Components_A"),
+        CJK_Unified_Ideographs_Components_B("CJK_Components_B"),
         CJK_Unified_Ideographs_Extension_A("CJK_Ext_A"),
         CJK_Unified_Ideographs_Extension_B("CJK_Ext_B"),
         CJK_Unified_Ideographs_Extension_C("CJK_Ext_C"),
@@ -360,6 +363,7 @@ public class UcdPropertyValues {
         Latin_Extended_E("Latin_Ext_E"),
         Latin_Extended_F("Latin_Ext_F"),
         Latin_Extended_G("Latin_Ext_G"),
+        Leibnizian_Ambiguous_Signs("Leibnizian_Ambiguous_Signs"),
         Lepcha("Lepcha"),
         Letterlike_Symbols("Letterlike_Symbols"),
         Limbu("Limbu"),
@@ -447,6 +451,7 @@ public class UcdPropertyValues {
         Phonetic_Extensions("Phonetic_Ext"),
         Phonetic_Extensions_Supplement("Phonetic_Ext_Sup"),
         Playing_Cards("Playing_Cards"),
+        Proto_Cuneiform("Proto_Cuneiform"),
         Psalter_Pahlavi("Psalter_Pahlavi"),
         Private_Use_Area("PUA", "Private_Use"),
         General_Punctuation("Punctuation"),
@@ -464,6 +469,7 @@ public class UcdPropertyValues {
         Sidetic("Sidetic"),
         Sinhala("Sinhala"),
         Sinhala_Archaic_Numbers("Sinhala_Archaic_Numbers"),
+        Sirmauri("Sirmauri"),
         Small_Form_Variants("Small_Forms"),
         Small_Kana_Extension("Small_Kana_Ext"),
         Sogdian("Sogdian"),
@@ -1739,6 +1745,7 @@ public class UcdPropertyValues {
     // kIRG_KPSource
     // kIRG_KSource
     // kIRG_MSource
+    // kIRG_SGSource
     // kIRG_SSource
     // kIRG_TSource
     // kIRG_UKSource
@@ -2402,6 +2409,7 @@ public class UcdPropertyValues {
         Phoenician("Phnx"),
         Miao("Plrd"),
         Inscriptional_Parthian("Prti"),
+        Sirmauri("Qaba"),
         Rejang("Rjng"),
         Hanifi_Rohingya("Rohg"),
         Runic("Runr"),
@@ -2539,6 +2547,16 @@ public class UcdPropertyValues {
     // Simple_Uppercase_Mapping
     // Standardized_Variant
     // Titlecase_Mapping
+    // UCA_Fold_1_Non_Ignorable
+    // UCA_Fold_1_Shifted
+    // UCA_Fold_2_Non_Ignorable
+    // UCA_Fold_2_Shifted
+    // UCA_Fold_3_Non_Ignorable
+    // UCA_Fold_3_Shifted
+    // UCA_Fold_4_Shifted
+    // UCA_Lead_Tertiary_Weight
+    // UCA_Next_Non_Ignorable
+    // UCA_Next_Shifted
     // Unicode_1_Name
     // Uppercase_Mapping
     public enum Vertical_Orientation_Values implements Named {

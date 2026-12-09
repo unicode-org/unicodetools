@@ -111,6 +111,30 @@ public enum UcdProperty {
     Simple_Titlecase_Mapping(PropertyType.String, DerivedPropertyStatus.Approved, "stc"),
     Simple_Uppercase_Mapping(PropertyType.String, DerivedPropertyStatus.Approved, "suc"),
     Titlecase_Mapping(PropertyType.String, DerivedPropertyStatus.Approved, "tc"),
+    UCA_Fold_1_Non_Ignorable(
+            PropertyType.String,
+            DerivedPropertyStatus.NonUCDNonProperty,
+            "UCA_Fold_1_Non_Ignorable"),
+    UCA_Fold_1_Shifted(
+            PropertyType.String, DerivedPropertyStatus.NonUCDNonProperty, "UCA_Fold_1_Shifted"),
+    UCA_Fold_2_Non_Ignorable(
+            PropertyType.String,
+            DerivedPropertyStatus.NonUCDNonProperty,
+            "UCA_Fold_2_Non_Ignorable"),
+    UCA_Fold_2_Shifted(
+            PropertyType.String, DerivedPropertyStatus.NonUCDNonProperty, "UCA_Fold_2_Shifted"),
+    UCA_Fold_3_Non_Ignorable(
+            PropertyType.String,
+            DerivedPropertyStatus.NonUCDNonProperty,
+            "UCA_Fold_3_Non_Ignorable"),
+    UCA_Fold_3_Shifted(
+            PropertyType.String, DerivedPropertyStatus.NonUCDNonProperty, "UCA_Fold_3_Shifted"),
+    UCA_Fold_4_Shifted(
+            PropertyType.String, DerivedPropertyStatus.NonUCDNonProperty, "UCA_Fold_4_Shifted"),
+    UCA_Next_Non_Ignorable(
+            PropertyType.String, DerivedPropertyStatus.NonUCDNonProperty, "UCA_Next_Non_Ignorable"),
+    UCA_Next_Shifted(
+            PropertyType.String, DerivedPropertyStatus.NonUCDNonProperty, "UCA_Next_Shifted"),
     Uppercase_Mapping(PropertyType.String, DerivedPropertyStatus.Approved, "uc"),
     kCompatibilityVariant(
             PropertyType.String, DerivedPropertyStatus.Approved, "cjkCompatibilityVariant"),
@@ -300,6 +324,10 @@ public enum UcdProperty {
             null,
             ValueCardinality.Unordered,
             "SV"),
+    UCA_Lead_Tertiary_Weight(
+            PropertyType.Miscellaneous,
+            DerivedPropertyStatus.NonUCDNonProperty,
+            "UCA_Lead_Tertiary_Weight"),
     Unicode_1_Name(PropertyType.Miscellaneous, DerivedPropertyStatus.Approved, "na1"),
     cjkUSource_Comments(
             PropertyType.Miscellaneous,
@@ -515,6 +543,7 @@ public enum UcdProperty {
     kIRG_KPSource(PropertyType.Miscellaneous, DerivedPropertyStatus.Approved, "cjkIRG_KPSource"),
     kIRG_KSource(PropertyType.Miscellaneous, DerivedPropertyStatus.Approved, "cjkIRG_KSource"),
     kIRG_MSource(PropertyType.Miscellaneous, DerivedPropertyStatus.Approved, "cjkIRG_MSource"),
+    kIRG_SGSource(PropertyType.Miscellaneous, DerivedPropertyStatus.Approved, "cjkIRG_SGSource"),
     kIRG_SSource(PropertyType.Miscellaneous, DerivedPropertyStatus.Approved, "cjkIRG_SSource"),
     kIRG_TSource(PropertyType.Miscellaneous, DerivedPropertyStatus.Approved, "cjkIRG_TSource"),
     kIRG_UKSource(PropertyType.Miscellaneous, DerivedPropertyStatus.Approved, "cjkIRG_UKSource"),

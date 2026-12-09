@@ -44,6 +44,7 @@ import org.unicode.cldr.util.Tabber;
 import org.unicode.cldr.util.props.UnicodeLabel;
 import org.unicode.idna.GenerateIdna;
 import org.unicode.idna.GenerateIdnaTest;
+import org.unicode.idna.Idna2008;
 import org.unicode.props.BagFormatter;
 import org.unicode.props.DefaultValues;
 import org.unicode.props.IndexUnicodeProperties;
@@ -400,6 +401,7 @@ public class MakeUnicodeFiles {
                     if (line == null) {
                         break;
                     }
+                    line = line.split("⍝", 2)[0];
                     line = line.trim();
                     if (line.length() == 0) {
                         if (comments.length() != 0) {
@@ -651,6 +653,9 @@ public class MakeUnicodeFiles {
                     break;
                 case "IdnaTestV2":
                     GenerateIdnaTest.main(new String[0]);
+                    break;
+                case "Idna2008":
+                    Idna2008.generateIdna2008();
                     break;
                 default:
                     generatePropertyFile(filename);
@@ -1358,6 +1363,10 @@ public class MakeUnicodeFiles {
             final StringBuffer buffer = new StringBuffer();
             for (final Iterator<String> it = list.iterator(); it.hasNext(); ) {
                 final String propAlias = it.next();
+                if (propAlias.equals("Pretty_Block")) {
+                    // TODO(egg): Should IUP use the EXTENDED_ types?
+                    continue;
+                }
 
                 final UnicodeProperty up = ups.getProperty(propAlias);
                 final List<String> aliases =
@@ -1514,6 +1523,10 @@ public class MakeUnicodeFiles {
             final UnicodeProperty up = toolFactory.getProperty(propName);
             final int type = up.getType();
             if ((type & UnicodeProperty.EXTENDED_MASK) != 0) {
+                continue;
+            }
+            if (propName.equals("Pretty_Block")) {
+                // TODO(egg): Should IUP use the EXTENDED_ types?
                 continue;
             }
             //            if (skipNames.contains(propName)) {
@@ -1768,14 +1781,18 @@ public class MakeUnicodeFiles {
                 if (v == null) {
                     v = ps.skipUnassigned;
                 }
-                if (!v.equals("<code point>")) {
+                if (prop.isType(UnicodeProperty.ENUMERATED_OR_CATALOG_MASK)) {
                     final String v2 = prop.getFirstValueAlias(v);
                     if (UnicodeProperty.compareNames(v, v2) != 0) {
                         v = v + " (" + v2 + ")";
                     }
                 }
                 pwProp.println(ps.roozbehFile ? "#" : "");
-                pwProp.println("#  All code points not explicitly listed for " + prop.getName());
+                pwProp.println(
+                        "#  All code points not explicitly listed for "
+                                + (prop.getName().equals("Pretty_Block")
+                                        ? "Block"
+                                        : prop.getName()));
                 pwProp.println("#  have the value " + v + ".");
             }
 
@@ -2191,6 +2208,9 @@ public class MakeUnicodeFiles {
         for (char ext = 'B'; ext <= 'J'; ++ext) {
             ignoreBlocksInCJKVPlanes.put("CJK_Ext_" + ext, "NB");
         }
+        for (char comps = 'A'; comps <= 'B'; ++comps) {
+            ignoreBlocksInCJKVPlanes.put("CJK_Components_" + comps, "NB");
+        }
         UnicodeProperty blockOrIdeographicPlane =
                 new UnicodeProperty.FilteredProperty(
                         block, new UnicodeProperty.MapFilter(ignoreBlocksInCJKVPlanes));
@@ -2214,17 +2234,18 @@ public class MakeUnicodeFiles {
 
     private static void writeInterleavedValues(
             PrintWriter pw, BagFormatter bf, UnicodeProperty prop, PrintStyle ps) {
-        if (DEBUG) {
-            System.out.println("Writing Interleaved Values: " + prop.getName());
-        }
         pw.println();
-        bf.setValueSource(new UnicodeProperty.FilteredProperty(prop, new RestoreSpacesFilter(ps)))
+        printDefaultValueComment(pw, prop.getName(), prop, /* showPropName= */ false, ps.skipValue);
+        pw.println();
+        bf.setValueSource(prop)
                 .setNameSource(null)
                 .setLabelSource(null)
                 .setRangeBreakSource(null)
                 .setShowCount(false)
                 .setMergeRanges(ps.mergeRanges)
-                .showSetNames(pw, new UnicodeSet(0, 0x10FFFF));
+                .setNoSpacesBeforeSemicolon()
+                .setShowTotal(false)
+                .showSetNames(pw, prop.getSet(ps.skipValue).complement());
     }
 
     private static void writeStringValues(
@@ -2277,33 +2298,6 @@ public class MakeUnicodeFiles {
                                 + comp.compare(s1, s2));
             }
             return comp.compare(s1, s2);
-        }
-    }
-
-    static class RestoreSpacesFilter extends UnicodeProperty.StringFilter {
-        String skipValue;
-
-        /**
-         * @param ps
-         */
-        public RestoreSpacesFilter(PrintStyle ps) {
-            skipValue = ps.skipValue;
-            if (skipValue == null) {
-                skipValue = ps.skipUnassigned;
-            }
-        }
-
-        @Override
-        public String remap(String original) {
-            // ok, because doesn't change length
-            final String mod = Format.theFormat.hackMap.get(original);
-            if (mod != null) {
-                original = mod;
-            }
-            if (original.equals(skipValue)) {
-                return null;
-            }
-            return original.replace('_', ' ');
         }
     }
 
@@ -2517,6 +2511,10 @@ public class MakeUnicodeFiles {
             for (char c = 'A'; c <= 'Z'; ++c) {
                 rangeBlocks.put(
                         "CJK_Unified_Ideographs_Extension_" + c, "CJK Ideograph Extension " + c);
+            }
+            for (char c = 'A'; c <= 'Z'; ++c) {
+                rangeBlocks.put(
+                        "CJK_Unified_Ideographs_Components_" + c, "CJK Ideograph Component " + c);
             }
             rangeBlocks.put("CJK_Unified_Ideographs", "CJK Ideograph");
             rangeBlocks.put("Hangul_Syllables", "Hangul Syllable");

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE mathchars
-  SYSTEM "MathClassEx.dtd">
 <mathchars unicode="18.0" tr25="17">
+<!DOCTYPE mathchars SYSTEM "MathClassEx.dtd">
+<mathchars data="18.0.0" tr25="18" unicode="18.0.0">
    <char cp="0020" mathclass="S"/>
    <char cp="0021" mathclass="C" note="Factorial spacing"/>
    <char cp="0023" mathclass="N"/>

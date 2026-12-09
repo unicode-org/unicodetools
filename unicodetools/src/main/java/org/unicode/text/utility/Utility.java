@@ -893,6 +893,7 @@ public final class Utility implements UCD_Types { // COMMON UTILITIES
 
     public static final String[] searchPath = {
         // "EXTRAS" + (FIX_FOR_NEW_VERSION == 0 ? "" : ""),
+        "19.0.0",
         "18.0.0",
         "17.0.0",
         "16.0.0",
@@ -1295,7 +1296,8 @@ public final class Utility implements UCD_Types { // COMMON UTILITIES
         return true;
     }
 
-    public static boolean renameIdentical(
+    /** Deletes file2 and the optional batch file if file2 matches file1. */
+    public static boolean deleteIdentical(
             String file1, String file2, String batFile, boolean skipCopyright) throws IOException {
         if (file1 == null) {
             System.out.println("Null file");
@@ -1304,9 +1306,9 @@ public final class Utility implements UCD_Types { // COMMON UTILITIES
         final String lines[] = new String[2];
         final boolean identical = filesAreIdentical(file1, file2, skipCopyright, lines);
         if (identical) {
-            renameIdentical(file2);
+            deleteIdentical(file2);
             if (batFile != null) {
-                renameIdentical(batFile);
+                deleteIdentical(batFile);
             }
             return true;
         } else {
@@ -1369,18 +1371,9 @@ public final class Utility implements UCD_Types { // COMMON UTILITIES
         }
     }
 
-    static void renameIdentical(String file2) {
-        final File foo = new File(file2);
-        File newName = new File(foo.getParent(), "ZZZ-UNCHANGED-" + foo.getName());
-        if (newName.exists()) {
-            newName.delete();
-        }
-        System.out.println("IDENTICAL TO PREVIOUS, RENAMING : " + foo);
-        System.out.println("TO : " + newName);
-        final boolean renameResult = foo.renameTo(newName);
-        if (!renameResult) {
-            System.out.println("Couldn't rename!");
-        }
+    static void deleteIdentical(String file2) throws IOException {
+        System.out.println("IDENTICAL TO PREVIOUS, DELETING : " + file2);
+        Files.delete(Path.of(file2));
     }
 
     static String getLineWithoutFluff(BufferedReader br1, boolean first, boolean skipCopyright)
@@ -1403,7 +1396,7 @@ public final class Utility implements UCD_Types { // COMMON UTILITIES
             if (line1.startsWith("# Date")) {
                 continue;
             }
-            if (skipCopyright && line1.startsWith("# Copyright")) {
+            if (skipCopyright && (line1.startsWith("# Copyright") || line1.startsWith("# ©"))) {
                 continue;
             }
             if (line1.startsWith("<p><b>Date:</b>")) {
@@ -1496,7 +1489,7 @@ public final class Utility implements UCD_Types { // COMMON UTILITIES
             // check the standard ucd directory
             if (filename.contains("/*/")) {
                 // check the idna directory
-                String[] parts = filename.split("/");
+                String[] parts = filename.split("/", 3);
                 String base = parts[0];
                 //                if (base.equals("security")) {
                 //                    // TODO fix versions
@@ -1509,13 +1502,18 @@ public final class Utility implements UCD_Types { // COMMON UTILITIES
                     }
                 }
                 if (base.equals("math")) {
-                    final String revision = getMathRevision(currentVersion);
+                    final String revision = getMathDataFileRevision(currentVersion);
                     if (element == null) {
                         return null;
                     }
-                    element = "revision-" + revision;
-                    if (currentVersion.compareTo(UTR25_REVISION_16) < 0) {
+                    if (revision != null) {
+                        // The path is math/revision-n.
+                        element = "revision-" + revision;
+                        // The file name has a -n suffix.
                         parts[2] = parts[2] + "-" + revision;
+                    }
+                    if (LAST_PUBLISHED_UTR25_BASE_VERSION.compareTo(version) < 0) {
+                        element = LAST_PUBLISHED_UTR25_BASE_VERSION.getVersionString(3, 3);
                     }
                 }
                 if (parts[2].equals("Idna2008")
@@ -1593,14 +1591,19 @@ public final class Utility implements UCD_Types { // COMMON UTILITIES
         return null;
     }
 
-    // This will may turn out to be 17, but for now set it to Latest (currently 18) so that it
-    // doesn’t show up as published in the online tools.
-    public static final VersionInfo UTR25_REVISION_16 = Settings.LATEST_VERSION_INFO;
+    public static final VersionInfo LAST_PUBLISHED_UTR25_BASE_VERSION = VersionInfo.UNICODE_17_0;
 
     // UTR #25 is not synchronized, but its releases correspond to the preceding
     // version of Unicode (or, in the case of revision 12, to the following
     // day’s version of Unicode).
-    private static String getMathRevision(VersionInfo versionInfo) {
+    // Starting with Revision 17 of UTR #25 (confusingly corresponding to
+    // Unicode Version 17.0), the data files are versioned according to that
+    // version of Unicode instead of according to the revision; for versions
+    // starting with 17.0, this function accordingly returns null.
+    private static String getMathDataFileRevision(VersionInfo versionInfo) {
+        if (VersionInfo.UNICODE_17_0.compareTo(versionInfo) <= 0) {
+            return null;
+        }
         VersionInfo[] mathToSubsequentUnicodeVersion = {
             /*  0 ∄ */ null,
             /*  1 (Proposed Draft) */ null,
@@ -1618,7 +1621,6 @@ public final class Utility implements UCD_Types { // COMMON UTILITIES
             /* 13, 2012-04-02 */ VersionInfo.UNICODE_6_1, // 2012 January 31
             /* 14, 2015-07-31 */ VersionInfo.UNICODE_7_0, // 2014 June 16
             /* 15, 2017-05-30 */ VersionInfo.UNICODE_9_0, // 2016 June 21
-            /* 16, WIP        */ UTR25_REVISION_16,
         };
         String result = null;
         for (int i = 0; i < mathToSubsequentUnicodeVersion.length; ++i) {

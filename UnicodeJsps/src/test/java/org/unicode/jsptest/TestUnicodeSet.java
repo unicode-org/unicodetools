@@ -67,6 +67,12 @@ public class TestUnicodeSet extends TestFmwk2 {
             {"[\u00A0]", "[\\u00A0]", "abb", "esc"},
             {"[{👨\u200D👨\u200D👦}]", "[{👨‍👨‍👦}]"},
             {"[{👨\u200D❤\uFE0F\u200D👨}]", "[{👨‍❤️‍👨}]"},
+            // https://github.com/unicode-org/unicodetools/issues/500
+            {"[\\u200C\\u200D]", "[\\u200C\\u200D]"},
+            {"[\\u200D]", "[\\u200D]", "abb", ""},
+            {"[{a\\u200Db}]", "[{a\u200Db}]"},
+            {"[\\u200D{a\\u200Db}]", "[\\u200D {a\u200Db}]"},
+            {"[{a\\u200Db}]", "[{a\\u200Db}]", "", "esc"},
         };
         assertFalse("", UnicodeUtilities.WHITESPACE_IGNORABLES_C.contains(UnicodeUtilities.JOINER));
 
@@ -283,24 +289,6 @@ public class TestUnicodeSet extends TestFmwk2 {
         emoji.add(0);
         emoji.remove(0);
         logln(emoji.toString());
-    }
-
-    @Test
-    public void TestUCA() {
-        checkUca("[:uca=0304:]", "[\t]");
-        checkUca("[:uca2=05 9E:]", "[Øø]");
-        checkUca("[:uca2.5=81 81 01:]", "[ǄǢ]");
-        checkUca("[:uca3=05:]", "[a]");
-    }
-
-    private void checkUca(String ucaPropValue, String containedItemsString) {
-        try {
-            UnicodeSet containedItems = new UnicodeSet(containedItemsString);
-            UnicodeSet uca = UnicodeSetUtilities.parseUnicodeSet(ucaPropValue);
-            assertContains(ucaPropValue, containedItems, uca);
-        } catch (Exception e) {
-            errln("Can't parse: " + ucaPropValue + "\t" + e.getMessage());
-        }
     }
 
     @EnabledIf(

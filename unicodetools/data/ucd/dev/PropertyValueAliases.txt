@@ -1,5 +1,5 @@
-# PropertyValueAliases-18.0.0.txt
-# Date: 2026-06-24, 13:39:29 GMT
+# PropertyValueAliases-19.0.0.txt
+# Date: 2026-11-11, 15:22:20 GMT
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -95,6 +95,7 @@ age; 15.1                             ; V15_1
 age; 16.0                             ; V16_0
 age; 17.0                             ; V17_0
 age; 18.0                             ; V18_0
+age; 19.0                             ; V19_0
 age; NA                               ; Unassigned
 
 # Alphabetic (Alpha)
@@ -207,6 +208,8 @@ blk; CJK_Compat                       ; CJK_Compatibility
 blk; CJK_Compat_Forms                 ; CJK_Compatibility_Forms
 blk; CJK_Compat_Ideographs            ; CJK_Compatibility_Ideographs
 blk; CJK_Compat_Ideographs_Sup        ; CJK_Compatibility_Ideographs_Supplement
+blk; CJK_Components_A                 ; CJK_Unified_Ideographs_Components_A
+blk; CJK_Components_B                 ; CJK_Unified_Ideographs_Components_B
 blk; CJK_Ext_A                        ; CJK_Unified_Ideographs_Extension_A
 blk; CJK_Ext_B                        ; CJK_Unified_Ideographs_Extension_B
 blk; CJK_Ext_C                        ; CJK_Unified_Ideographs_Extension_C
@@ -334,6 +337,7 @@ blk; Latin_Ext_D                      ; Latin_Extended_D
 blk; Latin_Ext_E                      ; Latin_Extended_E
 blk; Latin_Ext_F                      ; Latin_Extended_F
 blk; Latin_Ext_G                      ; Latin_Extended_G
+blk; Leibnizian_Ambiguous_Signs       ; Leibnizian_Ambiguous_Signs
 blk; Lepcha                           ; Lepcha
 blk; Letterlike_Symbols               ; Letterlike_Symbols
 blk; Limbu                            ; Limbu
@@ -421,6 +425,7 @@ blk; Phoenician                       ; Phoenician
 blk; Phonetic_Ext                     ; Phonetic_Extensions
 blk; Phonetic_Ext_Sup                 ; Phonetic_Extensions_Supplement
 blk; Playing_Cards                    ; Playing_Cards
+blk; Proto_Cuneiform                  ; Proto_Cuneiform
 blk; Psalter_Pahlavi                  ; Psalter_Pahlavi
 blk; PUA                              ; Private_Use_Area                 ; Private_Use
 blk; Punctuation                      ; General_Punctuation
@@ -438,6 +443,7 @@ blk; Siddham                          ; Siddham
 blk; Sidetic                          ; Sidetic
 blk; Sinhala                          ; Sinhala
 blk; Sinhala_Archaic_Numbers          ; Sinhala_Archaic_Numbers
+blk; Sirmauri                         ; Sirmauri
 blk; Small_Forms                      ; Small_Form_Variants
 blk; Small_Kana_Ext                   ; Small_Kana_Extension
 blk; Sogdian                          ; Sogdian
@@ -1460,6 +1466,7 @@ sc ; Phlp                             ; Psalter_Pahlavi
 sc ; Phnx                             ; Phoenician
 sc ; Plrd                             ; Miao
 sc ; Prti                             ; Inscriptional_Parthian
+sc ; Qaba                             ; Sirmauri
 sc ; Rjng                             ; Rejang
 sc ; Rohg                             ; Hanifi_Rohingya
 sc ; Runr                             ; Runic
@@ -1678,6 +1685,10 @@ XIDS; Y                               ; Yes                              ; T    
 # cjkIRG_MSource (cjkIRG_MSource)
 
 # @missing: 0000..10FFFF; cjkIRG_MSource; <none>
+
+# cjkIRG_SGSource (cjkIRG_SGSource)
+
+# @missing: 0000..10FFFF; cjkIRG_SGSource; <none>
 
 # cjkIRG_SSource (cjkIRG_SSource)
 
