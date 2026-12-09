@@ -64,6 +64,7 @@ $Control        = [\p{Grapheme_Cluster_Break = Control}];
 $ComplexContext = [:LineBreak = Complex_Context:];
 $KanaKanji      = [$Han $Hiragana $Katakana];
 $dictionary     = [$ComplexContext $KanaKanji $ALetter_Dictionary];
+$dictionary $dictionary;
 
 # TODO: check if handling of katakana in dictionary makes rules incorrect/void
 
