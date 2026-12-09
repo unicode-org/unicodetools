@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mathchars unicode="18.0" tr25="17">
 <!DOCTYPE mathchars SYSTEM "MathClassEx.dtd">
 <mathchars data="18.0.0" tr25="18" unicode="18.0.0">
    <char cp="0020" mathclass="S"/>
@@ -2346,7 +2345,7 @@
    <char cp="1D6A3" mathclass="A"/>
    <char cp="1D6A4" mathclass="A"/>
    <char cp="1D6A5" mathclass="A"/>
-   <char cp="1D6A6" mathclass="N"/><!--Ll MATHEMATICAL ITALIC SMALL LIGATURE LONG S WITH DESCENDER S-->
+   <char cp="1D6A6" mathclass="A"/><!--Ll MATHEMATICAL ITALIC SMALL LIGATURE LONG S WITH DESCENDER S-->
    <char cp="1D6A8" mathclass="A"/>
    <char cp="1D6A9" mathclass="A"/>
    <char cp="1D6AA" mathclass="A"/>
@@ -2717,7 +2716,7 @@
    <char cp="1DB19" mathclass="R"/><!--Sm LEIBNIZIAN SIMILARITY-->
    <char cp="1DB1A" mathclass="R"/><!--Sm LEIBNIZIAN SIMILARITY-2-->
    <char cp="1DB1B" mathclass="R"/><!--Sm LEIBNIZIAN DISSIMILARITY-->
-   <char cp="1DB1C" mathclass="N"/><!--Sm FACIT SYMBOL-->
+   <char cp="1DB1C" mathclass="R"/><!--Sm FACIT SYMBOL-->
    <char cp="1EE00" mathclass="A"/>
    <char cp="1EE01" mathclass="A"/>
    <char cp="1EE02" mathclass="A"/>
