@@ -9,7 +9,7 @@
 # Unicode Technical Standard #61, Unicode Set Notation.
 #
 # Each test case is a semicolon-separated line with the following fields:
-# scope ; special-purpose ; properties ; elements ; non-elements ; size ; expression
+# scope ; features ; properties ; elements ; non-elements ; size ; expression
 # The expression field is the expression under test; except in Ill_Formed test
 # cases, it represents a set according to the UnicodeSet specification.
 # This is the set under test.
@@ -37,14 +37,25 @@
 # * Ill_Formed
 #   An implementation with no extension shall reject these expressions.
 #
-# The special-purpose field is empty unless the test case makes use of syntactic
-# categories not recommended for support in general-purpose APIs (those with a
-# gray background in the grammar).
-# When it is nonempty, it lists the syntactic categories used among the
-# following:
+# The features field notes some features if they are required to interpret the
+# expression; this allows implementations that restrict lexical elements under
+# UTS61-C2 to filter out tests that require unsupported features.
+# Any test case that requires syntactic category not recommended for general
+# purpose APIs (those with a gray background in the grammar) lists them in the
+# features field; the syntactic categories listed are:
 # * version-qualifier
 # * regular-expression-match
 # * property-comparison
+# In addition, the features field lists the following features if they are
+# required by the test case:
+# * doubly-negated: doubly-negated property-query.
+# * lm2: loose matching of character names and name aliases under UAX44-LM2.
+# * lm3: loose matching of property names or values under UAX44-LM3, excluding 
+#        the “is” prefix.
+# * lm3-is: loose matching of property names or values under UAX44-LM3,
+#           including the “is” prefix.
+# * posix: property queries using POSIX-style [: … :] syntax.
+# * perl: property queries using Perl-style \p{ … } syntax.
 #
 # The properties field is a space-separated list of property aliases.
 # These are the properties involved in the evaluation of the set under test.
