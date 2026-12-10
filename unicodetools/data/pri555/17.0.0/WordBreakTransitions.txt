@@ -1,5 +1,5 @@
 # WordBreakTransitions-17.0.0.txt
-# Date: 2026-12-09, 16:34:53 GMT
+# Date: 2026-12-10, 11:59:47 GMT
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -27,6 +27,7 @@ START ; Hebrew_Letter ; Hebrew_Letter
 START ; ZWJ ; ZWJ
 START ; ALetter_ExtPict ; ALettermExtPictmHan
 START ; RI ; RI
+START ; Katakana_NoDictionary ; Katakana_NoDictionary
 START ; XX_Hiragana|XX_Han|XX_ComplexContext ; XX_Han
 START ; Extend_Han|Extend_ComplexContext ; XX_Han
 START ; ALetter_Han|ALetter_Dictionary ; ALetter_Han
@@ -61,6 +62,7 @@ ExtendNumLet ; ExtendmHanmComplexContext|Format ; ExtendNumLet
 ExtendNumLet ; Hebrew_Letter ; Hebrew_Letter
 ExtendNumLet ; ZWJ ; ExtendNumLet ZWJ
 ExtendNumLet ; ALetter_ExtPict ; ALettermExtPictmHan
+ExtendNumLet ; Katakana_NoDictionary ; Katakana_NoDictionary
 ExtendNumLet ; Extend_Han|Extend_ComplexContext ; ExtendNumLet Extend_ComplexContext
 ExtendNumLet ; ALetter_Han|ALetter_Dictionary ; ALetter_Han
 ExtendNumLet ; Katakana ; Katakana
@@ -87,6 +89,7 @@ ExtendNumLet ZWJ ; ExtendmHanmComplexContext|Format ; ExtendNumLet
 ExtendNumLet ZWJ ; Hebrew_Letter ; Hebrew_Letter
 ExtendNumLet ZWJ ; ZWJ ; ExtendNumLet ZWJ
 ExtendNumLet ZWJ ; ALetter_ExtPict ; ALettermExtPictmHan
+ExtendNumLet ZWJ ; Katakana_NoDictionary ; Katakana_NoDictionary
 ExtendNumLet ZWJ ; Extend_Han|Extend_ComplexContext ; ExtendNumLet Extend_ComplexContext
 ExtendNumLet ZWJ ; ALetter_Han|ALetter_Dictionary ; ALetter_Han
 ExtendNumLet ZWJ ; Katakana ; Katakana
@@ -97,6 +100,7 @@ ExtendNumLet Extend_ComplexContext ; ExtendmHanmComplexContext|Format ; ExtendNu
 ExtendNumLet Extend_ComplexContext ; Hebrew_Letter ; Hebrew_Letter
 ExtendNumLet Extend_ComplexContext ; ZWJ ; ExtendNumLet ZWJ
 ExtendNumLet Extend_ComplexContext ; ALetter_ExtPict ; ALettermExtPictmHan
+ExtendNumLet Extend_ComplexContext ; Katakana_NoDictionary ; Katakana_NoDictionary
 ExtendNumLet Extend_ComplexContext ; XX_Hiragana|XX_Han|XX_ComplexContext ; XX_Han
 ExtendNumLet Extend_ComplexContext ; Extend_Han|Extend_ComplexContext ; ExtendNumLet Extend_ComplexContext
 ExtendNumLet Extend_ComplexContext ; ALetter_Han|ALetter_Dictionary ; ALetter_Han
@@ -157,6 +161,7 @@ Numeric ExtendNumLet ; ExtendmHanmComplexContext|Format ; ExtendNumLet
 Numeric ExtendNumLet ; Hebrew_Letter ; Hebrew_Letter
 Numeric ExtendNumLet ; ZWJ ; ExtendNumLet ZWJ
 Numeric ExtendNumLet ; ALetter_ExtPict ; ALettermExtPictmHan
+Numeric ExtendNumLet ; Katakana_NoDictionary ; Katakana_NoDictionary
 Numeric ExtendNumLet ; Extend_Han|Extend_ComplexContext ; ExtendNumLet Extend_ComplexContext
 Numeric ExtendNumLet ; ALetter_Han|ALetter_Dictionary ; ALetter_Han
 Numeric ExtendNumLet ; Katakana ; Katakana
@@ -212,6 +217,12 @@ Hebrew_Letter ; ZWJ ; Hebrew_Letter ZWJ
 Hebrew_Letter ; ALetter_ExtPict ; ALettermExtPictmHan
 Hebrew_Letter ; Extend_Han|Extend_ComplexContext ; Hebrew_Letter Extend_ComplexContext
 Hebrew_Letter ; ALetter_Han|ALetter_Dictionary ; ALetter_Han
+Katakana_NoDictionary ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
+Katakana_NoDictionary ; ExtendmHanmComplexContext|Format ; Katakana_NoDictionary
+Katakana_NoDictionary ; ZWJ ; Katakana_NoDictionary ZWJ
+Katakana_NoDictionary ; Katakana_NoDictionary ; Katakana_NoDictionary
+Katakana_NoDictionary ; Extend_Han|Extend_ComplexContext ; Katakana
+Katakana_NoDictionary ; Katakana ; Katakana
 ALetter_Han ; Single_Quote ; ALettermExtPictmHan Single_Quote
 ALetter_Han ; MidNumLet ; ALettermExtPictmHan Single_Quote
 ALetter_Han ; Numeric ; Numeric
@@ -227,8 +238,9 @@ ALetter_Han ; Extend_Han|Extend_ComplexContext ; ALetter_Han
 ALetter_Han ; ALetter_Han|ALetter_Dictionary ; ALetter_Han
 ALetter_Han ; Katakana ; Katakana
 Katakana ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
-Katakana ; ExtendmHanmComplexContext|Format ; Katakana ExtendmHanmComplexContext
-Katakana ; ZWJ ; Katakana ZWJ
+Katakana ; ExtendmHanmComplexContext|Format ; Katakana_NoDictionary
+Katakana ; ZWJ ; Katakana_NoDictionary ZWJ
+Katakana ; Katakana_NoDictionary ; Katakana_NoDictionary
 Katakana ; XX_Hiragana|XX_Han|XX_ComplexContext ; XX_Han
 Katakana ; Extend_Han|Extend_ComplexContext ; Katakana
 Katakana ; ALetter_Han|ALetter_Dictionary ; ALetter_Han
@@ -240,6 +252,7 @@ ALettermExtPictmHan ExtendNumLet ; ExtendmHanmComplexContext|Format ; ExtendNumL
 ALettermExtPictmHan ExtendNumLet ; Hebrew_Letter ; Hebrew_Letter
 ALettermExtPictmHan ExtendNumLet ; ZWJ ; ExtendNumLet ZWJ
 ALettermExtPictmHan ExtendNumLet ; ALetter_ExtPict ; ALettermExtPictmHan
+ALettermExtPictmHan ExtendNumLet ; Katakana_NoDictionary ; Katakana_NoDictionary
 ALettermExtPictmHan ExtendNumLet ; Extend_Han|Extend_ComplexContext ; ExtendNumLet Extend_ComplexContext
 ALettermExtPictmHan ExtendNumLet ; ALetter_Han|ALetter_Dictionary ; ALetter_Han
 ALettermExtPictmHan ExtendNumLet ; Katakana ; Katakana
@@ -292,15 +305,11 @@ Hebrew_Letter Extend_ComplexContext ; XX_Hiragana|XX_Han|XX_ComplexContext ; XX_
 Hebrew_Letter Extend_ComplexContext ; Extend_Han|Extend_ComplexContext ; Hebrew_Letter Extend_ComplexContext
 Hebrew_Letter Extend_ComplexContext ; ALetter_Han|ALetter_Dictionary ; ALetter_Han
 Hebrew_Letter Extend_ComplexContext ; Katakana ; Katakana
-Katakana ExtendmHanmComplexContext ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
-Katakana ExtendmHanmComplexContext ; ExtendmHanmComplexContext|Format ; Katakana ExtendmHanmComplexContext
-Katakana ExtendmHanmComplexContext ; ZWJ ; Katakana ZWJ
-Katakana ExtendmHanmComplexContext ; Extend_Han|Extend_ComplexContext ; Katakana
-Katakana ExtendmHanmComplexContext ; Katakana ; Katakana
-Katakana ZWJ ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
-Katakana ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
-Katakana ZWJ ; ExtendmHanmComplexContext|Format ; Katakana ExtendmHanmComplexContext
-Katakana ZWJ ; ZWJ ; Katakana ZWJ
-Katakana ZWJ ; ALetter_ExtPict ; ALettermExtPictmHan
-Katakana ZWJ ; Extend_Han|Extend_ComplexContext ; Katakana
-Katakana ZWJ ; Katakana ; Katakana
+Katakana_NoDictionary ZWJ ; ExtendNumLet ; ALettermExtPictmHan ExtendNumLet
+Katakana_NoDictionary ZWJ ; ExtPictmALetter ; XXmExtPictmHiraganamHanmComplexContext
+Katakana_NoDictionary ZWJ ; ExtendmHanmComplexContext|Format ; Katakana_NoDictionary
+Katakana_NoDictionary ZWJ ; ZWJ ; Katakana_NoDictionary ZWJ
+Katakana_NoDictionary ZWJ ; ALetter_ExtPict ; ALettermExtPictmHan
+Katakana_NoDictionary ZWJ ; Katakana_NoDictionary ; Katakana_NoDictionary
+Katakana_NoDictionary ZWJ ; Extend_Han|Extend_ComplexContext ; Katakana
+Katakana_NoDictionary ZWJ ; Katakana ; Katakana

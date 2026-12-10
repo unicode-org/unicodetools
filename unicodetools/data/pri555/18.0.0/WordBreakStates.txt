@@ -1,5 +1,5 @@
 # WordBreakStates-18.0.0.txt
-# Date: 2026-12-09, 16:34:45 GMT
+# Date: 2026-12-10, 11:56:50 GMT
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -33,6 +33,7 @@ Numeric ZWJ ; Yes ;  ; Number
 Numeric Extend_ComplexContext ; Yes ;  ; Number
 ALettermExtPictmHan ; Yes ;  ; Letter
 Hebrew_Letter ; Yes ;  ; Letter
+Katakana_NoDictionary ; Yes ;  ; Letter
 ALetter_Han ; Yes ;  ; Letter
 Katakana ; Yes ;  ; Letter
 ALettermExtPictmHan ExtendNumLet ; Yes ;  ; Letter
@@ -40,5 +41,4 @@ ALettermExtPictmHan ZWJ ; Yes ;  ; Letter
 Hebrew_Letter Single_Quote ; Yes ;  ; Letter
 Hebrew_Letter ZWJ ; Yes ;  ; Letter
 Hebrew_Letter Extend_ComplexContext ; Yes ;  ; Letter
-Katakana ExtendmHanmComplexContext ; Yes ;  ; Letter
-Katakana ZWJ ; Yes ;  ; Letter
+Katakana_NoDictionary ZWJ ; Yes ;  ; Letter

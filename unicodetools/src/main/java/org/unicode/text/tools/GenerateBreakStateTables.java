@@ -60,7 +60,8 @@ public class GenerateBreakStateTables {
                     Map.entry(0x100007, "EAST_ASIAN_PRX"),
                     Map.entry(0x100008, "LOOSE_HYPHEN"),
                     Map.entry(0x100010, "LOOSE_DASH"),
-                    Map.entry(0x100011, "ALetter_Dictionary") /*,
+                    Map.entry(0x100011, "ALetter_Dictionary"),
+                    Map.entry(0x100012, "Katakana_NoDictionary") /*,
                     Map.entry(0x100009, "EAST_ASIAN_PHRASE_ID"),
                     Map.entry(0x10000A, "EAST_ASIAN_PHRASE_AL"),
                     Map.entry(0x10000B, "EAST_ASIAN_PHRASE_CM"),
@@ -179,22 +180,232 @@ public class GenerateBreakStateTables {
         GenerateFromRules(name, rules, icuName, version, tagNames, /* checkNoOp= */ false);
     }
 
-    private static void GenerateFromRules(
-            final String name,
-            final String rules,
-            final String source,
-            final VersionInfo version,
-            final Map<Integer, String> tagNames,
-            final boolean checkNoOp)
-            throws IOException {
-        final String outDir =
-                Settings.UnicodeTools.DATA_DIR + "pri555/" + version.getVersionString(3, 3) + "/";
-        RuleBasedBreakIterator rbbi;
-        rbbi = new RuleBasedBreakIterator(rules, VersionedSymbolTable.frozenAt(version));
-        final var iup = IndexUnicodeProperties.make(version);
+    private static String symbolName(List<NamedRefinedSet> symbol) {
+        return symbol.stream()
+                .map(NamedRefinedSet::getName)
+                .map(s -> s.replace("orig", ""))
+                .collect(Collectors.joining("|"));
+    }
+
+    /**
+     * Checks that the two {@link RuleBasedBreakIterator}s are equivalent on their non-dictionary
+     * characters. {@code nonDictionary} must have no dictionary. Returns a mapping from dictionary
+     * symbols of {@code dictionary} to non-dictionary symbols in {@code dictionary} which are
+     * equivalent to the symbols in {@code nonDictionary} that contain the characters in those
+     * dictionary symbols. For example, if Han is a dictionary symbol for {@code dictionary}, the
+     * resulting map maps the Han dictionary symbol to a symbol which behaves like Han does with the
+     * {@code nonDictionary} segmenter.
+     */
+    private static Map<Integer, Integer> computeNonDictionarySymbols(
+            RuleBasedBreakIterator dictionary,
+            RuleBasedBreakIterator nonDictionary,
+            Segmenter segmenter,
+            IndexUnicodeProperties iup) {
+        final var dictionarySymbols = computeSymbols(dictionary, segmenter, iup);
+        final var nonDictionarySymbols = computeSymbols(nonDictionary, segmenter, iup);
+        final var dictionaryTable = dictionary.fRData.fFTable;
+        final var nonDictionaryTable = nonDictionary.fRData.fFTable;
+        // First check that there are the same number of non-dictionary symbols.
+        if (dictionaryTable.fDictCategoriesStart != nonDictionaryTable.fDictCategoriesStart) {
+            final Set<String> dictionaryNames =
+                    computeSymbols(dictionary, segmenter, iup).entrySet().stream()
+                            .filter(e -> e.getKey() < dictionaryTable.fDictCategoriesStart)
+                            .map(Map.Entry::getValue)
+                            .map(GenerateBreakStateTables::symbolName)
+                            .collect(Collectors.toSet());
+            final Set<String> nonDictionaryNames =
+                    computeSymbols(nonDictionary, segmenter, iup).entrySet().stream()
+                            .filter(e -> e.getKey() < nonDictionaryTable.fDictCategoriesStart)
+                            .map(Map.Entry::getValue)
+                            .map(GenerateBreakStateTables::symbolName)
+                            .collect(Collectors.toSet());
+            final var dictionaryOnlyNames = new TreeSet<>(dictionaryNames);
+            dictionaryOnlyNames.removeAll(nonDictionaryNames);
+            final var nonDictionaryOnlyNames = new TreeSet<>(nonDictionaryNames);
+            nonDictionaryOnlyNames.removeAll(dictionaryNames);
+            throw new IllegalArgumentException(
+                    dictionaryTable.fDictCategoriesStart
+                            + " non-dictionary symbols with $dictionary defined, but "
+                            + nonDictionaryTable.fDictCategoriesStart
+                            + " without; define shadow symbols as needed."
+                            + "\nThe following non-dictionary symbols are present only with $dictionary defined:\n"
+                            + dictionaryOnlyNames.stream().collect(Collectors.joining("\n"))
+                            + "\nThe following are present only without $dictionary:\n"
+                            + nonDictionaryOnlyNames.stream().collect(Collectors.joining("\n")));
+        }
+        final Map<Integer, UnicodeSet> nonDictionaryPartition = new HashMap<>();
+        for (int cp = 0; cp <= 0x10FFFF; ++cp) {
+            final int symbol = nonDictionary.fRData.fTrie.get(cp);
+            nonDictionaryPartition.computeIfAbsent(symbol, k -> new UnicodeSet()).add(cp);
+        }
+        final Map<Integer, Integer> nonDictionaryToDictionarySymbol = new HashMap<>();
+        final Map<Integer, Integer> dictionaryToNonDictionarySymbol = new HashMap<>();
+        for (int s = 0; s < nonDictionaryTable.fDictCategoriesStart; ++s) {
+            final UnicodeSet set = nonDictionaryPartition.getOrDefault(s, new UnicodeSet());
+            Integer dictionarySymbol = null;
+            for (final int cp : set.codePoints()) {
+                final int cpSymbol = dictionary.fRData.fTrie.get(cp);
+                if (cpSymbol >= dictionaryTable.fDictCategoriesStart) {
+                    final Integer existingSymbol = dictionaryToNonDictionarySymbol.get(cpSymbol);
+                    if (existingSymbol != null && existingSymbol != s) {
+                        throw new IllegalArgumentException(
+                                "Dictionary symbol "
+                                        + symbolName(dictionarySymbols.get(cpSymbol))
+                                        + " corresponds to multiple non-dictionary symbols "
+                                        + symbolName(nonDictionarySymbols.get(existingSymbol))
+                                        + " and "
+                                        + symbolName(nonDictionarySymbols.get(s)));
+                    }
+                    dictionaryToNonDictionarySymbol.put(cpSymbol, s);
+                    continue;
+                }
+                if (dictionarySymbol != null && dictionarySymbol != cpSymbol) {
+                    throw new IllegalArgumentException(
+                            dictionaryTable.fDictCategoriesStart
+                                    + " symbol "
+                                    + symbolName(nonDictionarySymbols.get(s))
+                                    + " without $dictionary has characters in multiple non-dictionary symbols with $dictionary: "
+                                    + symbolName(dictionarySymbols.get(dictionarySymbol))
+                                    + " and "
+                                    + symbolName(dictionarySymbols.get(cpSymbol))
+                                    + " ("
+                                    + Utility.hex(cp)
+                                    + ")");
+                }
+                dictionarySymbol = cpSymbol;
+            }
+            if (dictionarySymbol == null) {
+                // Special empty symbols.
+                if (s <= 2) {
+                    dictionarySymbol = s;
+                } else {
+                    throw new IllegalArgumentException(
+                            "Could not map symbol "
+                                    + s
+                                    + " "
+                                    + symbolName(nonDictionarySymbols.get(s)));
+                }
+            }
+            nonDictionaryToDictionarySymbol.put(s, dictionarySymbol);
+        }
+        final Set<Integer> dictionaryVisited = new HashSet<>();
+        final Set<Integer> nonDictionaryVisited = new HashSet<>();
+        class StateAndPath {
+            public StateAndPath(int dictionaryState, int nonDictionaryState, List<Integer> path) {
+                this.dictionaryState = dictionaryState;
+                this.nonDictionaryState = nonDictionaryState;
+                this.path = path;
+            }
+
+            final int dictionaryState;
+            final int nonDictionaryState;
+            final List<Integer> path;
+        }
+        Queue<StateAndPath> boundary = new LinkedList<>();
+        boundary.add(new StateAndPath(1, 1, List.of()));
+        while (!boundary.isEmpty()) {
+            final var stateAndPath = boundary.poll();
+            final int dictionaryRow = dictionary.fRData.getRowIndex(stateAndPath.dictionaryState);
+            final int dictionaryAccepting =
+                    dictionary.fRData.fFTable.fTable[dictionaryRow + RBBIDataWrapper.ACCEPTING];
+            final int nonDictionaryRow =
+                    nonDictionary.fRData.getRowIndex(stateAndPath.nonDictionaryState);
+            final int nonDictionaryAccepting =
+                    nonDictionary
+                            .fRData
+                            .fFTable
+                            .fTable[nonDictionaryRow + RBBIDataWrapper.ACCEPTING];
+            // We are assuming that the lookaheads do not get renumbered by the elimination of the
+            // dictionary.
+            if (dictionaryAccepting != nonDictionaryAccepting) {
+                throw new IllegalArgumentException(
+                        "State "
+                                + stateAndPath.dictionaryState
+                                + " with $dictionary has accepting="
+                                + dictionaryAccepting
+                                + " but the corresponding state without dictionary is "
+                                + stateAndPath.nonDictionaryState
+                                + " which has accepting="
+                                + nonDictionaryAccepting
+                                + ";\n Reached by:\n"
+                                + stateAndPath.path.stream()
+                                        .map(
+                                                s ->
+                                                        symbolName(
+                                                                        dictionarySymbols.get(
+                                                                                nonDictionaryToDictionarySymbol
+                                                                                        .get(s)))
+                                                                + " ~ "
+                                                                + symbolName(
+                                                                        nonDictionarySymbols.get(
+                                                                                s)))
+                                        .collect(Collectors.joining("\n")));
+            }
+            dictionaryVisited.add(stateAndPath.dictionaryState);
+            nonDictionaryVisited.add(stateAndPath.nonDictionaryState);
+            for (int col = 0; col < nonDictionaryTable.fDictCategoriesStart; ++col) {
+                final int dictionaryNext =
+                        dictionary
+                                .fRData
+                                .fFTable
+                                .fTable[
+                                dictionaryRow
+                                        + RBBIDataWrapper.NEXTSTATES
+                                        + nonDictionaryToDictionarySymbol.get(col)];
+                final int nonDictionaryNext =
+                        nonDictionary
+                                .fRData
+                                .fFTable
+                                .fTable[nonDictionaryRow + RBBIDataWrapper.NEXTSTATES + col];
+                if (dictionaryVisited.contains(dictionaryNext)
+                        != nonDictionaryVisited.contains(nonDictionaryNext)) {
+                    throw new IllegalArgumentException(
+                            "Inconsistent visitedness taking "
+                                    + symbolName(nonDictionarySymbols.get(col))
+                                    + " ~ "
+                                    + symbolName(
+                                            dictionarySymbols.get(
+                                                    nonDictionaryToDictionarySymbol.get(col)))
+                                    + " out of "
+                                    + stateAndPath.dictionaryState
+                                    + " with $dictionary ~ "
+                                    + stateAndPath.nonDictionaryState
+                                    + " without;\n Reached by:\n"
+                                    + stateAndPath.path.stream()
+                                            .map(
+                                                    s ->
+                                                            symbolName(
+                                                                            dictionarySymbols.get(
+                                                                                    nonDictionaryToDictionarySymbol
+                                                                                            .get(
+                                                                                                    s)))
+                                                                    + " ~ "
+                                                                    + symbolName(
+                                                                            nonDictionarySymbols
+                                                                                    .get(s)))
+                                            .collect(Collectors.joining("\n")));
+                }
+                if (dictionaryVisited.contains(dictionaryNext)) {
+                    continue;
+                }
+                final var path = new ArrayList<>(stateAndPath.path);
+                path.add(col);
+                boundary.add(new StateAndPath(dictionaryNext, nonDictionaryNext, path));
+            }
+        }
+        System.out.println(
+                "Compared " + dictionaryVisited.size() + " states for non-dictionary equivalence");
+        return dictionaryToNonDictionarySymbol.entrySet().stream()
+                .collect(
+                        Collectors.toMap(
+                                Map.Entry::getKey,
+                                e -> nonDictionaryToDictionarySymbol.get(e.getValue())));
+    }
+
+    private static Map<Integer, List<NamedRefinedSet>> computeSymbols(
+            RuleBasedBreakIterator rbbi, Segmenter segmenter, IndexUnicodeProperties iup) {
         final var unassigned = iup.getProperty("gc").getSet("Unassigned");
         final var pua = iup.getProperty("gc").getSet("Private Use");
-        var segmenter = Segmenter.make(version, name + "Break").make();
         List<NamedRefinedSet> namedPartition = segmenter.getPartitionDefinition();
         Map<Integer, UnicodeSet> rbbiPartition = new HashMap<>();
         Map<Integer, List<NamedRefinedSet>> rbbiNames = new HashMap<>();
@@ -313,6 +524,32 @@ public class GenerateBreakStateTables {
                                 .orElse(""));
         }
         System.out.println(rbbiPartition.size() + " symbols");
+        return rbbiNames;
+    }
+
+    private static void GenerateFromRules(
+            final String name,
+            final String rules,
+            final String source,
+            final VersionInfo version,
+            final Map<Integer, String> tagNames,
+            final boolean checkNoOp)
+            throws IOException {
+        final String outDir =
+                Settings.UnicodeTools.DATA_DIR + "pri555/" + version.getVersionString(3, 3) + "/";
+        final var rbbi = new RuleBasedBreakIterator(rules, VersionedSymbolTable.frozenAt(version));
+        final var rbbiNoDictionary =
+                new RuleBasedBreakIterator(
+                        Pattern.compile(".*\\$dictionary.*").matcher(rules).replaceAll(""),
+                        VersionedSymbolTable.frozenAt(version));
+        final var iup = IndexUnicodeProperties.make(version);
+        final var segmenter = Segmenter.make(version, name + "Break").make();
+        final Map<Integer, Integer> nonDictionarySymbols = computeNonDictionarySymbols(rbbi, rbbiNoDictionary, segmenter, iup);
+        final Map<Integer, List<NamedRefinedSet>> rbbiNames = computeSymbols(rbbi, segmenter, iup);
+
+        final var unassigned = iup.getProperty("gc").getSet("Unassigned");
+        final var pua = iup.getProperty("gc").getSet("Private Use");
+        final var table = rbbi.fRData.fFTable;
         System.out.println(table.fNumStates + " states");
         Map<Integer, String> stateNames = new HashMap<>();
         Map<Integer, List<Integer>> lookaheadPrefixes = new HashMap<>();
@@ -489,16 +726,12 @@ public class GenerateBreakStateTables {
                             name + "BreakSymbols-" + version.getVersionString(3, 3) + ".txt"));
             printReference(file);
             file.println(
-                    "# Symbol name ; Symbol definition in UnicodeSet notation ; Optional non-dictionary equivalent symbol");
+                    "# Symbol name ; Symbol definition in UnicodeSet notation ; Optional non-dictionary symbol");
             for (final var entry : rbbiNames.entrySet()) {
                 final int i = entry.getKey();
                 final boolean isDictionarySymbol = i >= table.fDictCategoriesStart;
                 final var symbol = entry.getValue();
-                final String symbolName =
-                        symbol.stream()
-                                .map(NamedRefinedSet::getName)
-                                .map(s -> s.replace("orig", ""))
-                                .collect(Collectors.joining("|"));
+                final String symbolName = symbolName(symbol);
                 file.print(symbolName + " ; ");
                 if (symbol.size() > 1) {
                     file.print("[");
@@ -512,29 +745,7 @@ public class GenerateBreakStateTables {
                 }
                 file.print(" ; ");
                 if (isDictionarySymbol) {
-                    String nonDictionaryEquivalentSymbol = symbolName;
-                    findNonDictionaryEquivalent:
-                    for (final var other : rbbiNames.entrySet()) {
-                        final int j = other.getKey();
-                        if (j >= table.fDictCategoriesStart) {
-                            break;
-                        }
-                        for (int state = 1; state < table.fNumStates; ++state) {
-                            final int row = rbbi.fRData.getRowIndex(state);
-
-                            int nexti = table.fTable[row + RBBIDataWrapper.NEXTSTATES + i];
-                            int nextj = table.fTable[row + RBBIDataWrapper.NEXTSTATES + j];
-                            if (nexti != nextj) {
-                                continue findNonDictionaryEquivalent;
-                            }
-                        }
-                        nonDictionaryEquivalentSymbol =
-                                other.getValue().stream()
-                                        .map(NamedRefinedSet::getName)
-                                        .map(s -> s.replace("orig", ""))
-                                        .collect(Collectors.joining("|"));
-                    }
-                    file.print(nonDictionaryEquivalentSymbol);
+                    file.print(symbolName(rbbiNames.get(nonDictionarySymbols.get(i))));
                 }
                 file.println();
             }

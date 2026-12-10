@@ -28,6 +28,7 @@
 #
 
 $ALetter_Dictionary = [\x{100011}];
+$Katakana_NoDictionary = [\x{100012}];
 
 $Han                = [:Han:];
 
@@ -38,7 +39,7 @@ $Extend             = [\p{Word_Break = Extend}];#-$Han];
 $ZWJ                = [\p{Word_Break = ZWJ}];
 $Regional_Indicator = [\p{Word_Break = Regional_Indicator}];
 $Format             = [\p{Word_Break = Format}];
-$Katakana           = [\p{Word_Break = Katakana}];
+$Katakana           = [\p{Word_Break = Katakana} $Katakana_NoDictionary];
 $Hebrew_Letter      = [\p{Word_Break = Hebrew_Letter}];
 $ALetter            = [\p{Word_Break = ALetter} $ALetter_Dictionary];
 $Single_Quote       = [\p{Word_Break = Single_Quote}];
@@ -63,7 +64,7 @@ $Hiragana           = [:Hiragana:];
 $Control        = [\p{Grapheme_Cluster_Break = Control}];
 $ComplexContext = [:LineBreak = Complex_Context:];
 $KanaKanji      = [$Han $Hiragana $Katakana];
-$dictionary     = [$ComplexContext $KanaKanji $ALetter_Dictionary];
+$dictionary     = [[$ComplexContext $KanaKanji $ALetter_Dictionary] - $Katakana_NoDictionary];
 $dictionary $dictionary;
 
 # TODO: check if handling of katakana in dictionary makes rules incorrect/void
