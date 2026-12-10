@@ -544,7 +544,8 @@ public class GenerateBreakStateTables {
                         VersionedSymbolTable.frozenAt(version));
         final var iup = IndexUnicodeProperties.make(version);
         final var segmenter = Segmenter.make(version, name + "Break").make();
-        final Map<Integer, Integer> nonDictionarySymbols = computeNonDictionarySymbols(rbbi, rbbiNoDictionary, segmenter, iup);
+        final Map<Integer, Integer> nonDictionarySymbols =
+                computeNonDictionarySymbols(rbbi, rbbiNoDictionary, segmenter, iup);
         final Map<Integer, List<NamedRefinedSet>> rbbiNames = computeSymbols(rbbi, segmenter, iup);
 
         final var unassigned = iup.getProperty("gc").getSet("Unassigned");
