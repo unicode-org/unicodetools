@@ -291,14 +291,24 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
             // See https://www.unicode.org/reports/tr61/#Valid-Values-and-Resolved-Sets.
             if (isName) { // Case 1.
                 var result = queriedProperty.getSet(propertyValue);
-                if (result.isEmpty()) {
-                    final var nameAlias = queriedProperties.getProperty(UcdProperty.Name_Alias);
-                    notifyUsedProperty(nameAlias);
-                    result = nameAlias.getSet(propertyValue);
+                if (!result.isEmpty()) {
+                    notifyNameMatch(propertyValue, queriedProperty.getValue(result.charAt(0)));
+                    return result;
                 }
+                final var nameAlias = queriedProperties.getProperty(UcdProperty.Name_Alias);
+                notifyUsedProperty(nameAlias);
+                result = nameAlias.getSet(propertyValue);
                 if (result.isEmpty()) {
                     throw new IllegalArgumentException(
                             "No character name nor name alias matches " + propertyValue);
+                }
+                for (final String alias : nameAlias.getValues(result.charAt(0))) {
+                    // TODO(egg): I don’t think we have name aliases that are equivalent to each
+                    // other under LM2.  If we did, we should prefer an exact match over an LM2
+                    // match for notification purposes…
+                    if (UnicodeProperty.compareCharacterNames(propertyValue, alias) == 0) {
+                        notifyNameMatch(propertyValue, alias);
+                    }
                 }
                 return result;
             } else if (queriedProperty.getName().startsWith("Name_Alias")) { // Case 2.
@@ -591,8 +601,12 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
     protected void notifyUsedProperty(UnicodeProperty property) {}
 
     // Called when `query` matches `alias` (whether a property or value alias) in circumstances
-    // where the matching rule is UAX44-LM3
+    // where the matching rule is UAX44-LM3.
     protected void notifyAliasMatch(String query, String alias) {}
+
+    // Called when `query` matches `name` (whether a name or name alias) in circumstances
+    // where the matching rule is UAX44-LM2.
+    protected void notifyNameMatch(String query, String name) {}
 
     protected void notifyVersionQualifier() {}
 

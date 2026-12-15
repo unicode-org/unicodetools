@@ -1116,8 +1116,11 @@ public class TestProperties extends TestFmwkMinusMinus {
     @Test
     public void TestGetMatchingAlias() {
         final var dt = iup.getProperty(UcdProperty.Decomposition_Type);
-        assertEquals("font is an exact spelling of a dt alias", dt.getMatchingAlias("font"), "font");
-        assertEquals("Font is an exact spelling of a dt alias", dt.getMatchingAlias("Font"), "Font");
-        assertEquals("FONT is not an exact spelling of a dt alias", dt.getMatchingAlias("FONT"), "Font");
+        assertEquals(
+                "font is an exact spelling of a dt alias", dt.getMatchingAlias("font"), "font");
+        assertEquals(
+                "Font is an exact spelling of a dt alias", dt.getMatchingAlias("Font"), "Font");
+        assertEquals(
+                "FONT is not an exact spelling of a dt alias", dt.getMatchingAlias("FONT"), "Font");
     }
 }

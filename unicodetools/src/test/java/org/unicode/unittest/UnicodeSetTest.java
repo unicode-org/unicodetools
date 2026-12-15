@@ -48,11 +48,19 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
         @Override
         protected void notifyAliasMatch(String query, String alias) {
             if (!query.equals(alias)) {
-                if (UnicodeProperty.toUnicode5Skeleton(query).equals(UnicodeProperty.toUnicode5Skeleton(alias))) {
+                if (UnicodeProperty.toUnicode5Skeleton(query)
+                        .equals(UnicodeProperty.toUnicode5Skeleton(alias))) {
                     features.add(Feature.LM3);
                 } else {
                     features.add(Feature.LM3_IS);
                 }
+            }
+        }
+
+        @Override
+        protected void notifyNameMatch(String query, String name) {
+            if (!query.equals(name)) {
+                features.add(Feature.LM2);
             }
         }
 

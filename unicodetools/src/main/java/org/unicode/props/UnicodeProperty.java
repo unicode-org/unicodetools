@@ -773,7 +773,10 @@ public abstract class UnicodeProperty extends UnicodeLabel {
         return toSkeleton(a).compareTo(toSkeleton(b));
     }
 
-    /** Returns a representative of the equivalence class of source under UAX44-LM3 from Unicode Version 5.2, which does not ignore prefix "is". */
+    /**
+     * Returns a representative of the equivalence class of source under UAX44-LM3 from Unicode
+     * Version 5.2, which does not ignore prefix "is".
+     */
     public static String toUnicode5Skeleton(String source) {
         if (source == null) return null;
         StringBuilder skeletonBuffer = new StringBuilder();
@@ -1771,12 +1774,19 @@ public abstract class UnicodeProperty extends UnicodeLabel {
         }
     }
 
-    /** Returns the exact spelling of the value alias matching {@code propertyValue}, or null if
-     * there is no such value alias. If two value aliases are LM3-equivalent, for instance, font and Font for the Decomposition_Type value, {@code propertyValue} is returned if is equal to either exact spelling; otherwise the first value alias is returned; thus:
-     * dt.getMatchingAlias("font") is "font", dt.getMatchingAlias("Font") is "Font", and dt.getMatchingAlias("FONT") is "Font". */
+    /**
+     * Returns the exact spelling of the value alias matching {@code propertyValue}, or null if
+     * there is no such value alias. If two value aliases are LM3-equivalent, for instance, font and
+     * Font for the Decomposition_Type value, {@code propertyValue} is returned if is equal to
+     * either exact spelling; otherwise the first value alias is returned; thus:
+     * dt.getMatchingAlias("font") is "font", dt.getMatchingAlias("Font") is "Font", and
+     * dt.getMatchingAlias("FONT") is "Font".
+     */
     public String getMatchingAlias(String propertyValue) {
         if (isType(STRING_OR_MISC_MASK)) {
-            throw new IllegalArgumentException("getMatchingAlias is not applicable to property of type " + TYPE_NAMES[getType()]);
+            throw new IllegalArgumentException(
+                    "getMatchingAlias is not applicable to property of type "
+                            + TYPE_NAMES[getType()]);
         }
         Collection<String> values = getAvailableValues();
         for (String value : values) {
