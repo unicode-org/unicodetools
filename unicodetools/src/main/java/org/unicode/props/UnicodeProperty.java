@@ -773,8 +773,8 @@ public abstract class UnicodeProperty extends UnicodeLabel {
         return toSkeleton(a).compareTo(toSkeleton(b));
     }
 
-    /** Returns a representative of the equivalence class of source under UAX44-LM3. */
-    public static String toSkeleton(String source) {
+    /** Returns a representative of the equivalence class of source under UAX44-LM3 from Unicode Version 5.2, which does not ignore prefix "is". */
+    public static String toUnicode5Skeleton(String source) {
         if (source == null) return null;
         StringBuilder skeletonBuffer = new StringBuilder();
         boolean gotOne = false;
@@ -794,6 +794,16 @@ public abstract class UnicodeProperty extends UnicodeLabel {
                 }
             }
         }
+        if (!gotOne) return source; // avoid string creation
+        return skeletonBuffer.toString();
+    }
+
+    /** Returns a representative of the equivalence class of source under UAX44-LM3. */
+    public static String toSkeleton(String source) {
+        if (source == null) return null;
+        source = toUnicode5Skeleton(source);
+        StringBuilder skeletonBuffer = new StringBuilder(source);
+        boolean gotOne = false;
         while (skeletonBuffer.length() >= 2 && skeletonBuffer.subSequence(0, 2).equals("is")) {
             gotOne = true;
             skeletonBuffer.delete(0, 2);
@@ -1761,22 +1771,33 @@ public abstract class UnicodeProperty extends UnicodeLabel {
         }
     }
 
-    public boolean isValidValue(String propertyValue) {
+    /** Returns the exact spelling of the value alias matching {@code propertyValue}, or null if
+     * there is no such value alias. If two value aliases are LM3-equivalent, for instance, font and Font for the Decomposition_Type value, {@code propertyValue} is returned if is equal to either exact spelling; otherwise the first value alias is returned; thus:
+     * dt.getMatchingAlias("font") is "font", dt.getMatchingAlias("Font") is "Font", and dt.getMatchingAlias("FONT") is "Font". */
+    public String getMatchingAlias(String propertyValue) {
         if (isType(STRING_OR_MISC_MASK)) {
-            return true;
+            throw new IllegalArgumentException("getMatchingAlias is not applicable to property of type " + TYPE_NAMES[getType()]);
         }
         Collection<String> values = getAvailableValues();
-        for (String valueAlias : values) {
-            if (UnicodeProperty.compareNames(valueAlias, propertyValue) == 0) {
-                return true;
+        for (String value : values) {
+            Collection<String> valueAliases = getValueAliases(value);
+            if (valueAliases.contains(propertyValue)) {
+                return propertyValue;
             }
-            for (String valueAlias2 : (Collection<String>) getValueAliases(valueAlias)) {
-                if (UnicodeProperty.compareNames(valueAlias2, propertyValue) == 0) {
-                    return true;
+            for (String valueAlias : valueAliases) {
+                if (UnicodeProperty.compareNames(valueAlias, propertyValue) == 0) {
+                    return valueAlias;
                 }
             }
         }
-        return false;
+        return null;
+    }
+
+    public boolean isValidValue(String valueAlias) {
+        if (isType(STRING_OR_MISC_MASK)) {
+            return true;
+        }
+        return getMatchingAlias(valueAlias) != null;
     }
 
     public List<String> getValueAliases() {

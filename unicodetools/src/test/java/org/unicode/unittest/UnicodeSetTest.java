@@ -46,6 +46,17 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
         public Set<Feature> features = new TreeSet<>();
 
         @Override
+        protected void notifyAliasMatch(String query, String alias) {
+            if (!query.equals(alias)) {
+                if (UnicodeProperty.toUnicode5Skeleton(query).equals(UnicodeProperty.toUnicode5Skeleton(alias))) {
+                    features.add(Feature.LM3);
+                } else {
+                    features.add(Feature.LM3_IS);
+                }
+            }
+        }
+
+        @Override
         protected void notifyUsedProperty(UnicodeProperty property) {
             properties.add(property.getName());
         }
@@ -169,7 +180,7 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
                     final var unexpected = new TreeSet<>(symbolTable.features);
                     unexpected.removeAll(features);
                     test.errln(
-                            "*** Evaluation depended on unexpected special-purpose features "
+                            "*** Evaluation depended on unexpected features "
                                     + unexpected.stream()
                                             .map(Feature::toString)
                                             .collect(Collectors.joining(", "))
@@ -180,7 +191,7 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
                     final var expected = new TreeSet<>(features);
                     expected.removeAll(symbolTable.features);
                     test.errln(
-                            "*** Evaluation did not depend on expected special-purpose features "
+                            "*** Evaluation did not depend on expected features "
                                     + expected.stream()
                                             .map(Feature::toString)
                                             .collect(Collectors.joining(", "))
