@@ -1,5 +1,5 @@
 # UnicodeSetTest.txt
-# Date: 2026-12-15, 18:39:41 UTC
+# Date: 2026-12-15, 18:52:24 UTC
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -125,11 +125,11 @@ Ill_Formed ;  ;  ;  ;  ;  ; [\N{0A:LATIN CAPITAL LETTER A}]
 Ill_Formed ;  ;  ;  ;  ;  ; [\N{41:a:LATIN CAPITAL LETTER A}]
 Minimally_Consistent ;  ; Name ; <FE18> ;  ; 1 ; [\N{PRESENTATION FORM FOR VERTICAL RIGHT WHITE LENTICULAR BRAKCET}]
 Minimally_Consistent ;  ; Name Name_Alias ; <FE18> ;  ; 1 ; [\N{PRESENTATION FORM FOR VERTICAL RIGHT WHITE LENTICULAR BRACKET}]
-Minimally_Consistent ;  ; Name ; <0153> ;  ; 1 ; [\N{latin small ligature o-e}]
-Minimally_Consistent ;  ; Name ; <1180> ;  ; 1 ; [\N{Hangul jungseong O-E}]
-Minimally_Consistent ;  ; Name ; <116C> ;  ; 1 ; [\N{Hangul jungseong OE}]
+Minimally_Consistent ; lm2 ; Name ; <0153> ;  ; 1 ; [\N{latin small ligature o-e}]
+Minimally_Consistent ; lm2 ; Name ; <1180> ;  ; 1 ; [\N{Hangul jungseong O-E}]
+Minimally_Consistent ; lm2 ; Name ; <116C> ;  ; 1 ; [\N{Hangul jungseong OE}]
 # From the note about ucd-identifier-character.
-Consistent ;  ; Block General_Category Name ; <0020> ; <0021> ; 65 ; [-_\N{SPACE}[\p{block=Basic_Latin}&[\p{Letter}\p{Digit}]]]
+Consistent ; lm3 ; Block General_Category Name ; <0020> ; <0021> ; 65 ; [-_\N{SPACE}[\p{block=Basic_Latin}&[\p{Letter}\p{Digit}]]]
 Consistent ;  ; Name ; <0020> ; <0021> ; 65 ; [-_\N{SPACE}A-Za-z0-9]
 # Example from Section 2.4.
 Consistent ;  ;  ; <> ;  ; 1 ; [{}]
@@ -150,8 +150,8 @@ Minimally_Consistent ;  ; Noncharacter_Code_Point ;  ; <10FFFF> ; 1114046 ; [:No
 # Examples from Section 2.5.2.
 Minimally_Consistent ;  ; Pattern_Syntax ; <0021> ; <0061> ; 2760 ; \p{Pattern_Syntax}
 Minimally_Consistent ;  ; XID_Continue ; <0061> ; <0021> ;  ; \p{XID_Continue}
-Minimally_Consistent ;  ; General_Category ; <10FFFF> ; <0061> ;  ; \p{GC=unassigned}
-Minimally_Consistent ; version-qualifier ; General_Category ; <10FFFF> ; <0061> ;  ; \p{U-1:GC=unassigned}
+Minimally_Consistent ; lm3 ; General_Category ; <10FFFF> ; <0061> ;  ; \p{GC=unassigned}
+Minimally_Consistent ; version-qualifier lm3 ; General_Category ; <10FFFF> ; <0061> ;  ; \p{U-1:GC=unassigned}
 # Examples from Section 2.5.3.1.
 Minimally_Consistent ;  ; Age ; <1F408> <0061> <10FFFF> ; <1F62C> ; 249031 ; \p{Age=6.0}
 Minimally_Consistent ;  ; Age ; <1F408> <0061> <10FFFF> ; <1F62C> ; 249031 ; \p{Age=6}
@@ -161,7 +161,7 @@ Ill_Formed ;  ;  ;  ;  ;  ; \p{Age=@U6:Age@}
 Ill_Formed ;  ;  ;  ;  ;  ; \p{Age=/1/}
 Minimally_Consistent ; version-qualifier ; General_Category ; <1F408> <0061> ; <1F62C> <10FFFF> ; 248965 ; \p{U6:gc≠Unassigned}
 Minimally_Consistent ;  ; Age Noncharacter_Code_Point ; <1F408> <0061> ; <1F62C> <10FFFF> ; 248965 ; [ \p{Age=6} - \p{Noncharacter_Code_Point} ]
-Minimally_Consistent ;  ; Age ; <0041> ; <12000> ; 33979 ; \p{Age=v11}
+Minimally_Consistent ; lm3 ; Age ; <0041> ; <12000> ; 33979 ; \p{Age=v11}
 Minimally_Consistent ;  ; Age ; <0041> <12000> ;  ; 277021 ; \p{Age=11}
 Minimally_Consistent ;  ; Age ; <0041> ; <12000> ; 33979 ; \p{Age=1.1}
 # Examples from Section 2.5.3.2.
@@ -169,7 +169,7 @@ Minimally_Consistent ; property-comparison ; Lowercase_Mapping Simple_Case_Foldi
 Minimally_Consistent ; version-qualifier property-comparison ; Lowercase_Mapping Simple_Case_Folding ; <4E00> <12000> <FB06> <03BC> ; <13A0> <AB70> <00B5> <FB05> ; 1113914 ; \p{U15.1:scf=@U15.1:lc@}
 Minimally_Consistent ; version-qualifier property-comparison ; Line_Break ; <0600> <11005> ;  ; 560 ; \p{U15.0:Line_Break≠@U15.1:Line_Break@}
 Minimally_Consistent ; property-comparison ; kIRG_GSource ; <0061> <0041> ; <4E00> ;  ; \p{kIRG_GSource=@none@}
-Minimally_Consistent ; property-comparison ; Case_Folding ; <4E00> <0061> ; <0041> <00DF> ;  ; \p{case folding=@code point@}
+Minimally_Consistent ; property-comparison lm3 ; Case_Folding ; <4E00> <0061> ; <0041> <00DF> ;  ; \p{case folding=@code point@}
 Ill_Formed ;  ;  ;  ;  ;  ; \p{kIRG_GSource=@U16:none@}
 Ill_Formed ;  ;  ;  ;  ;  ; \p{case folding=@U16:code point@}
 Minimally_Consistent ; version-qualifier property-comparison ; Lowercase_Mapping Simple_Case_Folding ; <4E00> <12000> <FB05> <FB06> <03BC> ; <13A0> <AB70> <00B5> ; 1113917 ; \p{U15.0:scf=@U15.0:lc@}
@@ -443,38 +443,38 @@ Minimally_Consistent ;  ; Name Name_Alias ; <0007> ;  ; 1 ; [\N{7:BEL}]
 Minimally_Consistent ;  ; Name ; <0037> ;  ; 1 ; [\N{37:7:DIGIT SEVEN}]
 Minimally_Consistent ;  ; Name ; <0061> ; <0041> ; 26 ; [\N{LATIN SMALL LETTER A}-\N{LATIN SMALL LETTER Z}]
 Minimally_Consistent ;  ; Name ; <00A0> ;  ; 1 ; [\N{NO-BREAK SPACE}]
-Minimally_Consistent ;  ; Name ; <00A0> ;  ; 1 ; [\N{no break space}]
+Minimally_Consistent ; lm2 ; Name ; <00A0> ;  ; 1 ; [\N{no break space}]
 Minimally_Consistent ;  ; Name ; <1180> ;  ; 1 ; [\N{HANGUL JUNGSEONG O-E}]
 Minimally_Consistent ;  ; Name ; <116C> ;  ; 1 ; [\N{HANGUL JUNGSEONG OE}]
-Minimally_Consistent ;  ; Name ; <1180> ;  ; 1 ; [\N{Hangul jungseong o-e}]
-Minimally_Consistent ;  ; Name ; <116C> ;  ; 1 ; [\N{Hangul jungseong oe}]
-Minimally_Consistent ;  ; Name ; <1180> ;  ; 1 ; [\N{HANGUL JUNGSEONG O -E}]
-Minimally_Consistent ;  ; Name ; <1180> ;  ; 1 ; [\N{ HANGUL JUNGSEONG O-E }]
-Minimally_Consistent ;  ; Name ; <1180> ;  ; 1 ; [\N{_HANGUL_JUNGSEONG_O-E_}]
+Minimally_Consistent ; lm2 ; Name ; <1180> ;  ; 1 ; [\N{Hangul jungseong o-e}]
+Minimally_Consistent ; lm2 ; Name ; <116C> ;  ; 1 ; [\N{Hangul jungseong oe}]
+Minimally_Consistent ; lm2 ; Name ; <1180> ;  ; 1 ; [\N{HANGUL JUNGSEONG O -E}]
+Minimally_Consistent ; lm2 ; Name ; <1180> ;  ; 1 ; [\N{ HANGUL JUNGSEONG O-E }]
+Minimally_Consistent ; lm2 ; Name ; <1180> ;  ; 1 ; [\N{_HANGUL_JUNGSEONG_O-E_}]
 Minimally_Consistent ;  ; Name ; <117F> ;  ; 1 ; [\N{HANGUL JUNGSEONG O-EO}]
 Minimally_Consistent ;  ; Name ; <11C88> ;  ; 1 ; [\N{MARCHEN LETTER -A}]
-Minimally_Consistent ;  ; Name ; <11C88> ;  ; 1 ; [\N{MARCHEN_LETTER_-A}]
+Minimally_Consistent ; lm2 ; Name ; <11C88> ;  ; 1 ; [\N{MARCHEN_LETTER_-A}]
 Minimally_Consistent ;  ; Name ; <11C8F> ;  ; 1 ; [\N{MARCHEN LETTER A}]
 Minimally_Consistent ;  ; Name ; <0F39> ;  ; 1 ; [\N{TIBETAN MARK TSA -PHRU}]
 Minimally_Consistent ;  ; Name ; <0F0A> ;  ; 1 ; [\N{TIBETAN MARK BKA- SHOG YIG MGO}]
-Minimally_Consistent ;  ; Name Name_Alias ; <000A> ;  ; 1 ; [\N{newline}]
+Minimally_Consistent ; lm2 ; Name Name_Alias ; <000A> ;  ; 1 ; [\N{newline}]
 Minimally_Consistent ;  ; Name Name_Alias ; <000A> ;  ; 1 ; [\N{NEW LINE}]
-Minimally_Consistent ;  ; Name ; <2E3A> ;  ; 1 ; [\N{twoemdash}]
-Minimally_Consistent ;  ; Name ; <1F648> ;  ; 1 ; [\N{SeeNoEvil_Monkey}]
-Minimally_Consistent ;  ; Name ; <1FA70> ;  ; 1 ; [\N{BALLET S-H-O-E-S}]
-Minimally_Consistent ;  ; Name ; <0153> ;  ; 1 ; [\N{LATIN SMALL LIGATURE O-E}]
+Minimally_Consistent ; lm2 ; Name ; <2E3A> ;  ; 1 ; [\N{twoemdash}]
+Minimally_Consistent ; lm2 ; Name ; <1F648> ;  ; 1 ; [\N{SeeNoEvil_Monkey}]
+Minimally_Consistent ; lm2 ; Name ; <1FA70> ;  ; 1 ; [\N{BALLET S-H-O-E-S}]
+Minimally_Consistent ; lm2 ; Name ; <0153> ;  ; 1 ; [\N{LATIN SMALL LIGATURE O-E}]
 # property-query tests
 Minimally_Consistent ;  ; General_Category ; <0041> ; <0061> ;  ; [:Lu:]
 Minimally_Consistent ;  ; General_Category ; <0041> ; <0061> ;  ; \p{Lu}
 Minimally_Consistent ;  ; General_Category ; <0041> ; <0061> ;  ; \p{Uppercase_Letter}
 Minimally_Consistent ;  ; General_Category ; <0041> ; <0061> ;  ; \p{General_Category=Lu}
-Minimally_Consistent ;  ; General_Category ; <0041> ; <0061> ;  ; \p{ general category = upper-case letter }
+Minimally_Consistent ; lm3 ; General_Category ; <0041> ; <0061> ;  ; \p{ general category = upper-case letter }
 Minimally_Consistent ;  ; General_Category ; <0041> <0061> ; <002E> ;  ; \p{L}
 Minimally_Consistent ;  ; General_Category ; <0041> <0061> ; <002E> ;  ; [:L:]
 Minimally_Consistent ;  ; General_Category ; <002E> ; <0041> <0061> ;  ; \p{Punctuation}
-Minimally_Consistent ;  ; General_Category ; <0024> ;  ; 1 ; [\p{currencysymbol}&[\u0000-\u007F]]
+Minimally_Consistent ; lm3 ; General_Category ; <0024> ;  ; 1 ; [\p{currencysymbol}&[\u0000-\u007F]]
 Minimally_Consistent ;  ; Script ; <03B1> ; <03E2> ;  ; \p{Greek}
-Minimally_Consistent ;  ; Script ; <03B1> ; <03E2> ;  ; \p{IsGreek}
+Minimally_Consistent ; lm3-is ; Script ; <03B1> ; <03E2> ;  ; \p{IsGreek}
 Minimally_Consistent ;  ; Block ; <03B1> <03E2> ;  ; 144 ; \p{Block=Greek}
 Minimally_Consistent ;  ; Block ; <03B1> <03E2> ;  ; 144 ; \p{Block=Greek and Coptic}
 Minimally_Consistent ;  ; Numeric_Value ; <0031> ; <0032> <002F> ;  ; \p{nv=1}
@@ -484,7 +484,7 @@ Minimally_Consistent ;  ; Numeric_Value ; <0061> ; <0030> ;  ; \p{nv=naN}
 Minimally_Consistent ;  ; Numeric_Value ; <2159> ; <0031> ;  ; \p{Numeric_Value=+1/6}
 # Age tests
 Minimally_Consistent ;  ; Age ; <0041> <12000> ;  ; 277021 ; \p{Age=11.0.0}
-Minimally_Consistent ;  ; Age ; <0041> <12000> ;  ; 277021 ; \p{Age=11 . 0}
+Minimally_Consistent ; lm3 ; Age ; <0041> <12000> ;  ; 277021 ; \p{Age=11 . 0}
 Minimally_Consistent ;  ; Age ; <50005> ; <FFFF> ;  ; \p{Age=Unassigned}
 Ill_Formed ;  ;  ;  ;  ;  ; [\N{TIBETAN MARK BKA SHOG YIG MGO}]
 Ill_Formed ;  ;  ;  ;  ;  ; \N{LATIN SMALL LETTER A}

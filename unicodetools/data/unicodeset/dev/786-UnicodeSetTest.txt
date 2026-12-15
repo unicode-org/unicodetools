@@ -1,0 +1,90 @@
+# UnicodeSetTest.txt
+# Date: 2026-12-08, 00:00:00 GMT
+# © 2026 Unicode®, Inc.
+# Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
+# For terms of use and license, see https://www.unicode.org/terms_of_use.html
+# For documentation, see http://www.unicode.org/reports/tr61/
+#
+# This file contains test cases for the notation defined in Version 1 of
+# Unicode Technical Standard #61, Unicode Set Notation.
+#
+# Each test case is a semicolon-separated line with the following fields:
+# scope ; features ; properties ; elements ; non-elements ; size ; expression
+# The expression field is the expression under test; except in Ill_Formed test
+# cases, it represents a set according to the UnicodeSet specification.
+# This is the set under test.
+#
+# These test cases are applicable to an implementation that uses any version of
+# Unicode between 16.0 and 18.0 for property queries without a
+# version-qualifier.
+#
+# The scope field has one of the following values:
+# * Syntactically_Complete
+#   Any conformant implementation shall pass these test cases.
+# * Minimally_Consistent
+#   Any conformant implementation shall either pass these test cases, or reject
+#   the expressions without interpreting them.
+#   If it rejects an expression, it shall declare the restriction to lexical
+#   elements that causes it to reject that expression (see UTS61-C2).
+# * Consistent
+#   A consistent implementation shall either pass these test cases, or reject
+#   expressions without interpreting them.
+#   If it rejects an expression, it shall declare the restriction to lexical
+#   elements that causes it to reject that expression (see UTS61-C2).
+#   A conformant implementation may fail these test cases by interpreting these
+#   expressions differently from the specification, so long as it declares which
+#   expressions are interpreted differently (see UTS61-C3).
+# * Ill_Formed
+#   An implementation with no extension shall reject these expressions.
+#
+# The features field notes some features if they are required to interpret the
+# expression; this allows implementations that restrict lexical elements under
+# UTS61-C2 to filter out tests that require unsupported features.
+# Any test case that requires syntactic category not recommended for general
+# purpose APIs (those with a gray background in the grammar) lists them in the
+# features field; the syntactic categories listed are:
+# * version-qualifier
+# * regular-expression-match
+# * property-comparison
+# In addition, the features field lists the following features if they are
+# required by the test case:
+# * doubly-negated: doubly-negated property-query.
+# * lm2: loose matching of character names and name aliases under UAX44-LM2.
+# * lm3: loose matching of property names or values under UAX44-LM3, excluding 
+#        the “is” prefix.
+# * lm3-is: loose matching of property names or values under UAX44-LM3,
+#           including the “is” prefix.
+# * posix: property queries using POSIX-style [: … :] syntax.
+# * perl: property queries using Perl-style \p{ … } syntax.
+#
+# The properties field is a space-separated list of property aliases.
+# These are the properties involved in the evaluation of the set under test.
+# An implementation that restricts property queries by supporting only some
+# properties can use these to determine whether it expects to pass the test case
+# or reject the expression.
+# Tests using a named-element are considered to use the Name property.
+# Tests using a formal name alias in either a named-element or a property-query
+# for the Name property are considered to use both the Name and Name_Alias
+# properties.
+#
+# The elements field is a space-separated list of code point sequences, with
+# sequence represented as < LESS-THAN SIGN, followed by space-separated code 
+# points in hexadecimal, followed by > GREATER-THAN SIGN.  For example:
+# * <> for the empty string;
+# * <0040> for the lone code point U+0040 @ COMMERCIAL AT;
+# * <0055 006E> for the string "Un".
+# In order for the test case to pass, all of these code points and code point
+# sequences must be elements of the set under test.
+#
+# The non-elements field has the same syntax as the elements field.
+# In order for the test case to pass, none of these code points and code point
+# sequences must be elements of the set under test.
+#
+# The size field may be empty, or may contain a number.
+# If it contains a number, in order for the test case to pass, the number of
+# elements of the set under test must be equal to that number.
+#
+
+## Examples from UTS #61.
+
+# Basic examples from the introduction.
