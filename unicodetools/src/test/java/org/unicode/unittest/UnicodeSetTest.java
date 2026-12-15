@@ -9,6 +9,7 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.junit.jupiter.api.Test;
 import org.unicode.cldr.draft.FileUtilities;
@@ -19,6 +20,8 @@ import org.unicode.text.utility.Settings;
 import org.unicode.text.utility.Utility;
 
 public class UnicodeSetTest extends TestFmwkMinusMinus {
+    private static final Pattern POSIX_START = Pattern.compile("(?<!\\\\)\\[:");
+    private static final Pattern PERL_START = Pattern.compile("(?<!\\\\)\\\\p\\{");
     // One test uses kEH_Desc, introduced in 16.0.
     private static VersionInfo MINIMUM_IMPLICIT_VERSION = VersionInfo.UNICODE_16_0;
 
@@ -187,6 +190,14 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
                 }
                 return;
             }
+            if (scope != Scope.Ill_Formed) {
+                if (POSIX_START.matcher(expression).find()) {
+                    symbolTable.features.add(Feature.POSIX);
+                }
+                if (PERL_START.matcher(expression).find()) {
+                    symbolTable.features.add(Feature.PERL);
+                }
+            }
             if (!features.equals(symbolTable.features)) {
                 if (!features.containsAll(symbolTable.features)) {
                     final var unexpected = new TreeSet<>(symbolTable.features);
@@ -351,6 +362,7 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
                     continue;
                 }
                 final var testCase = new TestCase(contents, lineNumber + ": " + line);
+                testCase.verify(this, MINIMUM_IMPLICIT_VERSION);
                 out.println(testCase.toString());
             }
         }
