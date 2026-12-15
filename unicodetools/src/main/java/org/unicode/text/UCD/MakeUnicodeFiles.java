@@ -64,6 +64,7 @@ import org.unicode.text.utility.Settings;
 import org.unicode.text.utility.UnicodeDataFile;
 import org.unicode.text.utility.Utility;
 import org.unicode.tools.GenerateLinkData;
+import org.unicode.tools.UnicodeSetTest;
 
 public class MakeUnicodeFiles {
     static boolean DEBUG = false;
@@ -656,6 +657,9 @@ public class MakeUnicodeFiles {
                     break;
                 case "Idna2008":
                     Idna2008.generateIdna2008();
+                    break;
+                case "UnicodeSetTest":
+                    UnicodeSetTest.regenerateLatest();
                     break;
                 default:
                     generatePropertyFile(filename);

@@ -1580,6 +1580,11 @@ Property: SPECIAL
 File: idna/Idna2008
 Property: SPECIAL
 
+# Not versioned like the Unicode Standard, but needs updating to confirm that
+# it remains valid as the Unicode Standard is updated.
+File: unicodeset/*/UnicodeSetTest
+Property: SPECIAL
+
 HackName:	noBreak
 HackName:	Arabic_Presentation_Forms-A
 HackName:	Arabic_Presentation_Forms-B
