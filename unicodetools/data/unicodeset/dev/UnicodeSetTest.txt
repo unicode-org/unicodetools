@@ -1,5 +1,5 @@
 # UnicodeSetTest.txt
-# Date: 2026-12-15, 23:33:49 UTC
+# Date: 2026-12-15, 23:49:33 UTC
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -270,7 +270,7 @@ Ill_Formed ;  ;  ;  ;  ;  ; [a$]
 Consistent ;  ;  ; <007D> ;  ; 1 ; [}]
 Ill_Formed ;  ;  ;  ;  ;  ; [{]
 # [{}] covered above.
-Ill_Formed ;  ;  ;  ;  ;  ; [{}}]
+Consistent ;  ;  ; <> <007D> ;  ; 2 ; [{}}]
 Consistent ;  ;  ; <007B> ;  ; 1 ; [{{}]
 Consistent ;  ;  ; <0024 0076 0061 0072> ;  ; 1 ; [{$var}]
 Consistent ;  ;  ; <005B 0061 002D 007A> ;  ; 1 ; [{[a-z}]
@@ -505,7 +505,6 @@ Ill_Formed ;  ;  ;  ;  ;  ; [[a]^[z]]
 Ill_Formed ;  ;  ;  ;  ;  ; [[a]-⊔-[z]]
 Ill_Formed ;  ;  ;  ;  ;  ; $name
 Ill_Formed ;  ;  ;  ;  ;  ; [$name]
-Ill_Formed ;  ;  ;  ;  ;  ; [$]
 # Generated Perl-style equivalents of earlier POSIX-style test cases, and vice
 # versa.
 Minimally_Consistent ; posix ; Age Noncharacter_Code_Point ; <0061> <1F408> ; <1F62C> <10FFFF> ; 248965 ; [ [:Age=6:] - [:Noncharacter_Code_Point:] ]
