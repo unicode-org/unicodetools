@@ -323,11 +323,6 @@ Ill_Formed ;  ;  ;  ;  ;  ; [{Provence-Al\pes-Côte d'Azur}]
 
 Ill_Formed ;  ;  ;  ;  ;  ; \N{ latin small letter a }
 
-# Ill_Formed ;;;  ;        ;        ; [ { Z e i c h e n k e t t e } Zeichenmenge ]
-# Ill_Formed ;;;  ;        ;        ; [ { \x5A e i c h e n k e t t e } \x5Aeichenmenge ]
-# Ill_Formed ;;;  ;        ;        ; [ { Z e i c h e n k e t t e } [] Zeichenmenge ]
-# Ill_Formed ;;;  ;        ;        ; [ { \x5A e i c h e n k e t t e } [] \x5Aeichenmenge ]
-
 Ill_Formed ;  ;  ;  ;  ;  ; [\xD‎F]
 Ill_Formed ;  ;  ;  ;  ;  ; [\00‎7]
 Ill_Formed ;  ;  ;  ;  ;  ; [\0‎07]
@@ -367,11 +362,6 @@ Ill_Formed ;  ;  ;  ;  ;  ; \p{XID_Continue=}
 Ill_Formed ;  ;  ;  ;  ;  ; \p{Uppercase_Letter=}
 
 Ill_Formed ;  ;  ;  ;  ;  ; [: ^general category = punctuation :]
-
-# Ill_Formed ;;;  ;        ;        ; \P{Decomposition_Type≠compat}
-# Ill_Formed ;;;  ;        ;        ; [:^Noncharacter_Code_Point≠No:]
-
-# Ill_Formed ;;;  ;        ;        ; [\N{BEL}]
 
 Ill_Formed ;  ;  ;  ;  ;  ; [\N{CJK UNIFIED IDEOGRAPH -55B5}]
 
