@@ -2,6 +2,9 @@ package org.unicode.unittest;
 
 import com.ibm.icu.text.UnicodeSet;
 import com.ibm.icu.util.VersionInfo;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Set;
@@ -11,6 +14,7 @@ import org.junit.jupiter.api.Test;
 import org.unicode.cldr.draft.FileUtilities;
 import org.unicode.props.UnicodeProperty;
 import org.unicode.text.UCD.VersionedSymbolTable;
+import org.unicode.text.utility.DiffingPrintWriter;
 import org.unicode.text.utility.Settings;
 import org.unicode.text.utility.Utility;
 
@@ -255,6 +259,29 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
                 }
             }
         }
+
+        @Override
+        public String toString() {
+            return scope.toString()
+                    + " ; "
+                    + features.stream()
+                            .map(f -> f.toString().toLowerCase(Locale.ROOT).replace("_", "-"))
+                            .collect(Collectors.joining(" "))
+                    + " ; "
+                    + properties.stream().collect(Collectors.joining(" "))
+                    + " ; "
+                    + elements.stream()
+                            .map(e -> "<" + Utility.hex(e) + ">")
+                            .collect(Collectors.joining(" "))
+                    + " ; "
+                    + nonElements.stream()
+                            .map(e -> "<" + Utility.hex(e) + ">")
+                            .collect(Collectors.joining(" "))
+                    + " ; "
+                    + (size == null ? "" : size.toString())
+                    + " ; "
+                    + expression;
+        }
     }
 
     @Test
@@ -283,6 +310,48 @@ public class UnicodeSetTest extends TestFmwkMinusMinus {
                     }
                     testCase.verify(this, version);
                 }
+            }
+        }
+    }
+
+    @Test
+    void rewriteLatest() {
+        String path =
+                org.unicode.text.utility.Utility.getMostRecentUnicodeDataFile(
+                        "unicodeset/*/UnicodeSetTest", Settings.latestVersion, true, false);
+        int lineNumber = 0;
+        try (final var out = new DiffingPrintWriter(path, "")) {
+            for (final String line : FileUtilities.in("", path)) {
+                if (line.startsWith("# Date:")) {
+                    out.println(
+                            "# Date: "
+                                    + DateTimeFormatter.ofPattern("yyyy-MM-dd, HH:mm:ss' UTC'")
+                                            .withZone(ZoneId.of("UTC"))
+                                            .format(Instant.now()));
+                    continue;
+                }
+                if (line.startsWith("# MINIMUM_IMPLICIT_VERSION:")) {
+                    out.println(
+                            "# MINIMUM_IMPLICIT_VERSION: "
+                                    + MINIMUM_IMPLICIT_VERSION.getVersionString(3, 3));
+                    continue;
+                }
+                if (line.startsWith("# MAXIMUM_IMPLICIT_VERSION:")) {
+                    out.println(
+                            "# MAXIMUM_IMPLICIT_VERSION: "
+                                    + Settings.LAST_VERSION_INFO.getVersionString(3, 3));
+                    continue;
+                }
+                ++lineNumber;
+                final int commentPosition = line.indexOf('#');
+                final String contents =
+                        commentPosition >= 0 ? line.substring(0, commentPosition) : line;
+                if (contents.isEmpty()) {
+                    out.println(line);
+                    continue;
+                }
+                final var testCase = new TestCase(contents, lineNumber + ": " + line);
+                out.println(testCase.toString());
             }
         }
     }
