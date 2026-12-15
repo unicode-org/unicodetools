@@ -23,7 +23,7 @@
 # MAXIMUM_IMPLICIT_VERSION may be silently updated to indicate the expansion of
 # the applicable range of versions.
 # When a new version of The Unicode Standard or a new version of UTS #61 makes
-# the test cases invalid, this  file will be archived and a new one will be
+# the test cases invalid, this file will be archived and a new one will be
 # provided with updated test cases.
 #
 # The scope field has one of the following values:
