@@ -13,10 +13,11 @@ import org.unicode.text.UCD.VersionedSymbolTable;
 import org.unicode.text.utility.Settings;
 import org.unicode.text.utility.Utility;
 import org.unicode.tools.UnicodeSetTest;
+import org.unicode.tools.UnicodeSetTest.Feature;
 
 public class TestUnicodeSetTest extends TestFmwkMinusMinus {
     private static final Pattern POSIX_START = Pattern.compile("(?<!\\\\)\\[:");
-    private static final Pattern PERL_START = Pattern.compile("(?<!\\\\)\\\\p\\{");
+    private static final Pattern PERL_START = Pattern.compile("(?<!\\\\)\\\\[pP]\\{");
 
     private static class UnicodeSetTestSymbolTable extends VersionedSymbolTable {
 
@@ -97,15 +98,30 @@ public class TestUnicodeSetTest extends TestFmwkMinusMinus {
                                 + context);
             }
         } catch (Exception e) {
-            if (e.getMessage().contains("doubly negated property-query")
-                    || e.getMessage()
+            if (e.getMessage().contains("doubly negated property-query")) {
+                // ICU does not support doubly-negated property queries; transform the expression
+                // into a non-negated property query, and validate that.
+                symbolTable.features.add(Feature.DOUBLY_NEGATED);
+                setUnderTest =
+                        new UnicodeSet(
+                                testCase.expression
+                                        .replaceAll("\\\\P\\{([^}]*)≠", "\\\\p{$1=")
+                                        .replaceAll("\\[:\\^([^:]*)≠", "[:$1="),
+                                null,
+                                symbolTable);
+            } else if (testCase.expression.equals("[{ [ a - z}]")
+                    && e.getMessage()
                             .contains(
                                     "Unescaped Pattern_White_Space in UnicodeSet string literals is prohibited until ICU 81")) {
-                System.out.println("--- Restriction: " + e.getMessage() + " for\n    " + context);
-            } else if (testCase.scope != UnicodeSetTest.Scope.Ill_Formed) {
-                errln("*** Parse error " + e.getMessage() + " for " + context);
+                setUnderTest =
+                        new UnicodeSet(
+                                testCase.expression.replaceAll(" ", "\\\\ "), null, symbolTable);
+            } else {
+                if (testCase.scope != UnicodeSetTest.Scope.Ill_Formed) {
+                    errln("*** Parse error " + e.getMessage() + " for " + context);
+                }
+                return;
             }
-            return;
         }
         if (testCase.scope != UnicodeSetTest.Scope.Ill_Formed) {
             if (POSIX_START.matcher(testCase.expression).find()) {
@@ -201,6 +217,27 @@ public class TestUnicodeSetTest extends TestFmwkMinusMinus {
             }
             final var testCase = new UnicodeSetTest.TestCase(contents, lineNumber + ": " + line);
             verify(testCase, Settings.LATEST_VERSION_INFO);
+        }
+    }
+
+    @Test
+    void testAllApplicableVersions() {
+        String path =
+                org.unicode.text.utility.Utility.getMostRecentUnicodeDataFile(
+                        "unicodeset/*/UnicodeSetTest", Settings.latestVersion, true, false);
+        int lineNumber = 0;
+        for (final String line : FileUtilities.in("", path)) {
+            ++lineNumber;
+            final int commentPosition = line.indexOf('#');
+            if (commentPosition == 0 && line.length() >= 2 && line.charAt(1) == '#') {
+                System.out.println(line);
+            }
+            final String contents =
+                    commentPosition >= 0 ? line.substring(0, commentPosition) : line;
+            if (contents.isEmpty()) {
+                continue;
+            }
+            final var testCase = new UnicodeSetTest.TestCase(contents, lineNumber + ": " + line);
             if (!testCase.properties.isEmpty()) {
                 for (final var version : Utility.UNICODE_VERSIONS) {
                     if (version.compareTo(UnicodeSetTest.MINIMUM_IMPLICIT_VERSION) < 0) {

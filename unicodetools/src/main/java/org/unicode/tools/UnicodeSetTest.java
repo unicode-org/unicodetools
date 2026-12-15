@@ -1,15 +1,20 @@
 package org.unicode.tools;
 
 import com.ibm.icu.util.VersionInfo;
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-import org.unicode.cldr.draft.FileUtilities;
 import org.unicode.text.utility.DiffingPrintWriter;
 import org.unicode.text.utility.Settings;
 import org.unicode.text.utility.Utility;
@@ -17,6 +22,36 @@ import org.unicode.text.utility.Utility;
 public class UnicodeSetTest {
     // One test uses kEH_Desc, introduced in 16.0.
     public static VersionInfo MINIMUM_IMPLICIT_VERSION = VersionInfo.UNICODE_16_0;
+
+    // Ideally we would have the parser generate an AST and we would manipulate the AST to generate
+    // variants of some test cases.
+    // Unfortunately the parser lives in ICU, so adding hooks there is cumbersome, so we hack away
+    // with regular expressions.
+    // This regular expression accepts things that are not valid property queries,
+    // but in a well-formed set it should find all the perl-style queries.
+    private static final Pattern PERL_STYLE_QUERY =
+            Pattern.compile(
+                    """
+        (?<!\\\\)\\\\([Pp])\\{
+            ((?:
+              \\\\}
+             |\\\\N\\{[^}]*\\}
+             |\\\\x\\{[^}]*\\}
+             |[^}]
+            )*)
+        \\}
+        """,
+                    Pattern.COMMENTS);
+    // This regex would get confused by a string literal containing [::], but we
+    // don’t do that in our tests.
+    private static final Pattern POSIX_STYLE_QUERY =
+            Pattern.compile(
+                    """
+        (?<!\\\\)\\[:(\\^?)
+            ((?:\\\\:|[^:])*)
+        :\\]
+        """,
+                    Pattern.COMMENTS);
 
     public static enum Scope {
         Syntactically_Complete,
@@ -29,6 +64,7 @@ public class UnicodeSetTest {
         VERSION_QUALIFIER,
         PROPERTY_COMPARISON,
         REGULAR_EXPRESSION_MATCH,
+        DOUBLY_NEGATED,
         LM2,
         LM3,
         LM3_IS,
@@ -46,6 +82,18 @@ public class UnicodeSetTest {
         public final String expression;
 
         public final String context;
+
+        public TestCase(
+                TestCase other, Set<Feature> alternateFeatures, String alternateExpression) {
+            scope = other.scope;
+            features = alternateFeatures;
+            properties = other.properties;
+            elements = other.elements;
+            nonElements = other.nonElements;
+            size = other.size;
+            expression = alternateExpression;
+            context = other.context;
+        }
 
         public TestCase(String lineWithoutComments, String context) {
             final String[] fields =
@@ -123,8 +171,12 @@ public class UnicodeSetTest {
                 org.unicode.text.utility.Utility.getMostRecentUnicodeDataFile(
                         "unicodeset/*/UnicodeSetTest", Settings.latestVersion, true, false);
         int lineNumber = 0;
+        TreeMap<String, TestCase> posixEquivalents = new TreeMap<>();
+        TreeMap<String, TestCase> perlEquivalents = new TreeMap<>();
+        TreeSet<String> expressions = new TreeSet<>();
         try (final var out = new DiffingPrintWriter(path, "")) {
-            for (final String line : FileUtilities.in("", path)) {
+            final var reader = new BufferedReader(new FileReader(new File(path)));
+            for (final var line : (Iterable<String>) reader.lines()::iterator) {
                 if (line.startsWith("# Date:")) {
                     out.println(
                             "# Date: "
@@ -145,6 +197,9 @@ public class UnicodeSetTest {
                                     + Settings.LAST_VERSION_INFO.getVersionString(3, 3));
                     continue;
                 }
+                if (line.startsWith("# Generated")) {
+                    break;
+                }
                 ++lineNumber;
                 final int commentPosition = line.indexOf('#');
                 final String contents =
@@ -154,8 +209,52 @@ public class UnicodeSetTest {
                     continue;
                 }
                 final var testCase = new TestCase(contents, lineNumber + ": " + line);
+                expressions.add(testCase.expression);
+                if (testCase.features.contains(Feature.PERL)) {
+                    posixEquivalents.put(
+                            PERL_STYLE_QUERY
+                                    .matcher(testCase.expression)
+                                    .replaceAll(r -> r.group(1).equals("p") ? "[:$2:]" : "[:^$2:]"),
+                            testCase);
+                }
+                if (testCase.features.contains(Feature.POSIX)) {
+                    perlEquivalents.put(
+                            POSIX_STYLE_QUERY
+                                    .matcher(testCase.expression)
+                                    .replaceAll(
+                                            r -> r.group(1).isEmpty() ? "\\\\p{$2}" : "\\\\P{$2}"),
+                            testCase);
+                }
                 out.println(testCase.toString());
             }
+            reader.close();
+            out.println(
+                    "# Generated Perl-style equivalents of earlier POSIX-style test cases, and vice");
+            out.println("# versa.");
+            for (final var entry : posixEquivalents.entrySet()) {
+                if (expressions.contains(entry.getKey())) {
+                    // Already tested in the generated tests.
+                    continue;
+                }
+                final var posixFeatures = new TreeSet<>(entry.getValue().features);
+                posixFeatures.remove(Feature.PERL);
+                posixFeatures.add(Feature.POSIX);
+                out.println(
+                        new TestCase(entry.getValue(), posixFeatures, entry.getKey()).toString());
+            }
+            for (final var entry : perlEquivalents.entrySet()) {
+                if (expressions.contains(entry.getKey())) {
+                    // Already tested in the generated tests.
+                    continue;
+                }
+                final var perlFeatures = new TreeSet<>(entry.getValue().features);
+                perlFeatures.remove(Feature.POSIX);
+                perlFeatures.add(Feature.PERL);
+                out.println(
+                        new TestCase(entry.getValue(), perlFeatures, entry.getKey()).toString());
+            }
+        } catch (IOException e) {
+            throw new IllegalArgumentException(e);
         }
     }
 }
