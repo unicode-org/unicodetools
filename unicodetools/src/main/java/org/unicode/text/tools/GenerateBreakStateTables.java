@@ -407,18 +407,14 @@ public class GenerateBreakStateTables {
         final var unassigned = iup.getProperty("gc").getSet("Unassigned");
         final var pua = iup.getProperty("gc").getSet("Private Use");
         List<NamedRefinedSet> namedPartition = segmenter.getPartitionDefinition();
-        Map<Integer, UnicodeSet> rbbiPartition = new HashMap<>();
+        Map<Integer, UnicodeSet> symbolPartition = new HashMap<>();
         Map<Integer, List<NamedRefinedSet>> rbbiNames = new HashMap<>();
         final int privateUseClass = rbbi.fRData.fTrie.get(0xF0000);
         for (int cp = 0; cp <= 0x10FFFF; ++cp) {
             int partIndex = rbbi.fRData.fTrie.get(cp);
             if (SHADOW_SYMBOLS.containsKey(cp) && partIndex != privateUseClass) {
                 final String symbolName = SHADOW_SYMBOLS.get(cp);
-                if (rbbiPartition.containsKey(partIndex)) {
-                    rbbiPartition.get(partIndex).add(symbolName);
-                } else {
-                    rbbiPartition.put(partIndex, new UnicodeSet().add(symbolName));
-                }
+                symbolPartition.computeIfAbsent(partIndex, k -> new UnicodeSet()).add(symbolName);
                 namedPartition.add(
                         new NamedRefinedSet()
                                 .intersect(
@@ -428,21 +424,18 @@ public class GenerateBreakStateTables {
                                                 new UnicodeSet("[{" + symbolName + "}]"))));
                 partIndex = privateUseClass;
             }
-            if (!rbbiPartition.containsKey(partIndex)) {
-                rbbiPartition.put(partIndex, new UnicodeSet());
-            }
-            rbbiPartition.get(partIndex).add(cp);
+            symbolPartition.computeIfAbsent(partIndex, k -> new UnicodeSet()).add(cp);
         }
         final var table = rbbi.fRData.fFTable;
-        if (!rbbiPartition.containsKey(1)) {
-            rbbiPartition.put(1, new UnicodeSet());
+        if (!symbolPartition.containsKey(1)) {
+            symbolPartition.put(1, new UnicodeSet());
         }
-        rbbiPartition.get(1).add("eot");
+        symbolPartition.get(1).add("eot");
         namedPartition.add(
                 new NamedRefinedSet()
                         .intersect(new NamedSet("eot", "[{eot}]", new UnicodeSet("[{eot}]"))));
-        loopOverRbbiPartition:
-        for (var entry : rbbiPartition.entrySet()) {
+        loopOversymbolPartition:
+        for (var entry : symbolPartition.entrySet()) {
             // UnicodeSet strings = new UnicodeSet().addAll(entry.getValue().strings());
             UnicodeSet rbbiPart = entry.getValue(); // .cloneAsThawed().removeAll(strings);
             UnicodeSet rbbiPartRemaining = rbbiPart.cloneAsThawed();
@@ -451,7 +444,7 @@ public class GenerateBreakStateTables {
                 if (part.getSet().equals(rbbiPart)) {
                     rbbiNames.put(entry.getKey(), List.of(part));
                     System.out.println("Part " + entry.getKey() + " is " + part.getName());
-                    continue loopOverRbbiPartition;
+                    continue loopOversymbolPartition;
                 } else if (rbbiPart.containsAll(part.getSet())) {
                     refinement.add(part);
                     rbbiPartRemaining.removeAll(part.getSet());
@@ -479,7 +472,7 @@ public class GenerateBreakStateTables {
                         } else {
                             rbbiNames.put(entry.getKey(), refinement);
                         }
-                        continue loopOverRbbiPartition;
+                        continue loopOversymbolPartition;
                     }
                 }
             }
@@ -523,7 +516,7 @@ public class GenerateBreakStateTables {
                                 .findFirst()
                                 .orElse(""));
         }
-        System.out.println(rbbiPartition.size() + " symbols");
+        System.out.println(symbolPartition.size() + " symbols");
         return rbbiNames;
     }
 
@@ -820,6 +813,52 @@ public class GenerateBreakStateTables {
                     if (next != 0 && !ahead.isEmpty()) {
                         file.print(stateNames.get(state) + " ; ");
                         file.println(ahead + " ; " + stateNames.get(next));
+                    }
+                }
+            }
+        }
+        try (var file =
+                new DiffingPrintWriter(
+                        new File(
+                                outDir
+                                        + name
+                                        + "BreakSafePairs"
+                                        + (checkNoOp ? "-new" : "")
+                                        + ".txt"))) {
+            Map<Integer, UnicodeSet> rbbiPartition = new HashMap<>();
+            for (int cp = 0; cp <= 0x10FFFF; ++cp) {
+                int partIndex = rbbi.fRData.fTrie.get(cp);
+                rbbiPartition.computeIfAbsent(partIndex, k -> new UnicodeSet()).add(cp);
+            }
+            for (final var firstSymbol : rbbiNames.entrySet()) {
+                if (!rbbiPartition.containsKey(firstSymbol.getKey())) {
+                    if (firstSymbol.getKey() != 1) {
+                        throw new IllegalArgumentException(
+                                "empty symbol " + firstSymbol.getKey() + " is not the eot symbol");
+                    }
+                    continue;
+                }
+                for (final var secondSymbol : rbbiNames.entrySet()) {
+                    if (!rbbiPartition.containsKey(secondSymbol.getKey())) {
+                        if (secondSymbol.getKey() != 1) {
+                            throw new IllegalArgumentException(
+                                    "empty symbol "
+                                            + secondSymbol.getKey()
+                                            + " is not the eot symbol");
+                        }
+                        continue;
+                    }
+                    rbbi.setText(
+                            "A"
+                                    + Character.toString(
+                                            rbbiPartition.get(firstSymbol.getKey()).charAt(0))
+                                    + Character.toString(
+                                            rbbiPartition.get(secondSymbol.getKey()).charAt(0)));
+                    if (rbbi.handleSafePrevious(rbbi.getText().getEndIndex()) == 1) {
+                        file.println(
+                                symbolName(firstSymbol.getValue())
+                                        + " ; "
+                                        + symbolName(secondSymbol.getValue()));
                     }
                 }
             }
