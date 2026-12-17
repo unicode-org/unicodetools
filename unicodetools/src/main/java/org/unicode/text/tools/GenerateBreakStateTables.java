@@ -825,6 +825,11 @@ public class GenerateBreakStateTables {
                                         + "BreakSafePairs"
                                         + (checkNoOp ? "-new" : "")
                                         + ".txt"))) {
+            file.println(
+                    Utility.getDataHeader(
+                            name + "BreakSafePairs-" + version.getVersionString(3, 3) + ".txt"));
+            printReference(file);
+            file.println("# First symbol ; second symbol");
             Map<Integer, UnicodeSet> rbbiPartition = new HashMap<>();
             for (int cp = 0; cp <= 0x10FFFF; ++cp) {
                 int partIndex = rbbi.fRData.fTrie.get(cp);
