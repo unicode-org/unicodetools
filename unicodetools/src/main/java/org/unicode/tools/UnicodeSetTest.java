@@ -9,7 +9,6 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Set;
@@ -213,7 +212,7 @@ public class UnicodeSetTest {
                 }
                 final var testCase = new TestCase(contents, lineNumber + ": " + line);
                 if (!expressions.add(testCase.expression)) {
-                        throw new IllegalArgumentException("Duplicate test case " + testCase.context);
+                    throw new IllegalArgumentException("Duplicate test case " + testCase.context);
                 }
                 if (testCase.features.contains(Feature.PERL)) {
                     posixEquivalents.put(
@@ -243,12 +242,13 @@ public class UnicodeSetTest {
                 }
                 final var posixFeatures = new TreeSet<>(entry.getValue().features);
                 if (!POSIX_STYLE_QUERY.matcher(entry.getKey()).find()) {
-                        throw new IllegalArgumentException("POSIX-style equivalent does not appear to contain a POSIX-style query: " + entry.getKey());
+                    throw new IllegalArgumentException(
+                            "POSIX-style equivalent does not appear to contain a POSIX-style query: "
+                                    + entry.getKey());
                 }
                 posixFeatures.remove(Feature.PERL);
                 posixFeatures.add(Feature.POSIX);
-                lines.add(
-                        new TestCase(entry.getValue(), posixFeatures, entry.getKey()).toString());
+                lines.add(new TestCase(entry.getValue(), posixFeatures, entry.getKey()).toString());
             }
             for (final var entry : perlEquivalents.entrySet()) {
                 if (expressions.contains(entry.getKey())) {
@@ -256,21 +256,22 @@ public class UnicodeSetTest {
                     continue;
                 }
                 if (!PERL_STYLE_QUERY.matcher(entry.getKey()).find()) {
-                        throw new IllegalArgumentException("Perl-style equivalent does not appear to contain a Perl-style query: " + entry.getKey());
+                    throw new IllegalArgumentException(
+                            "Perl-style equivalent does not appear to contain a Perl-style query: "
+                                    + entry.getKey());
                 }
                 final var perlFeatures = new TreeSet<>(entry.getValue().features);
                 perlFeatures.remove(Feature.POSIX);
                 perlFeatures.add(Feature.PERL);
-                lines.add(
-                        new TestCase(entry.getValue(), perlFeatures, entry.getKey()).toString());
+                lines.add(new TestCase(entry.getValue(), perlFeatures, entry.getKey()).toString());
             }
         } catch (IOException e) {
             throw new IllegalArgumentException(e);
         }
         try (final var out = new DiffingPrintWriter(path, "")) {
-                for (final String line : lines) {
-                        out.println(line);
-                }
+            for (final String line : lines) {
+                out.println(line);
+            }
         }
     }
 }
