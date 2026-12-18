@@ -1,5 +1,5 @@
 # UnicodeSetTest.txt
-# Date: 2026-12-18, 16:29:34 UTC
+# Date: 2026-12-18, 16:32:06 UTC
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -107,7 +107,7 @@ Minimally_Consistent ; perl ; General_Category Other_ID_Continue Other_ID_Start 
 Minimally_Consistent ; perl ; General_Category ;  ;  ;  ; [\p{L}\p{Nl}\p{Mn}\p{Mc}\p{Nd}\p{Pc}-[\u2E2F]]
 # Advanced examples from the introduction.
 Minimally_Consistent ; property-comparison perl ; Simple_Uppercase_Mapping Uppercase_Mapping ;  ;  ;  ; \p{Uppercase_Mapping≠@Simple_Uppercase_Mapping@}
-Minimally_Consistent ; version-qualifier property-comparison perl ; Simple_Case_Folding ; ΐ ΰ ﬅ ;  ; 3 ; \p{U15.1:Simple_Case_Folding≠@U15.0:Simple_Case_Folding@}
+Minimally_Consistent ; version-qualifier property-comparison perl ; Simple_Case_Folding ; <1FD3> <1FE3> ﬅ ;  ; 3 ; \p{U15.1:Simple_Case_Folding≠@U15.0:Simple_Case_Folding@}
 Minimally_Consistent ; regular-expression-match perl ; kDefinition kEH_Desc ; 貓 𓃠 ;  ;  ; [\p{cjkDefinition=/\bcat\b/} \p{kEH_Desc=/\bcat\b/}]
 Minimally_Consistent ; property-comparison perl ; Case_Folding Changes_When_Casefolded ; ǰ ; Ǳ ; 24 ; [\p{Case_Folding≠@code point@}-\p{Changes_When_Casefolded}]
 # Examples from the beginning of Section 2.
@@ -550,7 +550,7 @@ Minimally_Consistent ; posix ; Script_Extensions ; A a <0301> ; <0947> ;  ; [:Sc
 Minimally_Consistent ; version-qualifier lm3 posix ; General_Category ; <10FFFF> ; a ;  ; [:U-1:GC=unassigned:]
 Minimally_Consistent ; version-qualifier property-comparison posix ; Line_Break ; <0600> 𑀅 ;  ; 560 ; [:U15.0:Line_Break≠@U15.1:Line_Break@:]
 Minimally_Consistent ; version-qualifier property-comparison posix ; Lowercase_Mapping Simple_Case_Folding ; μ 一 𒀀 ﬅ ﬆ ; µ Ꭰ ꭰ ; 1113917 ; [:U15.0:scf=@U15.0:lc@:]
-Minimally_Consistent ; version-qualifier property-comparison posix ; Simple_Case_Folding ; ΐ ΰ ﬅ ;  ; 3 ; [:U15.1:Simple_Case_Folding≠@U15.0:Simple_Case_Folding@:]
+Minimally_Consistent ; version-qualifier property-comparison posix ; Simple_Case_Folding ; <1FD3> <1FE3> ﬅ ;  ; 3 ; [:U15.1:Simple_Case_Folding≠@U15.0:Simple_Case_Folding@:]
 Minimally_Consistent ; version-qualifier property-comparison posix ; Lowercase_Mapping Simple_Case_Folding ; μ 一 𒀀 ﬆ ; µ Ꭰ ꭰ ﬅ ; 1113914 ; [:U15.1:scf=@U15.1:lc@:]
 Minimally_Consistent ; version-qualifier property-comparison posix ; kPrimaryNumeric ; 兆 ;  ;  ; [:U16.0:kPrimaryNumeric≠@U17.0:kPrimaryNumeric@:]
 Minimally_Consistent ; version-qualifier posix ; General_Category ; a 🐈 ; 😬 <10FFFF> ; 248965 ; [:U6:gc≠Unassigned:]

@@ -17,8 +17,7 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-
-import org.unicode.props.IndexUnicodeProperties;
+import org.unicode.text.UCD.Normalizer;
 import org.unicode.text.UCD.VersionedSymbolTable;
 import org.unicode.text.utility.DiffingPrintWriter;
 import org.unicode.text.utility.Settings;
@@ -123,12 +122,24 @@ public class UnicodeSetTest {
                             ? Set.of()
                             : Arrays.stream(fields[2].split(" "))
                                     .collect(Collectors.toCollection(TreeSet::new));
-            elements = ELEMENT.matcher(fields[3]).results()
-                                    .map(r -> r.group().startsWith("<") ? Utility.fromHex(r.group(1)) : r.group())
-                                    .collect(Collectors.toCollection(TreeSet::new));
-            nonElements =ELEMENT.matcher(fields[4]).results()
-                                    .map(r -> r.group().startsWith("<") ? Utility.fromHex(r.group(1)) : r.group())
-                                    .collect(Collectors.toCollection(TreeSet::new));
+            elements =
+                    ELEMENT.matcher(fields[3])
+                            .results()
+                            .map(
+                                    r ->
+                                            r.group().startsWith("<")
+                                                    ? Utility.fromHex(r.group(1))
+                                                    : r.group())
+                            .collect(Collectors.toCollection(TreeSet::new));
+            nonElements =
+                    ELEMENT.matcher(fields[4])
+                            .results()
+                            .map(
+                                    r ->
+                                            r.group().startsWith("<")
+                                                    ? Utility.fromHex(r.group(1))
+                                                    : r.group())
+                            .collect(Collectors.toCollection(TreeSet::new));
             size = fields[5].isBlank() ? null : Integer.parseInt(fields[5]);
             expression = fields[6];
 
@@ -159,16 +170,21 @@ public class UnicodeSetTest {
         }
 
         private static final UnicodeSet HEX_REQUIRED =
-            new UnicodeSet("""
+                new UnicodeSet(
+                        """
                 [
                     #;\\ <>
                     [:C:][:Z:]
                     [:bc=R:][:bc=AL:]
                     [:gcb=Prepend:][:gcb=Extend:][:gcb=SpacingMark:]
-                ]""", null, VersionedSymbolTable.frozenAt(MINIMUM_IMPLICIT_VERSION));
+                ]""",
+                        null,
+                        VersionedSymbolTable.frozenAt(MINIMUM_IMPLICIT_VERSION));
 
         private static String printableElement(final String element) {
-            if (!element.isEmpty() && element.codePoints().noneMatch(cp -> HEX_REQUIRED.contains(cp))) {
+            if (!element.isEmpty()
+                    && element.codePoints().noneMatch(cp -> HEX_REQUIRED.contains(cp))
+                    && Normalizer.getNfcInstance().isNormalized(element)) {
                 return element;
             }
             return "<" + Utility.hex(element) + ">";
