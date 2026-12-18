@@ -1,5 +1,5 @@
 # UnicodeSetTest.txt
-# Date: 2026-12-18, 16:13:00 UTC
+# Date: 2026-12-18, 16:29:34 UTC
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -207,7 +207,7 @@ Minimally_Consistent ; perl ; Uppercase ; A ; a ;  ; \p{Uppercase=True}
 Minimally_Consistent ; perl ; Uppercase ; A ; a ;  ; \p{Uppercase}
 Minimally_Consistent ; lm3 perl ; Uppercase ; a ; A ;  ; \p{Uppercase=NO}
 Minimally_Consistent ; perl ; Uppercase ; a ; A ;  ; \P{Uppercase}
-Minimally_Consistent ; perl ; Script_Extensions ; A a ́ ; े ;  ; \p{Script_Extensions=Latin}
+Minimally_Consistent ; perl ; Script_Extensions ; A a <0301> ; <0947> ;  ; \p{Script_Extensions=Latin}
 Minimally_Consistent ; perl ; Numeric_Value ; ⅙ ; 1 ;  ; \p{nv=2/12}
 Minimally_Consistent ; perl ; Numeric_Value ; ⅙ ; 1 ;  ; \p{Numeric_Value=1/6}
 Minimally_Consistent ; perl ; Name_Alias ; <0007> ;  ; 1 ; [\p{Name_Alias=BEL}]
@@ -216,7 +216,7 @@ Minimally_Consistent ; perl ; Name_Alias ; ︘ ;  ; 1 ; [\p{Name_Alias=PRESENTAT
 Minimally_Consistent ; perl ; Name Name_Alias ; ︘ ;  ; 1 ; [\p{Name=PRESENTATION FORM FOR VERTICAL RIGHT WHITE LENTICULAR BRACKET}]
 # Examples from Section 2.5.3.6.
 Minimally_Consistent ; regular-expression-match perl ; Name ; A ᵻ ; a ;  ; \p{Name=/CAPITAL LETTER/}
-Minimally_Consistent ; regular-expression-match perl ; Block ; Ѐ ᲀ ⷠ Ꙁ 𞀰 ; a ᴫ ;  ; \p{Block=/^Cyrillic/}
+Minimally_Consistent ; regular-expression-match perl ; Block ; Ѐ ᲀ <2DE0> Ꙁ 𞀰 ; a ᴫ ;  ; \p{Block=/^Cyrillic/}
 Minimally_Consistent ; regular-expression-match perl ; Script_Extensions ; । 𑴀 𑵬 ; अ ;  ; \p{scx=/Gondi/}
 Minimally_Consistent ; regular-expression-match perl ; General_Category ; ! ( ) - _ <2029> <E000> ; A a ;  ; \p{gc=/^P/}
 Minimally_Consistent ; regular-expression-match perl ; Name ;  ;  ; 0 ; \p{Name=/NO BREAK SPACE/}
@@ -466,7 +466,7 @@ Minimally_Consistent ;  ; Name ; ᅿ ;  ; 1 ; [\N{HANGUL JUNGSEONG O-EO}]
 Minimally_Consistent ;  ; Name ; 𑲈 ;  ; 1 ; [\N{MARCHEN LETTER -A}]
 Minimally_Consistent ; lm2 ; Name ; 𑲈 ;  ; 1 ; [\N{MARCHEN_LETTER_-A}]
 Minimally_Consistent ;  ; Name ; 𑲏 ;  ; 1 ; [\N{MARCHEN LETTER A}]
-Minimally_Consistent ;  ; Name ; ༹ ;  ; 1 ; [\N{TIBETAN MARK TSA -PHRU}]
+Minimally_Consistent ;  ; Name ; <0F39> ;  ; 1 ; [\N{TIBETAN MARK TSA -PHRU}]
 Minimally_Consistent ;  ; Name ; ༊ ;  ; 1 ; [\N{TIBETAN MARK BKA- SHOG YIG MGO}]
 Minimally_Consistent ; lm2 ; Name Name_Alias ; <000A> ;  ; 1 ; [\N{newline}]
 Minimally_Consistent ;  ; Name Name_Alias ; <000A> ;  ; 1 ; [\N{NEW LINE}]
@@ -526,7 +526,7 @@ Minimally_Consistent ; posix ; Age ; <50005> ; <FFFF> ;  ; [:Age=Unassigned:]
 Minimally_Consistent ; lm3 posix ; Age ; A ; 𒀀 ; 33979 ; [:Age=v11:]
 Minimally_Consistent ; property-comparison posix ; Bidi_Paired_Bracket ; a ; ( ;  ; [:Bidi_Paired_Bracket=@none@:]
 Minimally_Consistent ; posix ; Bidi_Paired_Bracket_Type ; a ; ( ;  ; [:Bidi_Paired_Bracket_Type=None:]
-Minimally_Consistent ; regular-expression-match posix ; Block ; Ѐ ᲀ ⷠ Ꙁ 𞀰 ; a ᴫ ;  ; [:Block=/^Cyrillic/:]
+Minimally_Consistent ; regular-expression-match posix ; Block ; Ѐ ᲀ <2DE0> Ꙁ 𞀰 ; a ᴫ ;  ; [:Block=/^Cyrillic/:]
 Minimally_Consistent ; lm3 posix ; Block ; α Ϣ ;  ; 144 ; [:Block=Greek and Coptic:]
 Minimally_Consistent ; posix ; Block ; α Ϣ ;  ; 144 ; [:Block=Greek:]
 Minimally_Consistent ; posix ; General_Category ; <10FFFF> ; a ;  ; [:Cn:]
@@ -546,7 +546,7 @@ Minimally_Consistent ; posix ; General_Category ; . ; A a ;  ; [:Punctuation:]
 Minimally_Consistent ; regular-expression-match posix ; Script ;  ;  ; 0 ; [:Script=/ Gondi/:]
 Minimally_Consistent ; regular-expression-match posix ; Script ; 𑴀 𑵬 ; अ । ;  ; [:Script=/_Gondi/:]
 Minimally_Consistent ; property-comparison posix ; Script Script_Extensions ; a ; । ;  ; [:Script_Extensions=@Script@:]
-Minimally_Consistent ; posix ; Script_Extensions ; A a ́ ; े ;  ; [:Script_Extensions=Latin:]
+Minimally_Consistent ; posix ; Script_Extensions ; A a <0301> ; <0947> ;  ; [:Script_Extensions=Latin:]
 Minimally_Consistent ; version-qualifier lm3 posix ; General_Category ; <10FFFF> ; a ;  ; [:U-1:GC=unassigned:]
 Minimally_Consistent ; version-qualifier property-comparison posix ; Line_Break ; <0600> 𑀅 ;  ; 560 ; [:U15.0:Line_Break≠@U15.1:Line_Break@:]
 Minimally_Consistent ; version-qualifier property-comparison posix ; Lowercase_Mapping Simple_Case_Folding ; μ 一 𒀀 ﬅ ﬆ ; µ Ꭰ ꭰ ; 1113917 ; [:U15.0:scf=@U15.0:lc@:]

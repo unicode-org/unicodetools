@@ -159,7 +159,13 @@ public class UnicodeSetTest {
         }
 
         private static final UnicodeSet HEX_REQUIRED =
-            new UnicodeSet("[#;\\ <>[:C:][:Z:][:bc=R:][:bc=AL:]]", null, VersionedSymbolTable.frozenAt(MINIMUM_IMPLICIT_VERSION));
+            new UnicodeSet("""
+                [
+                    #;\\ <>
+                    [:C:][:Z:]
+                    [:bc=R:][:bc=AL:]
+                    [:gcb=Prepend:][:gcb=Extend:][:gcb=SpacingMark:]
+                ]""", null, VersionedSymbolTable.frozenAt(MINIMUM_IMPLICIT_VERSION));
 
         private static String printableElement(final String element) {
             if (!element.isEmpty() && element.codePoints().noneMatch(cp -> HEX_REQUIRED.contains(cp))) {
