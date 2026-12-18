@@ -76,11 +76,14 @@
 # properties.
 #
 # The elements field is a space-separated list of code point sequences, with
-# sequence represented as < LESS-THAN SIGN, followed by space-separated code 
-# points in hexadecimal, followed by > GREATER-THAN SIGN.  For example:
+# each sequence either given literally, or represented as < LESS-THAN SIGN,
+# followed by space-separated code  points in hexadecimal, followed by
+# > GREATER-THAN SIGN.  For example:
 # * <> for the empty string;
-# * <0040> for the lone code point U+0040 @ COMMERCIAL AT;
-# * <0055 006E> for the string "Un".
+# * @ or <0040> for the lone code point U+0040 @ COMMERCIAL AT;
+# * Un or <0055 006E> for the string "Un".
+# * 0040 or <0030 0030 0034 0030> for the string "0040".
+# * <003B 0020 003C 003E> for the string "; <>".
 # In order for the test case to pass, all of these code points and code point
 # sequences must be elements of the set under test.
 #
