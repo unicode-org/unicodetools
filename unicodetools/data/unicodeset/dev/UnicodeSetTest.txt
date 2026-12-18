@@ -1,5 +1,5 @@
 # UnicodeSetTest.txt
-# Date: 2026-12-18, 16:32:06 UTC
+# Date: 2026-12-18, 16:41:52 UTC
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -239,7 +239,59 @@ Consistent ;  ;  ; a b ; C c d ; 24 ; [ [a-z] - [[c] [d]] ]
 Consistent ;  ;  ; a b ; C c d ; 24 ; [a-b e-z]
 Consistent ;  ;  ; b ; C a ; 25 ; [[a-z][]-[a]]
 Consistent ;  ;  ; a b ; C ; 26 ; [[a-z][[]-[a]]]
-
+# Examples from Section 4.
+# [] already covered above.
+Syntactically_Complete ;  ;  ;  ;  ; 1114112 ; [^]
+Minimally_Consistent ; perl ; General_Category ; 1 ; d ;  ; \p{Nd}
+Consistent ;  ;  ; d ;  ; 1 ; [\d]
+Minimally_Consistent ; lm3-is perl ; Script ; α ; Ϣ ;  ; \p{IsGreek}
+Consistent ; ; ; Q U ; ; 2 ; [QU]
+Consistent ; ; ; Q U ; ; 2 ; [{Q} {U}]
+# Examples from Section 5.
+Minimally_Consistent ; perl ; Decomposition_Type Decomposition_Mapping ; ; ; 0 ; [ \p{Decomposition_Type=Canonical} & \p{Decomposition_Mapping=} ]
+Minimally_Consistent ; perl regular-expression-match ; Decomposition_Type Decomposition_Mapping ; ; ; 0 ; [ \p{Decomposition_Type=Canonical} & \p{Decomposition_Mapping=/.../} ]
+# Examples from Section 6.
+Ill_Formed ; ; ; ; ; ; [ $x $y $z ]
+# [a-z] already covered above.
+Consistent ; ; ; a z - ; ; 3 ; [az-]
+Ill_Formed ; ; ; ; ; ; QU
+Minimally_Consistent ; perl ; Line_Break ; " ; Q U ; ; \p{lb=QU}
+Minimally_Consistent ; ; ; Q ; ; 1 ; [\x51]
+Minimally_Consistent ; ; Name ; Q ; ; 1 ; [\N{LATIN CAPITAL LETTER Q}]
+Consistent ; ; ; Q ; ; 1 ; [{Q}]
+Ill_Formed ; ; ; ; ; ; [$a-$b]
+# Examples from Section 7.1.
+# \d already covered above.
+# \p{Nd} already covered above.
+Consistent ; ; ; 0 1 2 3 4 5 6 7 8 9 ; ; 10 ; [0-9]
+# Examples from Section 7.2.
+Consistent ; ; ; <0000> 0 R z <0628> ; ; 77 ; [ب\0 0-z]
+Consistent ; ; ; <0000> 0 R z <0628> ; ; 77 ; [ب‎\0 0-z]
+Consistent ; ; ; <0628 0000> ; ; 1 ; [{ب\0}]
+# Examples from Section 7.3.
+Minimally_Consistent ; posix ; General_Category ; a ; A ; ; [:Lowercase_Letter:]
+Minimally_Consistent ; perl ; General_Category ; a ; A ; ; \p{Lowercase_Letter}
+Minimally_Consistent ; perl ; General_Category ; A ; <10FFFF> ; ; \P{Unassigned}
+Minimally_Consistent ; perl ; General_Category ; A ; <10FFFF> ; ; \p{General_Category≠Unassigned}
+Minimally_Consistent ; perl ; Deprecated ; A ; <206E> ; ; \P{Deprecated}
+Minimally_Consistent ; perl ; Deprecated ; A ; <206E> ; ; \p{Deprecated=No}
+Minimally_Consistent ; perl ; General_Category ; A <FEFF> ; <FFFE> <FFFF> ; ; [ [\u0000-\uFFFF] & \p{General_Category≠Unassigned} ]
+Minimally_Consistent ; perl ; General_Category ; A <FEFF> ; <FFFE> <FFFF> ; ; [ [\u0000-\uFFFF] - \p{Unassigned} ]
+Consistent ; ; ; <0000> ; ; 1 ; [\0]
+Minimally_Consistent ; ; ; <0000> ; ; 1 ; [\u0000]
+Minimally_Consistent ; ; ; <10FFFF> ; ; 1 ; [\U0010FFFF]
+Minimally_Consistent ; ; ; <10FFFF> ; ; 1 ; [\x{10FFFF}]
+# \p{Uppercase≠@Changes_When_Lowercased@} already covered above.
+Minimally_Consistent ; perl ; Changes_When_Lowercased Uppercase ; 𝔄 ; A a 𝔞 ; 580 ; [ [\p{Uppercase}\p{Changes_When_Lowercased}] - [\p{Uppercase}&\p{Changes_When_Lowercased}] ]
+# \p{Bidi_Paired_Bracket=@none@} already covered above.
+# \p{Bidi_Paired_Bracket_Type=None} already covered above.
+# \p{scf≠@cf@} already covered above.
+# Examples from Section 8.
+Minimally_Consistent ; perl ; East_Asian_Width ; 一 ; a ; ; [\p{ea=F}\p{ea=W}\p{ea=H}]
+# [\p{lb=OP}-[\p{ea=F}\p{ea=W}\p{ea=H}]] already covered above.
+Minimally_Consistent ; perl ; Line_Break ; H P S Y ; <0020> ; ; [^\p{lb=SP} \p{lb=HY} \p{lb=HH}]
+Consistent ; ;; <0020> ; H P S Y ; 1114108 ; [^SP HY HH]
+Consistent ; ;; <0020> ; H P S Y ; 1114108 ; [^HPSY]
 
 ## Examples from https://www.unicode.org/reports/tr35/tr35-78/tr35.html#syntax-special-case-examples.
 Consistent ;  ;  ;  ; a ; 1114111 ; [^a]
@@ -420,14 +472,14 @@ Minimally_Consistent ;  ;  ; <0007> ;  ; 1 ; [\x{7}]
 Minimally_Consistent ;  ;  ; <0007> ;  ; 1 ; [\x{000007}]
 Minimally_Consistent ;  ;  ; <10FFFF> ;  ; 1 ; [\x{10FFFF}]
 Minimally_Consistent ;  ;  ; <DBFF> <DFFF> ; <10FFFF> ; 2 ; [\uDBFF \uDFFF]
-# [\uDBFF‎\uDFFF] already covered above.
+Consistent ; ; ; <10FFF> F ; ; 2 ; [\U00010FFFF]
+Ill_Formed ; ; ; ; ; ; [\U010FFFF]
 Ill_Formed ;  ;  ;  ;  ;  ; [\uDBFF\uDFFF]
 # Some set arithmetic on top of escaped elements in the minimally-consistent set.
 Minimally_Consistent ;  ;  ; <0000> ;  ; 256 ; [[\x00-\x7f][\x80-\xff]]
 Minimally_Consistent ;  ;  ;  ;  ; 0 ; [[\x00-\x7f]&[\x80-\xff]]
 Minimally_Consistent ;  ;  ; 9 ; @ ; 64 ; [[\x{0}-\x{7f}]-[\x{40}-\x{10FFFF}]]
 # Expressions that use only set-operators.
-Syntactically_Complete ;  ;  ;  ;  ; 1114112 ; [^]
 Syntactically_Complete ;  ;  ;  ;  ; 1114112 ; [[^] & [	^	]]
 Syntactically_Complete ;  ;  ;  ;  ; 0 ; [[^]&[]]
 Syntactically_Complete ;  ;  ;  ;  ; 1114112 ; [[^]-[]]
@@ -445,9 +497,6 @@ Consistent ;  ;  ; A ; C a ; 25 ; [[A-Z]-[C]]
 Consistent ;  ;  ; f u œ ;  ; 3 ; [œuf]
 Consistent ;  ;  ; œuf ;  ; 1 ; [{œuf}]
 Consistent ;  ;  ; 🥚 ;  ; 1 ; [🥚]
-# An expression that can realistically be tailored to mean something else
-# (\p{lb≠HL} in UAX #14).
-Consistent ;  ;  ;  ;  ; 1114110 ; [^HL]
 # named-element tests
 Minimally_Consistent ;  ; Name Name_Alias ; <0007> ;  ; 1 ; [\N{BEL}]
 Minimally_Consistent ;  ; Name Name_Alias ; <0007> ;  ; 1 ; [\N{7:BEL}]
@@ -484,7 +533,6 @@ Minimally_Consistent ; perl ; General_Category ; A a ; . ;  ; \p{L}
 Minimally_Consistent ; perl ; General_Category ; . ; A a ;  ; \p{Punctuation}
 Minimally_Consistent ; lm3 perl ; General_Category ; $ ;  ; 1 ; [\p{currencysymbol}&[\u0000-\u007F]]
 Minimally_Consistent ; perl ; Script ; α ; Ϣ ;  ; \p{Greek}
-Minimally_Consistent ; lm3-is perl ; Script ; α ; Ϣ ;  ; \p{IsGreek}
 Minimally_Consistent ; perl ; Block ; α Ϣ ;  ; 144 ; \p{Block=Greek}
 Minimally_Consistent ; lm3 perl ; Block ; α Ϣ ;  ; 144 ; \p{Block=Greek and Coptic}
 Minimally_Consistent ; perl ; Numeric_Value ; 1 ; / 2 ;  ; \p{nv=1}
@@ -538,6 +586,7 @@ Minimally_Consistent ; lm3-is posix ; Script ; α ; Ϣ ;  ; [:IsGreek:]
 Minimally_Consistent ; regular-expression-match posix ; Name ; A ᵻ ; a ;  ; [:Name=/CAPITAL LETTER/:]
 Minimally_Consistent ; regular-expression-match posix ; Name ;  ;  ; 0 ; [:Name=/NO BREAK SPACE/:]
 Minimally_Consistent ; regular-expression-match posix ; Name ; <00A0> <202F> <FEFF> ;  ; 3 ; [:Name=/NO-BREAK SPACE/:]
+Minimally_Consistent ; posix ; General_Category ; 1 ; d ;  ; [:Nd:]
 Minimally_Consistent ; posix ; Numeric_Value ; ⅙ ; 1 ;  ; [:Numeric_Value=+1/6:]
 Minimally_Consistent ; posix ; Numeric_Value ; ⅙ ; 1 ;  ; [:Numeric_Value=1/6:]
 Minimally_Consistent ; property-comparison posix ; Numeric_Value kPrimaryNumeric ; a 一 ; 1 兆 秭 ;  ; [:Numeric_Value=@kPrimaryNumeric@:]
