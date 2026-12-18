@@ -1,5 +1,6 @@
 package org.unicode.tools;
 
+import com.ibm.icu.text.UnicodeSet;
 import com.ibm.icu.util.VersionInfo;
 import java.io.BufferedReader;
 import java.io.File;
@@ -16,6 +17,9 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+
+import org.unicode.props.IndexUnicodeProperties;
+import org.unicode.text.UCD.VersionedSymbolTable;
 import org.unicode.text.utility.DiffingPrintWriter;
 import org.unicode.text.utility.Settings;
 import org.unicode.text.utility.Utility;
@@ -84,6 +88,8 @@ public class UnicodeSetTest {
 
         public final String context;
 
+        private static final Pattern ELEMENT = Pattern.compile("<([^>]*)>|[^ ;<>]+");
+
         public TestCase(
                 TestCase other, Set<Feature> alternateFeatures, String alternateExpression) {
             scope = other.scope;
@@ -117,25 +123,11 @@ public class UnicodeSetTest {
                             ? Set.of()
                             : Arrays.stream(fields[2].split(" "))
                                     .collect(Collectors.toCollection(TreeSet::new));
-            elements =
-                    fields[3].isEmpty()
-                            ? Set.of()
-                            : Arrays.stream(
-                                            fields[3]
-                                                    .replaceFirst("^ *<", "")
-                                                    .replaceFirst("> *$", "")
-                                                    .split("> <"))
-                                    .map(Utility::fromHex)
+            elements = ELEMENT.matcher(fields[3]).results()
+                                    .map(r -> r.group().startsWith("<") ? Utility.fromHex(r.group(1)) : r.group())
                                     .collect(Collectors.toCollection(TreeSet::new));
-            nonElements =
-                    fields[4].isEmpty()
-                            ? Set.of()
-                            : Arrays.stream(
-                                            fields[4]
-                                                    .replaceFirst("^ *<", "")
-                                                    .replaceFirst("> *$", "")
-                                                    .split("> <"))
-                                    .map(Utility::fromHex)
+            nonElements =ELEMENT.matcher(fields[4]).results()
+                                    .map(r -> r.group().startsWith("<") ? Utility.fromHex(r.group(1)) : r.group())
                                     .collect(Collectors.toCollection(TreeSet::new));
             size = fields[5].isBlank() ? null : Integer.parseInt(fields[5]);
             expression = fields[6];
@@ -154,16 +146,26 @@ public class UnicodeSetTest {
                     + properties.stream().collect(Collectors.joining(" "))
                     + " ; "
                     + elements.stream()
-                            .map(e -> "<" + Utility.hex(e) + ">")
+                            .map(TestCase::printableElement)
                             .collect(Collectors.joining(" "))
                     + " ; "
                     + nonElements.stream()
-                            .map(e -> "<" + Utility.hex(e) + ">")
+                            .map(TestCase::printableElement)
                             .collect(Collectors.joining(" "))
                     + " ; "
                     + (size == null ? "" : size.toString())
                     + " ; "
                     + expression;
+        }
+
+        private static final UnicodeSet HEX_REQUIRED =
+            new UnicodeSet("[#;\\ <>[:C:][:Z:][:bc=R:][:bc=AL:]]", null, VersionedSymbolTable.frozenAt(MINIMUM_IMPLICIT_VERSION));
+
+        private static String printableElement(final String element) {
+            if (!element.isEmpty() && element.codePoints().noneMatch(cp -> HEX_REQUIRED.contains(cp))) {
+                return element;
+            }
+            return "<" + Utility.hex(element) + ">";
         }
     }
 
