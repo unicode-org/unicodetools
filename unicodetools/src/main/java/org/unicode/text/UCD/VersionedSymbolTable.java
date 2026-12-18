@@ -318,8 +318,9 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                 }
                 return result;
             } else if (queriedProperty.isType(UnicodeProperty.NUMERIC_MASK)) { // Case 5.
-                if (!UnicodeProperty.equalNames(propertyValue, "NaN")
-                        && !RATIONAL_PATTERN.matcher(propertyValue).matches()
+                if (UnicodeProperty.equalNames(propertyValue, "NaN")) {
+                    notifyAliasMatch(propertyValue, "NaN");
+                } else if (!RATIONAL_PATTERN.matcher(propertyValue).matches()
                         && !FLOAT_PATTERN.matcher(propertyValue).matches()) {
                     throw new IllegalArgumentException(
                             "Invalid value '"
@@ -329,7 +330,8 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                 }
             } else if (queriedProperty.isType(
                     UnicodeProperty.BINARY_OR_ENUMERATED_OR_CATALOG_MASK)) { // Case 3.
-                if (!queriedProperty.isValidValue(propertyValue)) {
+                final var matchingAlias = queriedProperty.getMatchingAlias(propertyValue);
+                if (matchingAlias == null) {
                     throw new IllegalArgumentException(
                             "The value '"
                                     + propertyValue
@@ -340,6 +342,7 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                                     + " or in "
                                     + queriedProperty.getValueAliases());
                 }
+                notifyAliasMatch(propertyValue, matchingAlias);
             } else { // Case 4.
                 if (!PROPERTY_VALUE_PATTERN.matcher(propertyValue).matches()) {
                     throw new IllegalArgumentException("Invalid property-value " + propertyValue);

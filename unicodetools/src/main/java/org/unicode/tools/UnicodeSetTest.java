@@ -8,6 +8,8 @@ import java.io.IOException;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Set;
@@ -48,7 +50,7 @@ public class UnicodeSetTest {
             Pattern.compile(
                     """
         (?<!\\\\)\\[:(\\^?)
-            ((?:\\\\:|[^:])*)
+            ((?:\\\\:|:[^\\]]|[^:])*)
         :\\]
         """,
                     Pattern.COMMENTS);
@@ -174,11 +176,12 @@ public class UnicodeSetTest {
         TreeMap<String, TestCase> posixEquivalents = new TreeMap<>();
         TreeMap<String, TestCase> perlEquivalents = new TreeMap<>();
         TreeSet<String> expressions = new TreeSet<>();
-        try (final var out = new DiffingPrintWriter(path, "")) {
+        final var lines = new ArrayList<String>();
+        try {
             final var reader = new BufferedReader(new FileReader(new File(path)));
             for (final var line : (Iterable<String>) reader.lines()::iterator) {
                 if (line.startsWith("# Date:")) {
-                    out.println(
+                    lines.add(
                             "# Date: "
                                     + DateTimeFormatter.ofPattern("yyyy-MM-dd, HH:mm:ss' UTC'")
                                             .withZone(ZoneId.of("UTC"))
@@ -186,18 +189,18 @@ public class UnicodeSetTest {
                     continue;
                 }
                 if (line.startsWith("# MINIMUM_IMPLICIT_VERSION:")) {
-                    out.println(
+                    lines.add(
                             "# MINIMUM_IMPLICIT_VERSION: "
                                     + MINIMUM_IMPLICIT_VERSION.getVersionString(3, 3));
                     continue;
                 }
                 if (line.startsWith("# MAXIMUM_IMPLICIT_VERSION:")) {
-                    out.println(
+                    lines.add(
                             "# MAXIMUM_IMPLICIT_VERSION: "
                                     + Settings.LAST_VERSION_INFO.getVersionString(3, 3));
                     continue;
                 }
-                if (line.startsWith("# Generated")) {
+                if (line.startsWith("## Generated")) {
                     break;
                 }
                 ++lineNumber;
@@ -205,11 +208,13 @@ public class UnicodeSetTest {
                 final String contents =
                         commentPosition >= 0 ? line.substring(0, commentPosition) : line;
                 if (contents.isEmpty()) {
-                    out.println(line);
+                    lines.add(line);
                     continue;
                 }
                 final var testCase = new TestCase(contents, lineNumber + ": " + line);
-                expressions.add(testCase.expression);
+                if (!expressions.add(testCase.expression)) {
+                        throw new IllegalArgumentException("Duplicate test case " + testCase.context);
+                }
                 if (testCase.features.contains(Feature.PERL)) {
                     posixEquivalents.put(
                             PERL_STYLE_QUERY
@@ -225,21 +230,24 @@ public class UnicodeSetTest {
                                             r -> r.group(1).isEmpty() ? "\\\\p{$2}" : "\\\\P{$2}"),
                             testCase);
                 }
-                out.println(testCase.toString());
+                lines.add(testCase.toString());
             }
             reader.close();
-            out.println(
-                    "# Generated Perl-style equivalents of earlier POSIX-style test cases, and vice");
-            out.println("# versa.");
+            lines.add(
+                    "## Generated Perl-style equivalents of earlier POSIX-style test cases, and vice");
+            lines.add("## versa.");
             for (final var entry : posixEquivalents.entrySet()) {
                 if (expressions.contains(entry.getKey())) {
                     // Already tested in the generated tests.
                     continue;
                 }
                 final var posixFeatures = new TreeSet<>(entry.getValue().features);
+                if (!POSIX_STYLE_QUERY.matcher(entry.getKey()).find()) {
+                        throw new IllegalArgumentException("POSIX-style equivalent does not appear to contain a POSIX-style query: " + entry.getKey());
+                }
                 posixFeatures.remove(Feature.PERL);
                 posixFeatures.add(Feature.POSIX);
-                out.println(
+                lines.add(
                         new TestCase(entry.getValue(), posixFeatures, entry.getKey()).toString());
             }
             for (final var entry : perlEquivalents.entrySet()) {
@@ -247,14 +255,22 @@ public class UnicodeSetTest {
                     // Already tested in the generated tests.
                     continue;
                 }
+                if (!PERL_STYLE_QUERY.matcher(entry.getKey()).find()) {
+                        throw new IllegalArgumentException("Perl-style equivalent does not appear to contain a Perl-style query: " + entry.getKey());
+                }
                 final var perlFeatures = new TreeSet<>(entry.getValue().features);
                 perlFeatures.remove(Feature.POSIX);
                 perlFeatures.add(Feature.PERL);
-                out.println(
+                lines.add(
                         new TestCase(entry.getValue(), perlFeatures, entry.getKey()).toString());
             }
         } catch (IOException e) {
             throw new IllegalArgumentException(e);
+        }
+        try (final var out = new DiffingPrintWriter(path, "")) {
+                for (final String line : lines) {
+                        out.println(line);
+                }
         }
     }
 }

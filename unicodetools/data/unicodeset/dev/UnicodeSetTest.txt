@@ -1,5 +1,5 @@
 # UnicodeSetTest.txt
-# Date: 2026-12-15, 23:49:33 UTC
+# Date: 2026-12-18, 13:57:15 UTC
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -150,13 +150,13 @@ Minimally_Consistent ; perl ; General_Category ; <0061> ; <10FFFF> ;  ; \p{Gener
 Minimally_Consistent ; posix ; General_Category ; <0061> ; <10FFFF> ;  ; [:General_Category≠Cn:]
 Minimally_Consistent ; perl ; General_Category ; <10FFFF> ; <0061> ;  ; \p{Cn}
 Minimally_Consistent ; posix ; General_Category ; <10FFFF> ; <0061> ;  ; [:General_Category=Cn:]
-Minimally_Consistent ; doubly-negated perl ; Decomposition_Type ; <03D6> ; <03C0> ;  ; \P{Decomposition_Type≠compat}
-Minimally_Consistent ; perl ; Decomposition_Type ; <03D6> ; <03C0> ;  ; \p{Decomposition_Type=compat}
+Minimally_Consistent ; doubly-negated lm3 perl ; Decomposition_Type ; <03D6> ; <03C0> ;  ; \P{Decomposition_Type≠compat}
+Minimally_Consistent ; lm3 perl ; Decomposition_Type ; <03D6> ; <03C0> ;  ; \p{Decomposition_Type=compat}
 Minimally_Consistent ; doubly-negated posix ; Noncharacter_Code_Point ;  ; <10FFFF> ; 1114046 ; [:^Noncharacter_Code_Point≠No:]
 Minimally_Consistent ; posix ; Noncharacter_Code_Point ;  ; <10FFFF> ; 1114046 ; [:Noncharacter_Code_Point=No:]
 # Examples from Section 2.5.2.
 Minimally_Consistent ; perl ; Pattern_Syntax ; <0021> ; <0061> ; 2760 ; \p{Pattern_Syntax}
-Minimally_Consistent ; perl ; XID_Continue ; <0061> ; <0021> ;  ; \p{XID_Continue}
+# \p{XID_Continue} already covered above.
 Minimally_Consistent ; lm3 perl ; General_Category ; <10FFFF> ; <0061> ;  ; \p{GC=unassigned}
 Minimally_Consistent ; version-qualifier lm3 perl ; General_Category ; <10FFFF> ; <0061> ;  ; \p{U-1:GC=unassigned}
 # Examples from Section 2.5.3.1.
@@ -198,12 +198,9 @@ Minimally_Consistent ; perl ; Numeric_Value ;  ;  ; 0 ; \p{nv=16666666666666667/
 Minimally_Consistent ; perl ; Numeric_Value ; <2159> ; <0031> ;  ; \p{nv=0.16666666666666667}
 Minimally_Consistent ; perl ; Numeric_Value ;  ;  ; 0 ; \p{nv=0.16666667}
 # Examples from Section 2.5.3.5.
-Minimally_Consistent ; perl ; Numeric_Value ;  ;  ; 0 ; \p{nv=16666666666666667/100000000000000000}
-Minimally_Consistent ; perl ; Numeric_Value ; <2159> ; <0031> ;  ; \p{nv=0.16666666666666667}
-Minimally_Consistent ; perl ; Numeric_Value ;  ;  ; 0 ; \p{nv=0.16666667}
 Minimally_Consistent ; perl ; Uppercase ; <0041> ; <0061> ;  ; \p{Uppercase=True}
 Minimally_Consistent ; perl ; Uppercase ; <0041> ; <0061> ;  ; \p{Uppercase}
-Minimally_Consistent ; perl ; Uppercase ; <0061> ; <0041> ;  ; \p{Uppercase=NO}
+Minimally_Consistent ; lm3 perl ; Uppercase ; <0061> ; <0041> ;  ; \p{Uppercase=NO}
 Minimally_Consistent ; perl ; Uppercase ; <0061> ; <0041> ;  ; \P{Uppercase}
 Minimally_Consistent ; perl ; Script_Extensions ; <0041> <0061> <0301> ; <0947> ;  ; \p{Script_Extensions=Latin}
 Minimally_Consistent ; perl ; Numeric_Value ; <2159> ; <0031> ;  ; \p{nv=2/12}
@@ -315,7 +312,7 @@ Ill_Formed ;  ;  ;  ;  ;  ; [a-$]
 Ill_Formed ;  ;  ;  ;  ;  ; [!-$]
 
 Ill_Formed ;  ;  ;  ;  ;  ; [a-a]
-Ill_Formed ;  ;  ;  ;  ;  ; [z-a]
+# [z-a] already covered above.
 
 Ill_Formed ;  ;  ;  ;  ;  ; [[a]-z]
 Ill_Formed ;  ;  ;  ;  ;  ; [[a]&z]
@@ -330,7 +327,7 @@ Ill_Formed ;  ;  ;  ;  ;  ; [{Provence-Al\pes-Côte d'Azur}]
 
 Ill_Formed ;  ;  ;  ;  ;  ; \N{ latin small letter a }
 
-Ill_Formed ;  ;  ;  ;  ;  ; [\xD‎F]
+# [\xD‎F] already covered above.
 Ill_Formed ;  ;  ;  ;  ;  ; [\00‎7]
 Ill_Formed ;  ;  ;  ;  ;  ; [\0‎07]
 Ill_Formed ;  ;  ;  ;  ;  ; [\uDBFF‎\uDFFF]
@@ -340,7 +337,7 @@ Ill_Formed ;  ;  ;  ;  ;  ; [‎:Greek:]
 Ill_Formed ;  ;  ;  ;  ;  ; [\x{DBFF}\x{DFFF}]
 Ill_Formed ;  ;  ;  ;  ;  ; [\U0000DBFF\U0000DFFF]
 
-Ill_Formed ;  ;  ;  ;  ;  ; [:]
+# [:] already covered above.
 Ill_Formed ;  ;  ;  ;  ;  ; \p
 Ill_Formed ;  ;  ;  ;  ;  ; [:^]
 Ill_Formed ;  ;  ;  ;  ;  ; \P
@@ -377,6 +374,8 @@ Ill_Formed ;  ;  ;  ;  ;  ; [\N{Tibetan mark BKA-SHOG-YIG-MGO}]
 Ill_Formed ;  ;  ;  ;  ;  ; [\N{Tibetan mark BKA--SHOG-YIG-MGO}]
 
 Ill_Formed ;  ;  ;  ;  ;  ; [\N{CJK UNIFIED IDEOGRAPH 55B5-}]
+
+
 ## Miscellanea.
 
 # String-valued queries, including with escapes.
@@ -416,7 +415,7 @@ Minimally_Consistent ;  ;  ; <0007> ;  ; 1 ; [\x{7}]
 Minimally_Consistent ;  ;  ; <0007> ;  ; 1 ; [\x{000007}]
 Minimally_Consistent ;  ;  ; <10FFFF> ;  ; 1 ; [\x{10FFFF}]
 Minimally_Consistent ;  ;  ; <DBFF> <DFFF> ; <10FFFF> ; 2 ; [\uDBFF \uDFFF]
-Ill_Formed ;  ;  ;  ;  ;  ; [\uDBFF‎\uDFFF]
+# [\uDBFF‎\uDFFF] already covered above.
 Ill_Formed ;  ;  ;  ;  ;  ; [\uDBFF\uDFFF]
 # Some set arithmetic on top of escaped elements in the minimally-consistent set.
 Minimally_Consistent ;  ;  ; <0000> ;  ; 256 ; [[\x00-\x7f][\x80-\xff]]
@@ -477,36 +476,36 @@ Minimally_Consistent ; perl ; General_Category ; <0041> ; <0061> ;  ; \p{Upperca
 Minimally_Consistent ; perl ; General_Category ; <0041> ; <0061> ;  ; \p{General_Category=Lu}
 Minimally_Consistent ; lm3 perl ; General_Category ; <0041> ; <0061> ;  ; \p{ general category = upper-case letter }
 Minimally_Consistent ; perl ; General_Category ; <0041> <0061> ; <002E> ;  ; \p{L}
-Minimally_Consistent ; posix ; General_Category ; <0041> <0061> ; <002E> ;  ; [:L:]
 Minimally_Consistent ; perl ; General_Category ; <002E> ; <0041> <0061> ;  ; \p{Punctuation}
 Minimally_Consistent ; lm3 perl ; General_Category ; <0024> ;  ; 1 ; [\p{currencysymbol}&[\u0000-\u007F]]
 Minimally_Consistent ; perl ; Script ; <03B1> ; <03E2> ;  ; \p{Greek}
 Minimally_Consistent ; lm3-is perl ; Script ; <03B1> ; <03E2> ;  ; \p{IsGreek}
 Minimally_Consistent ; perl ; Block ; <03B1> <03E2> ;  ; 144 ; \p{Block=Greek}
-Minimally_Consistent ; perl ; Block ; <03B1> <03E2> ;  ; 144 ; \p{Block=Greek and Coptic}
+Minimally_Consistent ; lm3 perl ; Block ; <03B1> <03E2> ;  ; 144 ; \p{Block=Greek and Coptic}
 Minimally_Consistent ; perl ; Numeric_Value ; <0031> ; <002F> <0032> ;  ; \p{nv=1}
 Minimally_Consistent ; perl ; Numeric_Value ; <0030> ;  ;  ; \p{nv=-0.0}
 Minimally_Consistent ; perl ; Numeric_Value ; <0061> ; <0030> ;  ; \p{nv=NaN}
-Minimally_Consistent ; perl ; Numeric_Value ; <0061> ; <0030> ;  ; \p{nv=naN}
+Minimally_Consistent ; lm3 perl ; Numeric_Value ; <0061> ; <0030> ;  ; \p{nv=naN}
 Minimally_Consistent ; perl ; Numeric_Value ; <2159> ; <0031> ;  ; \p{Numeric_Value=+1/6}
 # Age tests
 Minimally_Consistent ; perl ; Age ; <0041> <12000> ;  ; 277021 ; \p{Age=11.0.0}
 Minimally_Consistent ; lm3 perl ; Age ; <0041> <12000> ;  ; 277021 ; \p{Age=11 . 0}
 Minimally_Consistent ; perl ; Age ; <50005> ; <FFFF> ;  ; \p{Age=Unassigned}
+# Miscellaneous ill-formed expressions
 Ill_Formed ;  ;  ;  ;  ;  ; [\N{TIBETAN MARK BKA SHOG YIG MGO}]
 Ill_Formed ;  ;  ;  ;  ;  ; \N{LATIN SMALL LETTER A}
 Ill_Formed ;  ;  ;  ;  ;  ; [[\N{LATIN SMALL LETTER A}-\N{LATIN SMALL LETTER Z}]-\N{LATIN SMALL LETTER A}]
-Ill_Formed ;  ;  ;  ;  ;  ; [z-a]
 Ill_Formed ;  ;  ;  ;  ;  ; [&]
 Ill_Formed ;  ;  ;  ;  ;  ; [x&y]
-Ill_Formed ;  ;  ;  ;  ;  ; [[a]--[z]]
 Ill_Formed ;  ;  ;  ;  ;  ; [[a]&&[z]]
 Ill_Formed ;  ;  ;  ;  ;  ; [[a]^[z]]
 Ill_Formed ;  ;  ;  ;  ;  ; [[a]-⊔-[z]]
 Ill_Formed ;  ;  ;  ;  ;  ; $name
 Ill_Formed ;  ;  ;  ;  ;  ; [$name]
-# Generated Perl-style equivalents of earlier POSIX-style test cases, and vice
-# versa.
+
+
+## Generated Perl-style equivalents of earlier POSIX-style test cases, and vice
+## versa.
 Minimally_Consistent ; posix ; Age Noncharacter_Code_Point ; <0061> <1F408> ; <1F62C> <10FFFF> ; 248965 ; [ [:Age=6:] - [:Noncharacter_Code_Point:] ]
 Minimally_Consistent ; version-qualifier posix ; General_Category Noncharacter_Code_Point ; <0061> <1F408> <10FFFF> ; <1F62C> ; 249031 ; [ [:^U6:Cn:] [:U6:Noncharacter_Code_Point:] ]
 Consistent ; lm3 posix ; Block General_Category Name ; <0020> ; <0021> ; 65 ; [-_\N{SPACE}[[:block=Basic_Latin:]&[[:Letter:][:Digit:]]]]
@@ -523,10 +522,10 @@ Minimally_Consistent ; lm3 posix ; Age ; <0041> ; <12000> ; 33979 ; [:Age=v11:]
 Minimally_Consistent ; property-comparison posix ; Bidi_Paired_Bracket ; <0061> ; <0028> ;  ; [:Bidi_Paired_Bracket=@none@:]
 Minimally_Consistent ; posix ; Bidi_Paired_Bracket_Type ; <0061> ; <0028> ;  ; [:Bidi_Paired_Bracket_Type=None:]
 Minimally_Consistent ; regular-expression-match posix ; Block ; <0400> <1C80> <2DE0> <A640> <1E030> ; <0061> <1D2B> ;  ; [:Block=/^Cyrillic/:]
-Minimally_Consistent ; posix ; Block ; <03B1> <03E2> ;  ; 144 ; [:Block=Greek and Coptic:]
+Minimally_Consistent ; lm3 posix ; Block ; <03B1> <03E2> ;  ; 144 ; [:Block=Greek and Coptic:]
 Minimally_Consistent ; posix ; Block ; <03B1> <03E2> ;  ; 144 ; [:Block=Greek:]
 Minimally_Consistent ; posix ; General_Category ; <10FFFF> ; <0061> ;  ; [:Cn:]
-Minimally_Consistent ; posix ; Decomposition_Type ; <03D6> ; <03C0> ;  ; [:Decomposition_Type=compat:]
+Minimally_Consistent ; lm3 posix ; Decomposition_Type ; <03D6> ; <03C0> ;  ; [:Decomposition_Type=compat:]
 Minimally_Consistent ; lm3 posix ; General_Category ; <10FFFF> ; <0061> ;  ; [:GC=unassigned:]
 Minimally_Consistent ; posix ; General_Category ; <0041> ; <0061> ;  ; [:General_Category=Lu:]
 Minimally_Consistent ; posix ; Script ; <03B1> ; <03E2> ;  ; [:Greek:]
@@ -551,13 +550,13 @@ Minimally_Consistent ; version-qualifier property-comparison posix ; Lowercase_M
 Minimally_Consistent ; version-qualifier property-comparison posix ; kPrimaryNumeric ; <5146> ;  ;  ; [:U16.0:kPrimaryNumeric≠@U17.0:kPrimaryNumeric@:]
 Minimally_Consistent ; version-qualifier posix ; General_Category ; <0061> <1F408> ; <1F62C> <10FFFF> ; 248965 ; [:U6:gc≠Unassigned:]
 Minimally_Consistent ; posix ; Uppercase ; <0041> ; <0061> ;  ; [:Uppercase:]
-Minimally_Consistent ; posix ; Uppercase ; <0061> ; <0041> ;  ; [:Uppercase=NO:]
+Minimally_Consistent ; lm3 posix ; Uppercase ; <0061> ; <0041> ;  ; [:Uppercase=NO:]
 Minimally_Consistent ; posix ; Uppercase ; <0041> ; <0061> ;  ; [:Uppercase=True:]
 Minimally_Consistent ; posix ; General_Category ; <0041> ; <0061> ;  ; [:Uppercase_Letter:]
 Minimally_Consistent ; property-comparison posix ; Simple_Uppercase_Mapping Uppercase_Mapping ;  ;  ;  ; [:Uppercase_Mapping≠@Simple_Uppercase_Mapping@:]
 Minimally_Consistent ; property-comparison posix ; Changes_When_Lowercased Uppercase ; <1D504> ; <0041> <0061> <1D51E> ; 580 ; [:Uppercase≠@Changes_When_Lowercased@:]
-Minimally_Consistent ; posix ; XID_Continue ; <0061> ; <0021> ;  ; [:XID_Continue:]
-Minimally_Consistent ; doubly-negated posix ; Decomposition_Type ; <03D6> ; <03C0> ;  ; [:^Decomposition_Type≠compat:]
+Minimally_Consistent ; posix ; XID_Continue ; <0061> ; <002F> ;  ; [:XID_Continue:]
+Minimally_Consistent ; doubly-negated lm3 posix ; Decomposition_Type ; <03D6> ; <03C0> ;  ; [:^Decomposition_Type≠compat:]
 Minimally_Consistent ; posix ; Uppercase ; <0061> ; <0041> ;  ; [:^Uppercase:]
 Minimally_Consistent ; property-comparison lm3 posix ; Case_Folding ; <0061> <4E00> ; <0041> <00DF> ;  ; [:case folding=@code point@:]
 Minimally_Consistent ; posix ; Case_Folding ;  ;  ; 0 ; [:cf=A:]
@@ -581,7 +580,7 @@ Minimally_Consistent ; posix ; Numeric_Value ;  ;  ; 0 ; [:nv=16666666666666667/
 Minimally_Consistent ; posix ; Numeric_Value ; <0031> ; <002F> <0032> ;  ; [:nv=1:]
 Minimally_Consistent ; posix ; Numeric_Value ; <2159> ; <0031> ;  ; [:nv=2/12:]
 Minimally_Consistent ; posix ; Numeric_Value ; <0061> ; <0030> ;  ; [:nv=NaN:]
-Minimally_Consistent ; posix ; Numeric_Value ; <0061> ; <0030> ;  ; [:nv=naN:]
+Minimally_Consistent ; lm3 posix ; Numeric_Value ; <0061> ; <0030> ;  ; [:nv=naN:]
 Minimally_Consistent ; property-comparison posix ; Simple_Case_Folding ; <0061> <00DF> <4E00> ; <0041> ;  ; [:scf=@code point@:]
 Minimally_Consistent ; property-comparison posix ; Lowercase_Mapping Simple_Case_Folding ; <03BC> <4E00> <12000> <FB06> ; <00B5> <13A0> <AB70> <FB05> ;  ; [:scf=@lc@:]
 Minimally_Consistent ; property-comparison posix ; Case_Folding Simple_Case_Folding ; <00DF> ; <0041> <0061> ;  ; [:scf≠@cf@:]
