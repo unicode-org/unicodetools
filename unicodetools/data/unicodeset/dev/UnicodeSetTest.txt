@@ -1,5 +1,5 @@
 # UnicodeSetTest.txt
-# Date: 2026-12-18, 17:26:02 UTC
+# Date: 2026-12-18, 17:38:20 UTC
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -539,6 +539,16 @@ Minimally_Consistent ; perl ; Numeric_Value ; 0 ;  ;  ; \p{nv=-0.0}
 Minimally_Consistent ; perl ; Numeric_Value ; a ; 0 ;  ; \p{nv=NaN}
 Minimally_Consistent ; lm3 perl ; Numeric_Value ; a ; 0 ;  ; \p{nv=naN}
 Minimally_Consistent ; perl ; Numeric_Value ; ⅙ ; 1 ;  ; \p{Numeric_Value=+1/6}
+Minimally_Consistent ; posix ; General_Category ; <0000> ; 0 A a <FFFF> ;  ; [:Control:]
+Minimally_Consistent ; posix ; General_Category ; <0000> ; 0 A a <FFFF> ;  ; [:Cc:]
+Minimally_Consistent ; posix ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; [:Other:]
+Minimally_Consistent ; posix ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; [:C:]
+Minimally_Consistent ; lm3 posix ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; [:c:]
+Minimally_Consistent ; lm3-is posix ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; [:isOther:]
+Minimally_Consistent ; lm3-is posix ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; [:isC:]
+Minimally_Consistent ; lm3-is posix ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; [:isc:]
+Minimally_Consistent ; property-comparison posix ; ISO_Comment ;  ;  ; 1114112 ; [:isc=@none@:]
+Minimally_Consistent ; property-comparison lm3 posix ; ISO_Comment ;  ;  ; 1114112 ; [:isC=@none@:]
 # Age tests
 Minimally_Consistent ; perl ; Age ; A 𒀀 ;  ; 277021 ; \p{Age=11.0.0}
 Minimally_Consistent ; lm3 perl ; Age ; A 𒀀 ;  ; 277021 ; \p{Age=11 . 0}
@@ -664,5 +674,15 @@ Minimally_Consistent ; posix ; Line_Break ; H P S Y ; <0020> ;  ; [^[:lb=SP:] [:
 Minimally_Consistent ; doubly-negated perl ; General_Category ; <10FFFF> ; a ;  ; \P{General_Category≠Cn}
 Minimally_Consistent ; doubly-negated perl ; Noncharacter_Code_Point ;  ; <10FFFF> ; 1114046 ; \P{Noncharacter_Code_Point≠No}
 Minimally_Consistent ; property-comparison perl ; kIRG_GSource ; 一 ; a ;  ; \P{kIRG_GSource=@none@}
+Minimally_Consistent ; perl ; General_Category ; <0000> ; 0 A a <FFFF> ;  ; \p{Cc}
+Minimally_Consistent ; perl ; General_Category ; <0000> ; 0 A a <FFFF> ;  ; \p{Control}
+Minimally_Consistent ; perl ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; \p{C}
 Minimally_Consistent ; perl ; General_Category ; <10FFFF> ; a ;  ; \p{General_Category=Cn}
 Minimally_Consistent ; perl ; Noncharacter_Code_Point ;  ; <10FFFF> ; 1114046 ; \p{Noncharacter_Code_Point=No}
+Minimally_Consistent ; perl ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; \p{Other}
+Minimally_Consistent ; lm3 perl ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; \p{c}
+Minimally_Consistent ; property-comparison lm3 perl ; ISO_Comment ;  ;  ; 1114112 ; \p{isC=@none@}
+Minimally_Consistent ; lm3-is perl ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; \p{isC}
+Minimally_Consistent ; lm3-is perl ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; \p{isOther}
+Minimally_Consistent ; property-comparison perl ; ISO_Comment ;  ;  ; 1114112 ; \p{isc=@none@}
+Minimally_Consistent ; lm3-is perl ; General_Category ; <0000> <FFFF> ; 0 A a ;  ; \p{isc}
