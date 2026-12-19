@@ -101,12 +101,16 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
             IndexUnicodeProperties queriedProperties, String unqualifiedQuery) {
         final var script = queriedProperties.getProperty(UcdProperty.Script);
         final var generalCategory = queriedProperties.getProperty(UcdProperty.General_Category);
-        if (script.isValidValue(unqualifiedQuery)) {
+        final var scriptAlias = script.getMatchingAlias(unqualifiedQuery);
+        if (scriptAlias != null) {
             notifyUsedProperty(script);
+            notifyAliasMatch(unqualifiedQuery, scriptAlias);
             return script.getSet(unqualifiedQuery);
         }
-        if (generalCategory.isValidValue(unqualifiedQuery)) {
+        final var generalCategoryAlias = generalCategory.getMatchingAlias(unqualifiedQuery);
+        if (generalCategoryAlias != null) {
             notifyUsedProperty(generalCategory);
+            notifyAliasMatch(unqualifiedQuery, generalCategoryAlias);
             return getGeneralCategorySet(queriedProperties, unqualifiedQuery);
         }
         UnicodeProperty queriedProperty = queriedProperties.getProperty(unqualifiedQuery);
@@ -116,6 +120,17 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
         if (queriedProperty == null) {
             throw new IllegalArgumentException(
                     "Invalid unary-query-expression; could not find property " + unqualifiedQuery);
+        }
+        final var propertyAliases = queriedProperty.getNameAliases();
+        if (propertyAliases.contains(unqualifiedQuery)) {
+            notifyAliasMatch(unqualifiedQuery, unqualifiedQuery);
+        } else {
+            for (final var alias : propertyAliases) {
+                if (UnicodeProperty.equalNames(unqualifiedQuery, alias)) {
+                    notifyAliasMatch(unqualifiedQuery, alias);
+                    break;
+                }
+            }
         }
         if (!queriedProperty.isType(UnicodeProperty.BINARY_MASK)) {
             throw new IllegalArgumentException(
@@ -140,6 +155,17 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                     "Invalid binary-query-expression; could not find property "
                             + unqualifiedLeftHandSide);
         }
+        final var propertyAliases = queriedProperty.getNameAliases();
+        if (propertyAliases.contains(unqualifiedLeftHandSide)) {
+            notifyAliasMatch(unqualifiedLeftHandSide, unqualifiedLeftHandSide);
+        } else {
+            for (final var alias : propertyAliases) {
+                if (UnicodeProperty.equalNames(unqualifiedLeftHandSide, alias)) {
+                    notifyAliasMatch(unqualifiedLeftHandSide, alias);
+                    break;
+                }
+            }
+        }
         notifyUsedProperty(queriedProperty);
         final boolean isAge = queriedProperty.getName().equals("Age");
         final boolean isName = queriedProperty.getName().equals("Name");
@@ -148,6 +174,7 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
         final boolean isRegularExpressionMatch =
                 propertyPredicate.startsWith("/") && propertyPredicate.endsWith("/");
         if (isPropertyComparison) {
+            notifyPropertyComparison();
             if (isAge) {
                 throw new IllegalArgumentException(
                         "Invalid binary-query-expression with property-comparison for Age");
@@ -157,6 +184,7 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                             propertyPredicate.substring(1, propertyPredicate.length() - 1));
             final var comparisonVersion = parseVersionQualifier(unqualifiedRightHandSide);
             if (UnicodeProperty.equalNames(unqualifiedRightHandSide.toString(), "code point")) {
+                notifyAliasMatch(unqualifiedRightHandSide.toString(), "code point");
                 if (comparisonVersion != null) {
                     throw new IllegalArgumentException(
                             "Invalid binary-query-expression with comparison version on identity query");
@@ -169,6 +197,7 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                 }
                 return getIdentitySet(queriedProperty);
             } else if (UnicodeProperty.equalNames(unqualifiedRightHandSide.toString(), "none")) {
+                notifyAliasMatch(unqualifiedRightHandSide.toString(), "none");
                 if (comparisonVersion != null) {
                     throw new IllegalArgumentException(
                             "Invalid binary-query-expression with comparison version on null query");
@@ -199,10 +228,25 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                             "Invalid binary-query-expression; could not find comparison property "
                                     + unqualifiedRightHandSide);
                 }
+                final var comparisonPropertyAliases = comparisonProperty.getNameAliases();
+                if (comparisonPropertyAliases.contains(unqualifiedRightHandSide.toString())) {
+                    notifyAliasMatch(
+                            unqualifiedRightHandSide.toString(),
+                            unqualifiedRightHandSide.toString());
+                } else {
+                    for (final var alias : comparisonPropertyAliases) {
+                        if (UnicodeProperty.equalNames(
+                                unqualifiedRightHandSide.toString(), alias)) {
+                            notifyAliasMatch(unqualifiedRightHandSide.toString(), alias);
+                            break;
+                        }
+                    }
+                }
                 notifyUsedProperty(comparisonProperty);
                 return compareProperties(queriedProperty, comparisonProperty);
             }
         } else if (isRegularExpressionMatch) {
+            notifyRegularExpressionMatch();
             if (isAge) {
                 throw new IllegalArgumentException(
                         "Invalid binary-query-expression with regular-expression-match for Age");
@@ -217,17 +261,20 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                 boolean valid = false;
                 if (VERSION_NUMBER_PATTERN.matcher(propertyValue).matches()) {
                     version = VersionInfo.getInstance(propertyValue);
+                    // VERSION_NUMBER_PATTERN precludes UAX44-LM3 shenanigans, so no
+                    // notifyAliasMatch here.
                     valid = queriedProperty.isValidValue(version.getVersionString(2, 3));
                 } else {
                     String shortAlias = null;
+                    ageValues:
                     for (final String longAlias : queriedProperty.getAvailableValues()) {
                         final var aliases = queriedProperty.getValueAliases(longAlias);
-                        if (aliases.stream()
-                                .anyMatch(
-                                        alias ->
-                                                UnicodeProperty.equalNames(alias, propertyValue))) {
-                            shortAlias = aliases.get(0);
-                            break;
+                        for (final String alias : aliases) {
+                            if (UnicodeProperty.equalNames(alias, propertyValue)) {
+                                notifyAliasMatch(propertyValue, alias);
+                                shortAlias = aliases.get(0);
+                                break ageValues;
+                            }
                         }
                     }
                     if (shortAlias != null) {
@@ -260,14 +307,24 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
             // See https://www.unicode.org/reports/tr61/#Valid-Values-and-Resolved-Sets.
             if (isName) { // Case 1.
                 var result = queriedProperty.getSet(propertyValue);
-                if (result.isEmpty()) {
-                    final var nameAlias = queriedProperties.getProperty(UcdProperty.Name_Alias);
-                    notifyUsedProperty(nameAlias);
-                    result = nameAlias.getSet(propertyValue);
+                if (!result.isEmpty()) {
+                    notifyNameMatch(propertyValue, queriedProperty.getValue(result.charAt(0)));
+                    return result;
                 }
+                final var nameAlias = queriedProperties.getProperty(UcdProperty.Name_Alias);
+                notifyUsedProperty(nameAlias);
+                result = nameAlias.getSet(propertyValue);
                 if (result.isEmpty()) {
                     throw new IllegalArgumentException(
                             "No character name nor name alias matches " + propertyValue);
+                }
+                for (final String alias : nameAlias.getValues(result.charAt(0))) {
+                    // TODO(egg): I don’t think we have name aliases that are equivalent to each
+                    // other under LM2.  If we did, we should prefer an exact match over an LM2
+                    // match for notification purposes…
+                    if (UnicodeProperty.compareCharacterNames(propertyValue, alias) == 0) {
+                        notifyNameMatch(propertyValue, alias);
+                    }
                 }
                 return result;
             } else if (queriedProperty.getName().startsWith("Name_Alias")) { // Case 2.
@@ -275,10 +332,16 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                 if (result.isEmpty()) {
                     throw new IllegalArgumentException("No name alias matches " + propertyValue);
                 }
+                for (final String alias : queriedProperty.getValues(result.charAt(0))) {
+                    if (UnicodeProperty.compareCharacterNames(propertyValue, alias) == 0) {
+                        notifyNameMatch(propertyValue, alias);
+                    }
+                }
                 return result;
             } else if (queriedProperty.isType(UnicodeProperty.NUMERIC_MASK)) { // Case 5.
-                if (!UnicodeProperty.equalNames(propertyValue, "NaN")
-                        && !RATIONAL_PATTERN.matcher(propertyValue).matches()
+                if (UnicodeProperty.equalNames(propertyValue, "NaN")) {
+                    notifyAliasMatch(propertyValue, "NaN");
+                } else if (!RATIONAL_PATTERN.matcher(propertyValue).matches()
                         && !FLOAT_PATTERN.matcher(propertyValue).matches()) {
                     throw new IllegalArgumentException(
                             "Invalid value '"
@@ -288,7 +351,8 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                 }
             } else if (queriedProperty.isType(
                     UnicodeProperty.BINARY_OR_ENUMERATED_OR_CATALOG_MASK)) { // Case 3.
-                if (!queriedProperty.isValidValue(propertyValue)) {
+                final var matchingAlias = queriedProperty.getMatchingAlias(propertyValue);
+                if (matchingAlias == null) {
                     throw new IllegalArgumentException(
                             "The value '"
                                     + propertyValue
@@ -299,6 +363,7 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                                     + " or in "
                                     + queriedProperty.getValueAliases());
                 }
+                notifyAliasMatch(propertyValue, matchingAlias);
             } else { // Case 4.
                 if (!PROPERTY_VALUE_PATTERN.matcher(propertyValue).matches()) {
                     throw new IllegalArgumentException("Invalid property-value " + propertyValue);
@@ -333,6 +398,7 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
         if (posColon < 0) {
             return null;
         }
+        notifyVersionQualifier();
         final String versionQualifier = qualified.substring(0, posColon + 1);
         qualified.delete(0, posColon + 1);
         if (versionQualifier.equals("U-1:")) {
@@ -557,6 +623,20 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
     }
 
     protected void notifyUsedProperty(UnicodeProperty property) {}
+
+    // Called when `query` matches `alias` (whether a property or value alias) in circumstances
+    // where the matching rule is UAX44-LM3.
+    protected void notifyAliasMatch(String query, String alias) {}
+
+    // Called when `query` matches `name` (whether a name or name alias) in circumstances
+    // where the matching rule is UAX44-LM2.
+    protected void notifyNameMatch(String query, String name) {}
+
+    protected void notifyVersionQualifier() {}
+
+    protected void notifyPropertyComparison() {}
+
+    protected void notifyRegularExpressionMatch() {}
 
     protected VersionInfo implicitVersion;
     protected VersionInfo previousVersion;
