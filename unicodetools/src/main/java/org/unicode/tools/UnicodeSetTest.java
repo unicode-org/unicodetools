@@ -24,8 +24,8 @@ import org.unicode.text.utility.Settings;
 import org.unicode.text.utility.Utility;
 
 public class UnicodeSetTest {
-    // One test uses kEH_Desc, introduced in 16.0.
-    public static VersionInfo MINIMUM_IMPLICIT_VERSION = VersionInfo.UNICODE_16_0;
+    // Some tests use lb=HH, introduced in Unicode Version 17.0.
+    public static VersionInfo MINIMUM_IMPLICIT_VERSION = VersionInfo.UNICODE_17_0;
 
     // Ideally we would have the parser generate an AST and we would manipulate the AST to generate
     // variants of some test cases.

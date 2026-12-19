@@ -184,6 +184,7 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                             propertyPredicate.substring(1, propertyPredicate.length() - 1));
             final var comparisonVersion = parseVersionQualifier(unqualifiedRightHandSide);
             if (UnicodeProperty.equalNames(unqualifiedRightHandSide.toString(), "code point")) {
+                notifyAliasMatch(unqualifiedRightHandSide.toString(), "code point");
                 if (comparisonVersion != null) {
                     throw new IllegalArgumentException(
                             "Invalid binary-query-expression with comparison version on identity query");
@@ -196,6 +197,7 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                 }
                 return getIdentitySet(queriedProperty);
             } else if (UnicodeProperty.equalNames(unqualifiedRightHandSide.toString(), "none")) {
+                notifyAliasMatch(unqualifiedRightHandSide.toString(), "none");
                 if (comparisonVersion != null) {
                     throw new IllegalArgumentException(
                             "Invalid binary-query-expression with comparison version on null query");
@@ -225,6 +227,20 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                     throw new IllegalArgumentException(
                             "Invalid binary-query-expression; could not find comparison property "
                                     + unqualifiedRightHandSide);
+                }
+                final var comparisonPropertyAliases = comparisonProperty.getNameAliases();
+                if (comparisonPropertyAliases.contains(unqualifiedRightHandSide.toString())) {
+                    notifyAliasMatch(
+                            unqualifiedRightHandSide.toString(),
+                            unqualifiedRightHandSide.toString());
+                } else {
+                    for (final var alias : comparisonPropertyAliases) {
+                        if (UnicodeProperty.equalNames(
+                                unqualifiedRightHandSide.toString(), alias)) {
+                            notifyAliasMatch(unqualifiedRightHandSide.toString(), alias);
+                            break;
+                        }
+                    }
                 }
                 notifyUsedProperty(comparisonProperty);
                 return compareProperties(queriedProperty, comparisonProperty);
@@ -315,6 +331,11 @@ public class VersionedSymbolTable extends UnicodeSet.XSymbolTable {
                 var result = queriedProperty.getSet(propertyValue);
                 if (result.isEmpty()) {
                     throw new IllegalArgumentException("No name alias matches " + propertyValue);
+                }
+                for (final String alias : queriedProperty.getValues(result.charAt(0))) {
+                    if (UnicodeProperty.compareCharacterNames(propertyValue, alias) == 0) {
+                        notifyNameMatch(propertyValue, alias);
+                    }
                 }
                 return result;
             } else if (queriedProperty.isType(UnicodeProperty.NUMERIC_MASK)) { // Case 5.
