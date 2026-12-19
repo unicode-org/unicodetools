@@ -1,5 +1,5 @@
 # UnicodeSetTest.txt
-# Date: 2026-12-18, 17:38:20 UTC
+# Date: 2026-12-19, 01:26:04 UTC
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -16,7 +16,7 @@
 #
 # These test cases are applicable to an implementation that uses any version of
 # Unicode between the following for property queries without version-qualifier:
-# MINIMUM_IMPLICIT_VERSION: 16.0.0
+# MINIMUM_IMPLICIT_VERSION: 17.0.0
 # MAXIMUM_IMPLICIT_VERSION: 18.0.0
 # So long as these test cases remain current, that is, applicable to both the
 # latest version of UTS #61 and the latest version of Unicode, the above
