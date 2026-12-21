@@ -1,5 +1,5 @@
-# StandardizedVariants-18.0.0.txt
-# Date: 2026-07-29 [KWW]
+# StandardizedVariants-19.0.0.txt
+# Date: 2026-11-03 [KWW]
 # © 2026 Unicode®, Inc.
 # Unicode and the Unicode Logo are registered trademarks of Unicode, Inc. in the U.S. and other countries.
 # For terms of use and license, see https://www.unicode.org/terms_of_use.html
@@ -192,6 +192,9 @@ FF1B FE00; corner-justified form; # FULLWIDTH SEMICOLON
 FF1B FE01; centered form; # FULLWIDTH SEMICOLON
 FF1F FE00; corner-justified form; # FULLWIDTH QUESTION MARK
 FF1F FE01; centered form; # FULLWIDTH QUESTION MARK
+16FE6 FE00; corner-justified form; # DOUBLE IDEOGRAPHIC FULL STOP
+16FE6 FE01; centered form; # DOUBLE IDEOGRAPHIC FULL STOP
+
 16FE6 FE00; corner-justified form; # DOUBLE IDEOGRAPHIC FULL STOP
 16FE6 FE01; centered form; # DOUBLE IDEOGRAPHIC FULL STOP
 
