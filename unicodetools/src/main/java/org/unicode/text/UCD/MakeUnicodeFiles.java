@@ -2513,8 +2513,13 @@ public class MakeUnicodeFiles {
                         "CJK_Unified_Ideographs_Extension_" + c, "CJK Ideograph Extension " + c);
             }
             for (char c = 'A'; c <= 'Z'; ++c) {
+                // Components plural and keeping the hyphen, as in
+                //     CJK Ideograph [from the] Components-A [block],
+                // rather than
+                //     CJK Ideograph Component [from block] A.
+                // cf. CJK Ideograph [from] Extension A.
                 rangeBlocks.put(
-                        "CJK_Unified_Ideographs_Components_" + c, "CJK Ideograph Component " + c);
+                        "CJK_Unified_Ideographs_Components_" + c, "CJK Ideograph Components-" + c);
             }
             rangeBlocks.put("CJK_Unified_Ideographs", "CJK Ideograph");
             rangeBlocks.put("Hangul_Syllables", "Hangul Syllable");
