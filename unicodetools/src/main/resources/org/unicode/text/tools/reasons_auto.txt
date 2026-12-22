@@ -211,6 +211,10 @@ kIRG_GSource ; 18.0 ; [𲳝] ; 188-C37, 188-A86
 # [188-A116] Action Item for Ken Lunde, CJK: Update the Unihan database to change the kIRG_GSource property value of U+48B4, based on documents IRG N2926 and WG 2 N5359, and Section 18 of document L2/26-157, for Unicode Version 18.0.
 kIRG_GSource ; 18.0 ; [䢴] ; 188-C44, 188-A116
 
+# kIRG_GSource assignment changes in Unicode Version 19.0
+# [189-A22] Action Item for Ken Lunde, CJK: Update PRI #558 (aka Proposed Update UAX #38) to add the new GHS source prefix to the Syntax and Description of the kIRG_GSource property and to add U+2B81F to the first table in Section 4.4, based on Recommendation IRG M67.07 in document IRG N2946, document IRG N2969R, and Section 12 of document L2/26-238, for Unicode Version 19.0.
+kIRG_GSource ; 19.0 ; [𫠟] ; 189-A22
+
 # ==========================================================
 # Documentation for changes to kIRG_HSource assignments
 # ==========================================================
@@ -359,6 +363,11 @@ kIRG_USource ; 18.0 ; [𠂉𠆢𠬤𤣩𧾷𱼀] ; 185-C8, 185-A27
 # [186-C8] Consensus: Accept the proposal to horizontally extend U+31F1A by adding UTC-00733 as its new normative kIRG_USource property value, based on PRI #534 feedback [ID20251021010122], and as amended in Section 02 of document L2/26-009, for Unicode Version 18.0.
 # [186-A15] Action Item for Ken Lunde, CJK: Update the Unihan database to add UTC-00733 as a new kIRG_USource property value of U+31F1A, based on PRI #534 feedback [ID20251021010122], and as amended in Section 02 of document L2/26-009, for Unicode Version 18.0.
 kIRG_USource ; 18.0 ; [𱼚] ; 186-C8, 186-A15
+
+# kIRG_USource assignment changes in Unicode Version 19.0
+# [189-C3] Consensus: Accept the proposal to change the normative kIRG_USource property value of U+2BAD5 from UTC-00561 to UTC-03216 and to change the informative kTotalStrokes property value of U+2BAD5 from 13 to 14, based on PRI #558 feedback [ID20260920104429] and Section 03 of document L2/26-238, for Unicode Version 19.0.
+# [189-A5] Action Item for Ken Lunde, CJK: Update the Unihan database to change the kIRG_USource property value of U+2BAD5 from UTC-00561 to UTC-03216 and to change the kTotalStrokes property value of U+2BAD5 from 13 to 14, based on PRI #558 feedback [ID20260920104429] and Section 03 of document L2/26-238, for Unicode Version 19.0.
+kIRG_USource ; 19.0 ; [𫫕] ; 189-C3, 189-A5
 
 # ==========================================================
 # Documentation for changes to kIRG_VSource assignments
@@ -671,6 +680,13 @@ kRSUnicode ; 18.0 ; [𫮉] ; 188-C35, 188-A74
 # [188-A79] Action Item for Ken Lunde, CJK: Update the Unihan database to change the kRSUnicode property value of U+2C07B, based on PRI #534 feedback [ID20260628220827] and Section 04 of document L2/26-157, for Unicode Version 18.0.
 kRSUnicode ; 18.0 ; [𬁻] ; 188-C36, 188-A79
 
+# kRSUnicode assignment changes in Unicode Version 19.0
+# [189-C5] Consensus: Accept the proposal to change the informative kRSUnicode property value of U+80E7 from 130.5 to 74.5, based on PRI #558 feedback [ID20261012105321] and Section 05 of document L2/26-238, for Unicode Version 19.0.
+kRSUnicode ; 19.0 ; [胧] ; 189-C5
+# [189-C13] Consensus: Accept the proposal to change the informative kRSUnicode and kTotalStrokes property values of U+2CCA3 to 167'.18 and 23, respectively, based on Recommendation IRG M67.14 in document IRG N2946 (IRG), document IRG N2985 (China), and Section 18 of document L2/26-238, for Unicode Version 19.0.
+# [189-A35] Action Item for Ken Lunde, CJK: Update the Unihan database to change the kRSUnicode and kTotalStrokes property values of U+2CCA3 to 167'.18 and 23, respectively, based on Recommendation IRG M67.14 in document IRG N2946, document IRG N2985, and Section 18 of document L2/26-238, for Unicode Version 19.0.
+kRSUnicode ; 19.0 ; [𬲣] ; 189-C13, 189-A35
+
 # ==========================================================
 # Documentation for changes to kTotalStrokes assignments
 # ==========================================================
@@ -738,6 +754,14 @@ kTotalStrokes ; 18.0 ; [亟𦣞] ; 186-C10, 186-A19
 # [187-C22] Consensus: Accept the informative kRSUnicode and kTotalStrokes property value changes for U+2B8A0, based on document L2/26-068 (Vietnam) and Section 20 of document L2/26-099, for Unicode Version 18.0.
 # [187-A84] Action Item for Ken Lunde, CJK: Update the Unihan database to change the kRSUnicode and kTotalStrokes property values of U+2B8A0, based on document L2/26-068 (Vietnam) and Section 20 of document L2/26-099, for Unicode Version 18.0.
 kTotalStrokes ; 18.0 ; [𫢠] ; 187-C22, 187-A84
+
+# kTotalStrokes assignment changes in Unicode Version 19.0
+# [189-C3] Consensus: Accept the proposal to change the normative kIRG_USource property value of U+2BAD5 from UTC-00561 to UTC-03216 and to change the informative kTotalStrokes property value of U+2BAD5 from 13 to 14, based on PRI #558 feedback [ID20260920104429] and Section 03 of document L2/26-238, for Unicode Version 19.0.
+# [189-A5] Action Item for Ken Lunde, CJK: Update the Unihan database to change the kIRG_USource property value of U+2BAD5 from UTC-00561 to UTC-03216 and to change the kTotalStrokes property value of U+2BAD5 from 13 to 14, based on PRI #558 feedback [ID20260920104429] and Section 03 of document L2/26-238, for Unicode Version 19.0.
+kTotalStrokes ; 19.0 ; [𫫕] ; 189-C3, 189-A5
+# [189-C13] Consensus: Accept the proposal to change the informative kRSUnicode and kTotalStrokes property values of U+2CCA3 to 167'.18 and 23, respectively, based on Recommendation IRG M67.14 in document IRG N2946 (IRG), document IRG N2985 (China), and Section 18 of document L2/26-238, for Unicode Version 19.0.
+# [189-A35] Action Item for Ken Lunde, CJK: Update the Unihan database to change the kRSUnicode and kTotalStrokes property values of U+2CCA3 to 167'.18 and 23, respectively, based on Recommendation IRG M67.14 in document IRG N2946, document IRG N2985, and Section 18 of document L2/26-238, for Unicode Version 19.0.
+kTotalStrokes ; 19.0 ; [𬲣] ; 189-C13, 189-A35
 
 # ==========================================================
 # Documentation for changes to Script assignments
@@ -1715,6 +1739,11 @@ Word_Break ; 15.1 ; [؀؅۝܏࢐࢑࣢𑂽𑃍] ; 175-C24, 175-A73
 # [184-A67] Action Item for Josh Hadley, PAG: In Unicode Standard Annex #‌29, Unicode Text Segmentation, update the derivation to assign Word_Break=ALetter to U+00B8 ¸ CEDILLA. For Unicode Version 17.0. See L2/25-183 item 2.1.
 Word_Break ; 17.0 ; [¸] ; 184-C27, 184-A66, 184-A67
 
+# Word_Break assignment changes in Unicode Version 19.0
+# [189-A43] Action Item for Josh Hadley, PAG: In Unicode Standard Annex #29, Unicode Text Segmentation, update the derivation to assign Word_Break=ALetter to the modifier stacked arrowheads U+1DFC9..U+1DFCC provisionally assigned by 184-C13, as well as to U+1DFC6 MODIFIER LETTER MIDDLE ACUTE ACCENT, U+1DFC7 MODIFIER LETTER SOUTH EAST ARROW, and U+1DFC8 MODIFIER LETTER LOW NORTH EAST ARROW provisionally assigned by 184-C15. For Unicode Version 19.0. See L2/26-235 item 2.2.
+# [189-C17] Consensus: In Unicode Standard Annex #29, Unicode Text Segmentation, update the derivation of the Word_Break property to assign Word_Break=ALetter to the modifier stacked arrowheads U+1DFC9..U+1DFCC provisionally assigned by 184-C13, as well as to U+1DFC6 MODIFIER LETTER MIDDLE ACUTE ACCENT, U+1DFC7 MODIFIER LETTER SOUTH EAST ARROW, and U+1DFC8 MODIFIER LETTER LOW NORTH EAST ARROW provisionally assigned by 184-C15, when these characters are added to the standard. See L2/26-235 item 2.2.
+Word_Break ; 19.0 ; [𝿆-𝿌] ; 189-A43, 189-C17
+
 # ==========================================================
 # Documentation for changes to Alphabetic assignments
 # ==========================================================
@@ -2153,6 +2182,10 @@ Unified_Ideograph ; 17.0 ; [𲎰-𲸐𲸒-𳊀𳊂-𳑹] ; 181-A22
 # [181-A21] Action Item for Ken Lunde, CJK: Use the updated Unihan17.txt data file to update the Unihan database, to remove U+32E11 and U+33281 from the CJK Unified Ideographs Extension J block, for Unicode Version 17.0.
 # [181-A22] Action Item for Ken Whistler, RMG: Update the pipeline to change the range of the CJK Unified Ideographs Extension J block to 323B0..33479, for Unicode Version 17.0.
 Unified_Ideograph ; 17.0 ; [𲸑𳊁] ; 181-A21, 181-A22
+
+# Unified_Ideograph assignment changes in Unicode Version 19.0
+# [189-C7] Consensus: Accept the urgently-needed G-source ideograph with code point U+2B81F at the end of the CJK Unified Ideographs Extension D block, along with its provided normative IRG source reference and informative properties, based on Recommendation IRG M67.07 in document IRG N2946 (IRG), document IRG N2969R (China), and Section 12 of document L2/26-238, for Unicode Version 19.0.
+Unified_Ideograph ; 19.0 ; [𫠟] ; 189-C7
 
 # ==========================================================
 # Documentation for changes to Uppercase assignments
