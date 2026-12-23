@@ -14,7 +14,6 @@ import com.ibm.icu.util.ULocale;
 import java.awt.AlphaComposite;
 import java.awt.Color;
 import java.awt.Component;
-import java.awt.Composite;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.FontMetrics;
@@ -67,7 +66,6 @@ import java.util.Map.Entry;
 import java.util.Set;
 import java.util.TreeSet;
 import javax.imageio.ImageIO;
-import javax.imageio.stream.FileImageOutputStream;
 import javax.imageio.stream.ImageOutputStream;
 import javax.imageio.stream.MemoryCacheImageOutputStream;
 import org.unicode.cldr.draft.FileUtilities;
@@ -80,7 +78,6 @@ import org.unicode.cldr.util.With;
 import org.unicode.props.IndexUnicodeProperties;
 import org.unicode.props.UcdProperty;
 import org.unicode.props.UcdPropertyValues.Binary;
-import org.unicode.text.tools.GifSequenceWriter;
 import org.unicode.text.utility.Settings;
 import org.unicode.text.utility.Utility;
 import org.unicode.tools.emoji.GmailEmoji.Data;
@@ -164,8 +161,7 @@ public class LoadImage extends Component {
     static String outputDir = Settings.Output.GEN_DIR + "images/";
 
     public static void main(String[] args) throws IOException {
-
-        doAnimatedGif(false, 72, 50);
+        // The examples below write files. Enable them manually as needed.
         if (true) return;
 
         IndexUnicodeProperties iup = IndexUnicodeProperties.make();
@@ -177,7 +173,6 @@ public class LoadImage extends Component {
         generatePngsFromFont(
                 outputDir, "noto", "noto", "Noto Sans Egyptian Hieroglyphs", hiero, 72, false);
 
-        //        doAnimatedGif(false, 72, 50);
         final CandidateData candidateData = CandidateData.getInstance();
         UnicodeSet u9 = candidateData.getCharacters();
         //        UnicodeSet u9 = new UnicodeSet(
@@ -222,8 +217,6 @@ public class LoadImage extends Component {
         //        System.out.println();
         //        System.out.println(EmojiData.APPLE_MODIFIED.size());
 
-        // doAnimatedGif(false, 72);
-
         doRef(inputDir, outputDir);
         doTwitter(inputDir, outputDir);
         doRef(inputDir, outputDir);
@@ -244,24 +237,19 @@ public class LoadImage extends Component {
         // UnicodeSet missing = new UnicodeSet("[✊ ✋ ✨  ✅ ❌ ❎ ➕ ➖ ➗ ➰ ➿  ❓ ❔ ❕]");
         generatePngsFromFont(
                 outputDir, "ref", "ref", "Symbola", Emoji.U80, 144, false); // "Symbola"
-        // doAnimatedGif();
 
         if (false) {
             UnicodeSet result = checkCanDisplay(new Font("Symbola", 0, 24));
             System.out.println(result.toPattern(false));
-            List<BufferedImage> list;
             UnicodeSet s = new UnicodeSet("[▫◻◼◽◾☀⚪⚫❗⤴⤵⬅⬆⬇⬛⬜⭐⭕〽]");
             Map<String, Image> map =
                     generatePngsFromFont(
                             outputDir, null, "android", "AndroidEmoji", s, 144, false); // "Symbola"
-            list = doAndroid(inputDir, outputDir);
+            doAndroid(inputDir, outputDir);
             doWindows(inputDir, outputDir);
             doRef(inputDir, outputDir);
             doTwitter(inputDir, outputDir);
             // doGitHub(inputDir, outputDir);
-            // List<BufferedImage> list = doSymbola(inputDir, outputDir, "Apple Emoji", SYMBOLA,
-            // 144); // "Symbola"
-            createAnimatedImage(new File(outputDir, "animated-symbola.gif"), list, 1, false);
         }
     }
 
@@ -334,16 +322,6 @@ public class LoadImage extends Component {
             samples.add(" " + sample + " ");
         }
         System.out.println(samples);
-        // samples = new LinkedHashSet<>(samples);
-
-        //        for (int script = 0; script < UScript.CODE_LIMIT; ++script) {
-        //            String sample = UScript.getSampleString(script);
-        //            if (sample != null) {
-        //                scripts.add(sample);
-        //            }
-        //        }
-        writeTextAnimatedImage(
-                new File(outputDir, "animated-text.gif"), 288, 288, 14, samples, 1000);
     }
 
     private static String getSample(int script) {
@@ -455,74 +433,6 @@ public class LoadImage extends Component {
         return result;
     }
 
-    public static void doAnimatedGif(
-            boolean onlySize, int size, int milliGap, Emoji.Source... ordering) throws IOException {
-        final File output = new File(outputDir, "animated-emoji.gif");
-        System.out.println(output.getCanonicalPath());
-        List<BufferedImage> list = new ArrayList<>();
-        BufferedImage lastTargetImage = null;
-        BufferedImage firstTargetImage = null;
-        UnicodeSet skipping = new UnicodeSet();
-        for (Entry<String, Collection<String>> entry :
-                EmojiOrder.STD_ORDER.orderingToCharacters.asMap().entrySet()) {
-            final String key = entry.getKey();
-            System.out.println("\t" + key);
-            // if (!key.contains("time")) continue;
-            for (String chars : entry.getValue()) {
-                File file = Emoji.getBestFile(chars, ordering);
-                if (file == null) {
-                    skipping.add(chars);
-                    continue;
-                }
-                BufferedImage sourceImage = ImageIO.read(file);
-                System.out.println(
-                        chars + "\t" + sourceImage.getWidth() + "\t" + sourceImage.getHeight());
-                if (onlySize) continue;
-                BufferedImage targetImage;
-                if (false && size == sourceImage.getHeight()) {
-                    targetImage = sourceImage;
-                } else {
-                    targetImage = resizeImage(sourceImage, size, size, Resizing.DEFAULT);
-                }
-                if (lastTargetImage != null) {
-                    mix(lastTargetImage, targetImage, list);
-                }
-                lastTargetImage = targetImage;
-                if (firstTargetImage == null) {
-                    firstTargetImage = targetImage;
-                }
-                list.add(targetImage);
-            }
-        }
-        mix(lastTargetImage, firstTargetImage, list);
-        if (onlySize) return;
-        createAnimatedImage(output, list, milliGap, true);
-        System.out.println("Image created");
-        System.out.println("Skipped " + skipping.toPattern(false));
-    }
-
-    private static void mix(BufferedImage image, BufferedImage overlay, List<BufferedImage> list) {
-        // create the new image, canvas size is the max. of both image sizes
-        int w = Math.max(image.getWidth(), overlay.getWidth());
-        int h = Math.max(image.getHeight(), overlay.getHeight());
-        int rule = AlphaComposite.SRC_OVER;
-        for (int i = 2; i > 0; --i) {
-            BufferedImage combined = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
-            //        float[] scales = { 1f, 1f, 1f, 0.5f };
-            //        float[] offsets = new float[4];
-            //        RescaleOp rop = new RescaleOp(scales, offsets, null);
-
-            // paint both images, preserving the alpha channels
-            Graphics2D g = (Graphics2D) combined.getGraphics();
-            // g.drawImage(foo , rop, 0, 0);
-            g.drawImage(image, 0, 0, null);
-            Composite comp2 = AlphaComposite.getInstance(rule, (float) ((3 - i) / 3.0));
-            g.setComposite(comp2);
-            g.drawImage(overlay, 0, 0, null);
-            list.add(combined);
-        }
-    }
-
     //    public static void doGitHub(String inputDir, String outputDir)
     //            throws IOException {
     //        for (String s : Emoji.GITHUB_APPLE_CHARS) {
@@ -542,24 +452,6 @@ public class LoadImage extends Component {
 
     // private static final UnicodeSet SYMBOLA = new
     // UnicodeSet(Emoji.EMOJI_CHARS).removeAll(NON_SYMBOLA).freeze();
-
-    private static void writeTextAnimatedImage(
-            File output,
-            int height,
-            int width,
-            int margin,
-            Iterable<String> textList,
-            int millisBetween)
-            throws IOException {
-        // final File output = new File(outputDir, "animated-emoji.gif");
-        System.out.println(output.getCanonicalPath());
-        List<BufferedImage> list = new ArrayList<>();
-        for (String s : textList) {
-            BufferedImage bi = drawString(s, "Symbola", width, height, margin, false, true);
-            list.add(bi);
-        }
-        createAnimatedImage(output, list, millisBetween, true);
-    }
 
     public static BufferedImage drawString(
             String text,
@@ -1152,30 +1044,6 @@ public class LoadImage extends Component {
                 sourceHeight,
                 null);
         return targetImage;
-    }
-
-    public static void createAnimatedImage(
-            File file, List<BufferedImage> input, int timeBetweenImages, boolean loopContinuously)
-            throws IOException {
-        BufferedImage firstImage = input.get(0);
-
-        // create a new BufferedOutputStream with the last argument
-        ImageOutputStream output = new FileImageOutputStream(file);
-
-        // create a gif sequence with the type of the first image, 1 second
-        // between frames, which loops continuously
-        GifSequenceWriter writer =
-                new GifSequenceWriter(
-                        output, firstImage.getType(), timeBetweenImages, loopContinuously);
-
-        // write out the first image to our sequence...
-        writer.writeToSequence(firstImage);
-        for (int i = 1; i < input.size(); i++) {
-            writer.writeToSequence(input.get(i));
-        }
-
-        writer.close();
-        output.close();
     }
 
     static BufferedImage deepCopy(BufferedImage bi) {
